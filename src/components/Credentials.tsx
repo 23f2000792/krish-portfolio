@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { colors, fonts, zones, type } from '../theme';
 import { Reveal } from './Reveal';
 import { TiltCard } from './TiltCard';
-import { credentials, Credential } from '../credentials';
+import { credentials, type Credential } from '../credentials';
 import * as certMedia from '../brand/cert_media';
 
 const certImageFor = (key?: string): string | undefined => (key ? (certMedia as Record<string, string>)[key] : undefined);
