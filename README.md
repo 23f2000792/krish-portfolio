@@ -1,6 +1,6 @@
 # Krish Gupta — Portfolio
 
-Standalone Vite + React + TypeScript version of the portfolio source export.
+Responsive standalone Vite + React + TypeScript portfolio, prepared from the supplied source export.
 
 ## Run locally
 
@@ -20,18 +20,25 @@ The production build is generated in `dist/`.
 
 ## Deploy to Vercel
 
-Import or connect this repository in Vercel with:
 - Framework preset: Vite
 - Root directory: `./`
 - Build command: `npm run build`
 - Output directory: `dist`
 - Install command: `npm install`
 
-`vercel.json` is included with the same build/output settings and an SPA rewrite.
+`vercel.json` includes the Vite build/output configuration and an SPA rewrite.
 
-## Platform-specific integrations
+## Included refinements
 
-- Resume download now uses a browser-native download from the embedded resume data URI.
-- The contact form now prepares a message in the visitor's default email application using `mailto:`. The visitor must press Send in that application. For a fully in-site submission flow, connect a server-side email provider (never put provider secrets in frontend code).
+- Responsive layout rules for desktop, tablet, and mobile breakpoints.
+- Consistent page gutters, section spacing, overflow handling, and typography scaling.
+- Mobile-friendly horizontal navigation and touch-device cursor behavior.
+- Reduced-motion support and visible keyboard focus states.
+- Preserves the original portfolio content, components, and embedded media.
+- Resume download uses a browser-native download.
+- Contact form prepares a message in the visitor's email app via `mailto:`; the visitor must send it there.
 
-All original portfolio components, content data, and embedded brand media from the supplied source export are retained.
+## Notes
+
+The responsive work is implemented in `src/responsive.css` and imported by `src/main.tsx`.
+The supplied source was adapted away from AWS Quick-specific runtime APIs. A full local production build should be run before pushing to the production repository.

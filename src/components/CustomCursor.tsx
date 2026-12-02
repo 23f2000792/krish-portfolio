@@ -64,7 +64,7 @@ export const CustomCursor: React.FC = () => {
   }, []);
 
   return (
-    <>
+    <div className="custom-cursor" aria-hidden="true">
       <div
         ref={glowRef}
         style={{
@@ -107,7 +107,7 @@ export const CustomCursor: React.FC = () => {
           transition: 'opacity 0.2s ease, border-color 0.2s ease',
         }}
       />
-    </>
+    </div>
   );
 };
 
