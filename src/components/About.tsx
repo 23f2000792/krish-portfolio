@@ -22,12 +22,12 @@ export const About: React.FC = () => {
             }}
           >
             <Reveal>
-              I work across machine learning, computer vision and NLP, with a practical bias: learn the method, build something useful, and see how it behaves outside a notebook.\n            </Reveal>
+              I work across machine learning, computer vision and NLP, with a practical bias: learn the method, build something useful, and see how it behaves outside a notebook.       </Reveal>
           </h2>
 
           <Reveal delayMs={100}>
             <p style={{ fontFamily: fonts.sans, fontSize: '1.05rem', color: colors.textMuted, lineHeight: 1.8, maxWidth: '640px', marginBottom: '3rem' }}>
-              Outside coursework, I have spent a lot of time organizing student initiatives and bringing people together around shared work. I enjoy the messy middle of a project as much as the technical part: coordinating people, making decisions with limited time, and getting a plan over the finish line.\n            </p>
+              Outside coursework, I have spent a lot of time organizing student initiatives and bringing people together around shared work. I enjoy the messy middle of a project as much as the technical part: coordinating people, making decisions with limited time, and getting a plan over the finish line.            </p>
           </Reveal>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
