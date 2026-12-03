@@ -7,7 +7,7 @@ export const Leadership: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="leadership" className="portfolio-aligned-section leadership-section" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.cool }}>
+    <section id="leadership" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.cool }}>
       <Reveal>
         <span style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: colors.accent }}>07. Leadership &amp; community</span>
       </Reveal>

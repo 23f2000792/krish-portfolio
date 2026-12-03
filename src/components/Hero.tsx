@@ -38,7 +38,6 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="top"
-      className="hero-fullbleed"
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -134,12 +133,14 @@ export const Hero: React.FC = () => {
         <div style={{ maxWidth: '560px', marginTop: '2.5rem' }}>
           <Reveal delayMs={160}>
             <p style={{ fontFamily: fonts.sans, fontSize: 'clamp(1rem, 1.6vw, 1.25rem)', color: colors.textMuted, lineHeight: 1.7, margin: 0 }}>
-              I study Data Science at IIT Madras and have pursued focused AI coursework at IIT Ropar. I enjoy turning analytical ideas into working software, testing them against real use cases, and bringing teams together to deliver.
+              BS in Data Science at IIT Madras, with a major in AI from IIT Ropar. I build machine
+              learning systems, run applied research, and lead student communities that
+              actually get things done.
             </p>
           </Reveal>
         </div>
 
-        <div className="hero-actions" style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap' }}>
+        <div style={{ marginTop: '2rem' }}>
           <Reveal delayMs={200}>
             <button
               onClick={handleDownloadResume}
@@ -161,9 +162,6 @@ export const Hero: React.FC = () => {
             >
               Download resume ↓
             </button>
-          </Reveal>
-          <Reveal delayMs={240}>
-            <a href="#projects" className="hero-project-link">Explore selected work <span aria-hidden="true">↘</span></a>
           </Reveal>
         </div>
       </div>

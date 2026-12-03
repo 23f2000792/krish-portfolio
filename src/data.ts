@@ -14,49 +14,50 @@ export interface CaseFile {
 
 export const caseFiles: CaseFile[] = [
 {
-    id: 'proj-05',
+    id: 'proj-07',
     index: '01',
-    title: 'Placement Portal V2',
-    tag: 'Full-stack · Career Tech',
-    summary: 'A student-facing placement portal intended to bring placement information and related actions into one organized, authenticated experience instead of making students navigate disconnected channels.',
-    detail: 'Placement Portal V2 is built around a practical campus problem: students need a consistent place to access placement-related information and workflows. The project provides a dedicated login-based portal and a central interface for those activities. I am presenting it as a full-stack product build, with the live application and source code available for review. The emphasis is on making placement-related access easier to find and use through a single student-facing experience.',
+    title: 'Stock Market Trend Analyzer',
+    tag: 'Machine Learning',
+    summary: 'Uses AI to analyze and predict trends in the stock market.',
+    detail:
+      'An LSTM network trained on historical stock data after extensive preprocessing and feature engineering, aimed at finding directional patterns in notoriously volatile financial data.',
     metrics: [
-      { label: 'Status', value: 'Deployed' },
-      { label: 'Purpose', value: 'Student placement workflows' },
-      { label: 'Access', value: 'Authenticated portal' },
+      { label: 'Status', value: 'Research' },
+      { label: 'Model', value: 'LSTM' },
+      { label: 'Result', value: 'Notable test-set accuracy' },
     ],
-    stack: ['Full-stack Development', 'Authentication', 'Web Application'],
-    github: 'https://github.com/23f2000792/Placement-Portal-V2',
-    demo: 'https://placement-portal-v2-woad.vercel.app/login',
-    imageKey: 'projPlacementPortal',
+    stack: ['Python', 'TensorFlow', 'LSTM', 'Time Series', 'Finance'],
+    github: 'https://github.com/23f2000792/ai-market-trend-analysis',
+    demo: 'https://ai-market-trend-analysis-v5.streamlit.app',
+    imageKey: 'projStockmarket',
   },
-{
+  {
     id: 'proj-01',
     index: '02',
-    title: 'YatraSetu',
+    title: 'YaatraSetu',
     tag: 'Web · Generative AI',
     summary:
-      'A concept for making the train journey experience less fragmented, from planning a trip to handling the practical details around it.',
+      'A travel booking platform inspired by IRCTC, redesigned with a minimalist interface and AI-driven features.',
     detail:
-      'YaatraSetu brings several journey-related tasks into one web experience. The prototype combines a booking-oriented interface with passenger-detail reuse for Tatkal flows, waitlist prediction, food ordering linked to train status, and a Gemini-powered journey planner. The goal is to reduce the number of separate steps a traveller has to manage.',
+      'Built a full-stack app on Next.js, Firebase and Tailwind CSS with AI-based waitlist prediction, Tatkal automation with pre-saved passenger details, live food ordering tied to train running status, and an AI journey planner powered by Gemini.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Next.js · Firebase' },
-      { label: 'Product focus', value: 'Journey planning in one place' },
+      { label: 'Impact', value: 'Unified train, hotel & food booking' },
     ],
     stack: ['Next.js', 'Firebase', 'Tailwind CSS', 'TypeScript', 'Gemini', 'Genkit'],
     github: 'https://github.com/KrishGupta-12/YatraSetu',
     demo: 'https://yatra-setu-nu.vercel.app/',
     imageKey: 'projYatrasetu',
   },
-{
+  {
     id: 'proj-02',
     index: '03',
     title: 'KrishiSetu',
     tag: 'Web · AgriTech',
-    summary: 'A marketplace concept that gives farmers and buyers a more direct way to discover one another and understand the terms of a transaction.',
+    summary: 'A digital marketplace connecting farmers directly with buyers for fair, transparent trade.',
     detail:
-      'The platform brings together farmer and buyer accounts, farmer verification, crop guidance through a feature called Crop Doctor, community discussion, and order records with visible fee breakdowns. The emphasis is on making the transaction process easier to understand and building trust into the experience.',
+      'Integrated role-based authentication, farmer verification workflows, an AI-powered crop advisory ("Crop Doctor"), community forums, trust scores, and a transparent order/invoice system with fee breakdowns.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Next.js · Firebase' },
@@ -67,52 +68,69 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://krishi-setu-beta.vercel.app/',
     imageKey: 'projKrishisetu',
   },
-{
+  {
     id: 'proj-03',
     index: '04',
     title: 'UrjaSetu',
     tag: 'Web · Sustainability',
-    summary: 'A web product concept for helping people explore local renewable-energy participation and exchange.',
+    summary: 'A community-driven platform for renewable energy trading, awareness and collaboration.',
     detail:
-      'UrjaSetu is designed around two sides of the energy ecosystem: people producing energy and people consuming it. The experience brings their activity into dashboards and explores how usage insights and peer-to-peer exchange could make community energy participation more accessible.',
+      'Smart dashboards for energy producers and consumers, AI-driven usage insights, and peer-to-peer renewable energy trading with secure payment flows.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Next.js · Firebase' },
-      { label: 'Product focus', value: 'Community energy exchange' },
+      { label: 'Impact', value: 'P2P clean-energy trading' },
     ],
     stack: ['Next.js', 'Firebase', 'Tailwind CSS', 'AI/ML'],
     github: 'https://github.com/23f2000792/UrjaSetu',
     demo: 'https://urja-setu-seven.vercel.app/',
     imageKey: 'projUrjasetu',
   },
-{
+  {
     id: 'proj-04',
     index: '05',
     title: 'JanSetu',
     tag: 'Web · Civic Tech',
-    summary: 'A civic-tech platform that gives residents a clear way to raise local issues and follow what happens after they are reported.',
+    summary: 'A citizen engagement platform to report civic issues, monitor resolutions, and get real-time city alerts.',
     detail:
-      'JanSetu is structured around the lifecycle of a civic complaint: submit an issue with location context, track its status, and route it to the relevant role. The concept also includes issue categorization and city alerts, with separate access for residents, municipal teams, and administrators.',
+      'Geolocation-enabled issue reporting, real-time status updates, AI-driven issue categorization, disaster/alert notifications, and role-based access for citizens, municipal workers and admins.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Next.js · Firebase · PWA' },
-      { label: 'Product focus', value: 'Issue reporting and follow-up' },
+      { label: 'Impact', value: 'Faster civic issue resolution' },
     ],
     stack: ['Next.js', 'Firebase', 'Tailwind CSS', 'AI/ML'],
     github: 'https://github.com/KrishGupta-12/JanSetu',
     demo: 'https://jan-setu-one.vercel.app/',
     imageKey: 'projJansetu',
   },
-{
-    id: 'proj-deckify',
+  {
+    id: 'proj-05',
     index: '06',
+    title: 'Placement Portal V2',
+    tag: 'Full-stack · Career Tech',
+    summary: 'A centralized placement management platform designed to streamline student placement workflows.',
+    detail: 'A major full-stack project with a dedicated student-facing portal and authentication flow. The platform brings placement-related access and workflows into one interface, with a live deployment and source repository for review.',
+    metrics: [
+      { label: 'Status', value: 'Deployed' },
+      { label: 'Type', value: 'Major full-stack project' },
+      { label: 'Access', value: 'Student placement portal' },
+    ],
+    stack: ['Full-stack Development', 'Authentication', 'Web Application'],
+    github: 'https://github.com/23f2000792/Placement-Portal-V2',
+    demo: 'https://placement-portal-v2-woad.vercel.app/login',
+    imageKey: 'projPlacementPortal',
+  },
+  {
+    id: 'proj-deckify',
+    index: '07',
     title: 'Deckify - AI PPT Generator',
     tag: 'Generative AI · Productivity',
-    summary: 'A productivity tool that helps someone move from a rough topic or prompt to a first-pass presentation structure.',
-    detail: 'Deckify explores a prompt-to-deck workflow. A language model helps draft and organize slide content, while the web interface gives the user a starting point for assembling a presentation. It is intended to speed up the first draft, not replace the their own editing and design decisions.',
+    summary: 'An AI-powered presentation generator that turns a simple prompt into a structured slide deck.',
+    detail: 'An LLM-driven content generation pipeline behind a Next.js interface, designed to reduce the time spent outlining and assembling presentation decks.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
-      { label: 'Product focus', value: 'Prompt-to-slide outline' },
+      { label: 'Impact', value: 'Faster first-draft deck creation' },
       { label: 'Focus', value: 'Prompt-to-presentation workflow' },
     ],
     stack: ['AI', 'LLM', 'Next.js', 'Productivity'],
@@ -120,104 +138,85 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://deckify-ppt-generator.vercel.app/',
     imageKey: 'projDeckify',
   },
-{
-    id: 'proj-08',
-    index: '07',
-    title: 'Data Analyst Agent',
-    tag: 'Data Science · Agents',
-    summary: 'A data-analysis assistant designed to take some of the repetitive first steps out of exploring a dataset.',
-    detail:
-      'The workflow accepts a dataset, performs exploratory checks, creates visual summaries, and produces a readable overview of potential patterns. It is meant to help users get oriented with unfamiliar data more quickly, while leaving interpretation and validation to the analyst.',
-    metrics: [
-      { label: 'Status', value: 'Shipped' },
-      { label: 'Stack', value: 'Python · Pandas' },
-      { label: 'Core capability', value: 'Dataset exploration and summaries' },
-    ],
-    stack: ['Python', 'Pandas', 'Matplotlib', 'AI Agent', 'Automation'],
-    github: 'https://github.com/23f2000792/TDS_Data_Analyst_Agent',
-    demo: 'https://tds-data-analyst-agent-2.onrender.com/',
-    imageKey: 'projDataanalyst',
-  },
-{
+  {
     id: 'proj-06',
     index: '08',
     title: 'LLM Agent',
     tag: 'Agents · LLM',
-    summary: 'An LLM application that attempts to answer more involved requests by deciding when to use tools, rather than relying only on a single generated response.',
+    summary: 'A browser-based agent with multi-tool reasoning capabilities built on top of LLMs.',
     detail:
-      'The agent uses a tool-oriented workflow in which the model can choose an available action, gather additional information, and continue reasoning before returning an answer. The project is a hands-on exploration of how tool use can support multi-step tasks and where an agent workflow differs from a plain chat completion.',
+      'A LangChain-style reasoning loop lets the LLM select tools (like web search) based on the query to formulate a comprehensive answer, handling multi-step questions a base LLM alone could not.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Python · LangChain' },
-      { label: 'Core capability', value: 'Tool-assisted multi-step answers' },
+      { label: 'Impact', value: 'Multi-step reasoning for complex queries' },
     ],
     stack: ['Python', 'LangChain', 'LLM', 'AI Agent', 'React'],
     github: 'https://github.com/23f2000792/llm_agent',
     demo: 'https://llm-agent-five.vercel.app/',
     imageKey: 'projLlmagent',
   },
-{
-    id: 'proj-07',
+  {
+    id: 'proj-08',
     index: '09',
-    title: 'Stock Market Trend Analyzer',
-    tag: 'Machine Learning',
-    summary: 'Explores whether historical price patterns can offer useful signals about future market movement.',
+    title: 'Data Analyst Agent',
+    tag: 'Data Science · Agents',
+    summary: 'An intelligent agent that performs data analysis tasks autonomously.',
     detail:
-      'This project treats market prices as a time series rather than a collection of isolated values. Historical data is cleaned and prepared for an LSTM model, then used to study how sequence-based learning behaves on noisy financial signals. It is an experimental forecasting project, not a trading recommendation.',
+      'Ingests raw data, runs exploratory data analysis, generates visualizations, and summarizes key insights automatically. Automates the initial stages of a typical analysis workflow.',
     metrics: [
-      { label: 'Status', value: 'Research' },
-      { label: 'Model', value: 'LSTM' },
-      { label: 'Result', value: 'Model evaluation' },
+      { label: 'Status', value: 'Shipped' },
+      { label: 'Stack', value: 'Python · Pandas' },
+      { label: 'Impact', value: 'Automated EDA workflow' },
     ],
-    stack: ['Python', 'TensorFlow', 'LSTM', 'Time Series', 'Finance'],
-    github: 'https://github.com/23f2000792/ai-market-trend-analysis',
-    demo: 'https://ai-market-trend-analysis-v5.streamlit.app',
-    imageKey: 'projStockmarket',
+    stack: ['Python', 'Pandas', 'Matplotlib', 'AI Agent', 'Automation'],
+    github: 'https://github.com/23f2000792/TDS_Data_Analyst_Agent',
+    demo: 'https://tds-data-analyst-agent-2.onrender.com/',
+    imageKey: 'projDataanalyst',
   },
-{
+  {
     id: 'proj-09',
     index: '10',
     title: 'News Headline Generator',
     tag: 'NLP',
-    summary: "A natural-language generation project that creates a short headline from the body of a news article.",
+    summary: "An AI model that generates compelling headlines for news articles from the article's content.",
     detail:
-      'The model learns the relationship between article text and its headline, then generates a candidate headline for a new article. It is packaged in a Gradio interface on Hugging Face Spaces, making the NLP experiment accessible as a small interactive demo.',
+      'A fine-tuned transformer model trained on news articles and their headlines, deployed on Hugging Face Spaces with a Gradio interface. A practical end-to-end NLP text-generation application.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Transformers · Gradio' },
-      { label: 'Core capability', value: 'Article-to-headline generation' },
+      { label: 'Impact', value: 'Automated headline creation' },
     ],
     stack: ['NLP', 'Transformers', 'Hugging Face', 'Gradio', 'Python'],
     github: 'https://huggingface.co/spaces/krish200510/headline-generator2',
     demo: 'https://huggingface.co/spaces/krish200510/headline-generator2',
     imageKey: 'projNews',
   },
-{
+  {
     id: 'proj-10',
     index: '11',
     title: 'BlastGrid',
     tag: 'Game Dev',
-    summary: 'A browser-based minesweeper game that pairs familiar deduction gameplay with a retro visual treatment and saved personal scores.',
+    summary: 'A modern take on the classic Minesweeper puzzle, with a retro aesthetic and web-based leaderboards.',
     detail:
-      'BlastGrid implements the core puzzle loop, including mine placement, adjacent-cell clues, reveal and flag interactions, a timer, and multiple difficulty settings. Firebase authentication and Firestore are used to retain personal bests for signed-in players.',
+      'Interactive grid logic, bomb detection, number-based deduction, a timer, four difficulty levels, and Firebase-backed personal best scores for logged-in users.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'JavaScript · Firebase' },
-      { label: 'Core capability', value: 'Saved personal bests' },
+      { label: 'Impact', value: 'Personalized best scores & leaderboards' },
     ],
     stack: ['JavaScript', 'HTML', 'CSS', 'Firebase Auth & Firestore'],
     github: 'https://github.com/KrishGupta-12/BlastGrid',
     demo: 'https://blast-grid.vercel.app/',
     imageKey: 'projBlastgrid',
-  }
-
+  },
 ];
 
 export const stats = [
   { label: 'Projects', value: '11' },
-  { label: 'Registrations across events', value: '5,000+' },
-  { label: 'Sports activities', value: '30+' },
-  { label: 'Technical write-up', value: '1' },
+  { label: 'Participants reached', value: '5,000+' },
+  { label: 'Events Led', value: '100+' },
+  { label: 'Technical Write-up', value: '1' },
 ];
 
 export const skills = {
