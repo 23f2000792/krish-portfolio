@@ -148,6 +148,7 @@ export const Hero: React.FC = () => {
               style={{
                 fontFamily: fonts.mono,
                 fontSize: '0.8rem',
+                fontWeight: 700,
                 color: colors.bg,
                 background: colors.accent,
                 border: 'none',
