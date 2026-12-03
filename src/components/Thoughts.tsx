@@ -14,7 +14,7 @@ export const Thoughts: React.FC = () => {
         </Reveal>
         <div className="thoughts-heading">
           <Reveal delayMs={50}>
-            <h3>Work has a story.<br /><em>Here is some of mine.</em></h3>
+            <h2>Work has a story.<br /><em>Here is some of mine.</em></h2>
           </Reveal>
           <Reveal delayMs={100}>
             <p>Occasional write-ups on what I build, what I learn, and the people and experiences that stay with me after the work is done.</p>
