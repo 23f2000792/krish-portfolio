@@ -15,7 +15,7 @@ export const About: React.FC = () => {
         <div>
           <h2
             style={{
-              ...type.h2,
+              ...type.h3,
               color: colors.text,
               margin: '0 0 2.5rem',
               maxWidth: '820px',
