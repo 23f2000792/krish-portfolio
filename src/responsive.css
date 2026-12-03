@@ -170,7 +170,7 @@ a, button { transition-property: color, background-color, border-color, opacity,
   margin: 1.4rem 0 1rem;
   max-width: 900px;
   color: #f6efe4;
-  font: 500 clamp(3.8rem, 8.5vw, 8.6rem)/.91 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: 500 clamp(3rem, 8vw, 8rem)/.91 "Helvetica Neue", Helvetica, Arial, sans-serif;
   letter-spacing: -.075em;
   text-wrap: balance;
 }
@@ -583,7 +583,7 @@ a, button { transition-property: color, background-color, border-color, opacity,
 /* Mobile */
 @media (max-width: 680px) {
   .showcase-heading { display: block; margin-bottom: 2.4rem; }
-  .showcase-title { margin-top: 1.1rem; font-size: clamp(3.25rem, 15vw, 5.2rem); }
+  .showcase-title { margin-top: 1.1rem; font-size: clamp(3rem, 12vw, 4.5rem); }
   .showcase-intro { margin-top: 1rem !important; font-size: .9rem !important; }
   .showcase-side-note, .credential-summary { display: none; }
   .project-showcase-grid, .credential-gallery { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
