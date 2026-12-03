@@ -10,7 +10,7 @@ import { Marquee } from './Marquee';
 export const TaglineStrip: React.FC = () => {
   return (
     <div style={{ padding: '3rem 0', borderTop: `1px solid ${colors.border}`, borderBottom: `1px solid ${colors.border}` }}>
-      <Marquee text="Research in public. Build, measure, teach, repeat. " variant="outline" speedSec={32} />
+      <Marquee text="Turning ideas into systems. Building with data. Leading through execution. " variant="outline" speedSec={32} />
     </div>
   );
 };
