@@ -15,7 +15,7 @@ export const Projects: React.FC = () => {
   const matchesFilter = (proj: typeof caseFiles[number], selected: string) => {
     if (selected === 'All work') return true;
     const tag = proj.tag.toLowerCase();
-    if (selected === 'AI & ML') return /machine learning|generative ai|agritech/.test(tag) || /stock market|krishisetu|urjasetu|jansetu/.test(proj.title.toLowerCase());
+    if (selected === 'AI & ML') return /machine learning|generative ai|agritech/.test(tag) || /stock market|krishisetu/.test(proj.title.toLowerCase());
     if (selected === 'Web & product') return /web|full-stack/.test(tag);
     if (selected === 'Agents') return /agents/.test(tag) || /agent/i.test(proj.title);
     if (selected === 'NLP') return /nlp/.test(tag) || /headline/i.test(proj.title);
