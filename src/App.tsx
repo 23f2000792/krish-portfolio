@@ -1,6 +1,6 @@
 /* Build prompt:
  * Portfolio for Krish Gupta - AI & Data Science student (BS Data Science, IIT Madras;
- * Major in AI, IIT Ropar). 11 projects, 5000+ community impact, 100+ events led, 2 research works.
+ * Major in AI, IIT Ropar). 11 projects, 5000+ community impact, 100+ events led, 1 technical write-up.
  *
  * CONCEPT - editorial kinetic typography (dark/cinematic foundation) blended with a
  * structured product-studio layer: an infinite marquee tagline strip, a capability/tag strip,
