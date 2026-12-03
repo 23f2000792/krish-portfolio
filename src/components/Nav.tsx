@@ -11,9 +11,7 @@ const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-type NavProps = { themeMode: 'dark' | 'light'; onToggleTheme: () => void };
-
-export const Nav: React.FC<NavProps> = ({ themeMode, onToggleTheme }) => {
+export const Nav: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
 
@@ -57,7 +55,7 @@ export const Nav: React.FC<NavProps> = ({ themeMode, onToggleTheme }) => {
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: scrolled ? '1.1rem 4vw' : '1.75rem 4vw',
-        background: scrolled ? 'var(--theme-nav-bg)' : 'transparent',
+        background: scrolled ? 'rgba(19, 17, 15, 0.85)' : 'transparent',
         backdropFilter: scrolled ? 'blur(10px)' : 'none',
         borderBottom: scrolled ? `1px solid ${colors.border}` : '1px solid transparent',
         transition: 'all 0.35s ease',
@@ -128,16 +126,6 @@ export const Nav: React.FC<NavProps> = ({ themeMode, onToggleTheme }) => {
           );
         })}
       </div>
-      <button
-        className="theme-toggle"
-        type="button"
-        onClick={onToggleTheme}
-        aria-label={`Switch to ${themeMode === 'dark' ? 'light' : 'dark'} mode`}
-        title={`Switch to ${themeMode === 'dark' ? 'light' : 'dark'} mode`}
-      >
-        <span aria-hidden="true">{themeMode === 'dark' ? '☼' : '◐'}</span>
-        <span>{themeMode === 'dark' ? 'Light' : 'Dark'}</span>
-      </button>
     </nav>
   );
 };

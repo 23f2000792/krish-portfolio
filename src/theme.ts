@@ -1,17 +1,17 @@
 import type { CSSProperties } from 'react';
 
 export const colors = {
-  bg: 'var(--theme-bg)',
-  bgAlt: 'var(--theme-bg-alt)',
-  panel: 'var(--theme-panel)',
-  border: 'var(--theme-border)',
-  text: 'var(--theme-text)',
-  textMuted: 'var(--theme-text-muted)',
-  textFaint: 'var(--theme-text-faint)',
-  accent: 'var(--theme-accent)',
-  accent2: 'var(--theme-accent2)',
-  accentSoft: 'var(--theme-accent-soft)',
-  accent2Soft: 'var(--theme-accent2-soft)',
+  bg: '#13110f',
+  bgAlt: '#1a1714',
+  panel: '#1f1b17',
+  border: '#352f28',
+  text: '#f6efe4',
+  textMuted: '#b3a894',
+  textFaint: '#786c58',
+  accent: '#ff9d4d',
+  accent2: '#5fd4c4',
+  accentSoft: 'rgba(255, 157, 77, 0.14)',
+  accent2Soft: 'rgba(95, 212, 196, 0.14)',
 };
 
 export const fonts = {
@@ -75,6 +75,6 @@ export const glow = (color: string) =>
 // cards still read clearly on top.
 export const zones = {
   neutral: colors.bg,
-  warm: 'var(--theme-zone-warm)',
-  cool: 'var(--theme-zone-cool)',
+  warm: '#17120d',
+  cool: '#101513',
 };
