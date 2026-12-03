@@ -122,8 +122,25 @@ export const caseFiles: CaseFile[] = [
     imageKey: 'projPlacementPortal',
   },
   {
-    id: 'proj-06',
+    id: 'proj-deckify',
     index: '07',
+    title: 'Deckify — AI PPT Generator',
+    tag: 'Generative AI · Productivity',
+    summary: 'An AI-powered presentation generator that turns a simple prompt into a structured slide deck.',
+    detail: 'An LLM-driven content generation pipeline behind a Next.js interface, designed to reduce the time spent outlining and assembling presentation decks.',
+    metrics: [
+      { label: 'Status', value: 'Shipped' },
+      { label: 'Impact', value: 'Faster first-draft deck creation' },
+      { label: 'Focus', value: 'Prompt-to-presentation workflow' },
+    ],
+    stack: ['AI', 'LLM', 'Next.js', 'Productivity'],
+    github: 'https://github.com/23f2000792/deckify-ppt-generator',
+    demo: 'https://deckify-ppt-generator.vercel.app/',
+    imageKey: 'projDeckify',
+  },
+  {
+    id: 'proj-06',
+    index: '08',
     title: 'LLM Agent',
     tag: 'Agents · LLM',
     summary: 'A browser-based agent with multi-tool reasoning capabilities built on top of LLMs.',
@@ -141,7 +158,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-08',
-    index: '08',
+    index: '09',
     title: 'Data Analyst Agent',
     tag: 'Data Science · Agents',
     summary: 'An intelligent agent that performs data analysis tasks autonomously.',
@@ -159,7 +176,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-09',
-    index: '09',
+    index: '10',
     title: 'News Headline Generator',
     tag: 'NLP',
     summary: "An AI model that generates compelling headlines for news articles from the article's content.",
@@ -177,7 +194,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-10',
-    index: '10',
+    index: '11',
     title: 'BlastGrid',
     tag: 'Game Dev',
     summary: 'A modern take on the classic Minesweeper puzzle, with a retro aesthetic and web-based leaderboards.',

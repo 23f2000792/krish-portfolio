@@ -1,3 +1,4 @@
+import certMindMuse from './certificates/certMindMuse.webp';
 import certSaavanDeputyCore from './certificates/certSaavanDeputyCore.webp';
 import certIplAuctionVolunteer from './certificates/certIplAuctionVolunteer.webp';
 import certKampusRun from './certificates/certKampusRun.webp';
@@ -18,6 +19,6 @@ export {
   certSaavanDeputyCore, certIplAuctionVolunteer, certKampusRun,
   certSportifyDeputySecretary, certSundarbansCoordinator, certByotHuffman,
   certCryptography, certLangchain, certPowerBI, certHuffmanSep, certISRO,
-  certIITKgpStatistics, certHackerRankIntern, certNptelPython,
+  certIITKgpStatistics, certHackerRankIntern, certNptelPython, certMindMuse,
   certNptelScientificWriting,
 };
