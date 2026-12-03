@@ -23,7 +23,7 @@ function escapeHtml(value: string): string {
   }[char] as string));
 }
 function plain(value: unknown, max: number): string {
-  return typeof value === 'string' ? value.replace(/[\\r\\n\\u0000-\\u001f\\u007f]/g, ' ').trim().slice(0, max) : '';
+  return typeof value === 'string' ? value.replace(/[\r\n\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '';
 }
 function validEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254;
