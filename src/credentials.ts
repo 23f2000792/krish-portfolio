@@ -357,6 +357,7 @@ export const credentials: Credential[] = [
     description: 'Completed the Advanced Certificate in Machine Learning and Data Science through IIT Madras CODE.',
     skills: ['Machine Learning', 'Data Science', 'Applied AI'],
     issuedBy: 'IIT Madras, Centre for Outreach and Digital Education',
+    verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/362278240061038e4c5558c6987bda80c3c2b59488684b0cc4de82c584d67355',
     imageKey: 'certAdvancedMLDS',
   },
   {
@@ -368,6 +369,7 @@ export const credentials: Credential[] = [
     description: 'Completed the credit requirements for the Diploma in Programming by the May 2026 term.',
     skills: ['Programming', 'Computer Science', 'Software Development'],
     issuedBy: 'IIT Madras BS Degree Program',
+    verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/f9f75030d9d63ac875ae4f24deab94993604d042540edb8caae50d646dfad916',
     imageKey: 'certDiplomaProgramming',
   },
 ];
