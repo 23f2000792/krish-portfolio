@@ -273,9 +273,8 @@ export const experiences: ExperienceEntry[] = [
     description:
       'Driving planning, coordination, and execution of sports and esports activities under Paradox as a Deputy Core of the Sports Department.',
     achievements: [
-      "Organized Saavan '26, coordinating 9 online sports and esports events across registrations, operations, logistics, and cross-functional teams",
-      'Coordinated registrations and delivery across the nine-event online sports and esports lineup.',
-      'Managed end-to-end operational workflows including registration systems, event SOPs, participant support, and dashboards',
+      "Organized Saavan ’26, coordinating nine online sports and esports events across registrations, operations, logistics, and participant support.",
+      'Managed event workflows, including registration systems, rulebooks, operational dashboards, and coordination with event teams to support execution.',
     ],
   },
   {
