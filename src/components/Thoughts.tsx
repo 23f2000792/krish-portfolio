@@ -33,11 +33,6 @@ export const Thoughts: React.FC = () => {
                   <span className="thought-topic">NLP / TEXT CLASSIFICATION</span>
                   <h3>{research.title}</h3>
                   <p>Can a model tell human writing apart from AI-generated text without relying on a single tell? This write-up walks through the dataset, BERT fine-tuning, linguistic features and evaluation choices behind the experiment.</p>
-                  <div className="thought-metrics">
-                    <div><strong>0.948</strong><span>F1 SCORE</span></div>
-                    <div><strong>94.1%</strong><span>PRECISION</span></div>
-                    <div><strong>95.2%</strong><span>RECALL</span></div>
-                  </div>
                   <a className="thought-read-link" href="/articles/from-concept-to-accuracy.pdf" target="_blank" rel="noreferrer">READ THE PROJECT NOTE <b>↗</b></a>
                 </div>
                 <aside className="thought-feature-art" aria-label="Model evaluation summary">
@@ -55,7 +50,7 @@ export const Thoughts: React.FC = () => {
                   <span className="thought-art-caption">FROM CONCEPT TO ACCURACY</span>
                 </aside>
               </div>
-              <p className="thought-source-note">Based on the ML Challenge 2.0 project report. The reported evaluation used an 80/20 split and BERT, with sentence-length analysis and part-of-speech patterns explored alongside contextual embeddings.</p>
+              <p className="thought-source-note">The reported evaluation used an 80/20 split and BERT, with sentence-length analysis and part-of-speech patterns explored alongside contextual embeddings.</p>
             </article>
           </Reveal>
         )}
