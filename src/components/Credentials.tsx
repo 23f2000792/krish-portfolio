@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { colors, fonts, zones, type } from '../theme';
+import { colors } from '../theme';
 import { Reveal } from './Reveal';
-import { TiltCard } from './TiltCard';
 import { credentials, type Credential } from '../credentials';
 import * as certMedia from '../brand/cert_media';
 
-const certImageFor = (key?: string): string | undefined => (key ? (certMedia as Record<string, string>)[key] : undefined);
+const certImageFor = (key?: string): string | undefined =>
+  key ? (certMedia as Record<string, string>)[key] : undefined;
 
 const categories: { id: Credential['category'] | 'all'; label: string }[] = [
-  { id: 'all', label: 'All' },
+  { id: 'all', label: 'All credentials' },
   { id: 'hackathon', label: 'Hackathons' },
   { id: 'tech', label: 'Technical' },
   { id: 'leadership', label: 'Leadership' },
@@ -17,124 +17,105 @@ const categories: { id: Credential['category'] | 'all'; label: string }[] = [
 
 export const Credentials: React.FC = () => {
   const [filter, setFilter] = useState<Credential['category'] | 'all'>('all');
-
   const visible = useMemo(
-    () => (filter === 'all' ? credentials : credentials.filter((c) => c.category === filter)),
+    () => filter === 'all' ? credentials : credentials.filter((c) => c.category === filter),
     [filter]
   );
 
+  const verifiedCount = credentials.filter((c) => Boolean(c.verificationUrl)).length;
+  const withVisuals = credentials.filter((c) => Boolean(c.imageKey)).length;
+
   return (
-    <section id="credentials" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.warm }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '2.5rem', flexWrap: 'wrap', gap: '1.5rem' }}>
+    <section id="credentials" className="showcase-section credentials-section">
+      <div className="showcase-heading credentials-heading">
         <div>
           <Reveal>
-            <span style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: colors.accent }}>06. Credentials</span>
+            <span className="showcase-kicker"><span>06</span> / RECOGNITION & CREDENTIALS</span>
           </Reveal>
-          <h2
-            style={{
-              ...type.h2,
-              color: colors.text,
-              margin: '1.25rem 0 0',
-              maxWidth: '680px',
-            }}
-          >
-            <Reveal>Seventeen certificates and a couple of wins worth showing.</Reveal>
-          </h2>
+          <Reveal delayMs={70}>
+            <h2 className="showcase-title">Proof, not <em>promises.</em></h2>
+          </Reveal>
+          <Reveal delayMs={120}>
+            <p className="showcase-intro">
+              Milestones, certifications and moments of learning collected along the way.
+            </p>
+          </Reveal>
         </div>
+        <Reveal delayMs={150}>
+          <div className="credential-summary">
+            <div><strong>{String(credentials.length).padStart(2, '0')}</strong><span>CREDENTIALS</span></div>
+            <i />
+            <div><strong>{String(verifiedCount).padStart(2, '0')}</strong><span>VERIFIABLE</span></div>
+          </div>
+        </Reveal>
       </div>
 
-      <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginBottom: '3rem' }}>
-        {categories.map((cat, ci) => {
-          const pillColor = ci % 2 === 0 ? colors.accent : colors.accent2;
-          const isActive = filter === cat.id;
-          return (
-            <button
-              key={cat.id}
-              data-magnetic="true"
-              onClick={() => setFilter(cat.id)}
-              style={{
-                fontFamily: fonts.mono,
-                fontSize: '0.75rem',
-                color: isActive ? colors.bg : colors.textMuted,
-                background: isActive ? pillColor : colors.panel,
-                border: `1px solid ${isActive ? pillColor : colors.border}`,
-                borderRadius: '20px',
-                padding: '0.4rem 1rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              {cat.label}
-            </button>
-          );
-        })}
+      <div className="credential-filter-bar" role="group" aria-label="Filter credentials">
+        <div className="credential-filter-label">FILTER BY</div>
+        <div className="credential-filters">
+          {categories.map((cat) => {
+            const count = cat.id === 'all' ? credentials.length : credentials.filter((c) => c.category === cat.id).length;
+            const active = filter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                aria-pressed={active}
+                className={`credential-filter ${active ? 'is-active' : ''}`}
+                onClick={() => setFilter(cat.id)}
+              >
+                {cat.label}<span>{String(count).padStart(2, '0')}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="credential-visible-count">{String(visible.length).padStart(2, '0')} SHOWN</div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', maxWidth: '1200px' }}>
+      <div className="credential-gallery">
         {visible.map((cred, i) => {
+          const image = certImageFor(cred.imageKey);
           const accentColor = i % 2 === 0 ? colors.accent : colors.accent2;
           return (
-            <Reveal key={cred.id} delayMs={Math.min(i, 8) * 50}>
-              <TiltCard maxTilt={4} style={{ height: '100%' }}>
-                <a
-                  href={cred.verificationUrl || '#credentials'}
-                  onClick={(e) => {
-                    if (!cred.verificationUrl) e.preventDefault();
-                  }}
-                  target={cred.verificationUrl ? '_blank' : undefined}
-                  rel={cred.verificationUrl ? 'noreferrer' : undefined}
-                  data-magnetic="true"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    background: colors.panel,
-                    border: `1px solid ${colors.border}`,
-                    borderRadius: '14px',
-                    padding: 0,
-                    overflow: 'hidden',
-                    textDecoration: 'none',
-                    color: colors.text,
-                    height: '100%',
-                  }}
-                >
-                  {certImageFor(cred.imageKey) && (
-                    <div style={{ width: '100%', height: '130px', overflow: 'hidden', background: colors.bgAlt, position: 'relative' }}>
-                      <img
-                        src={certImageFor(cred.imageKey)}
-                        alt={cred.title}
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                      />
-                      <div style={{ position: 'absolute', top: '0.7rem', right: '0.7rem', width: '8px', height: '8px', borderRadius: '50%', background: accentColor }} />
+            <Reveal key={cred.id} delayMs={Math.min(i, 7) * 45} className="credential-reveal">
+              <article className="credential-card">
+                <div className="credential-art">
+                  {image ? (
+                    <img src={image} alt={`${cred.title} certificate`} loading="lazy" />
+                  ) : (
+                    <div className="credential-art-placeholder">
+                      <span>KG</span><small>{cred.organization}</small>
                     </div>
                   )}
-                  <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <div style={{ fontFamily: fonts.mono, fontSize: '0.68rem', color: accentColor, marginBottom: '0.75rem' }}>
-                      {cred.date} · {cred.organization}
-                    </div>
-                    <div style={{ fontFamily: fonts.display, fontWeight: 700, fontSize: '1.05rem', letterSpacing: '-0.01em', marginBottom: '0.6rem', lineHeight: 1.3 }}>
-                      {cred.title}
-                    </div>
-                    <div style={{ fontFamily: fonts.sans, fontSize: '0.84rem', color: colors.textMuted, lineHeight: 1.6, marginBottom: '1rem' }}>
-                      {cred.description}
-                    </div>
-                    <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                      {cred.skills.slice(0, 3).map((s) => (
-                        <span key={s} style={{ fontFamily: fonts.mono, fontSize: '0.63rem', color: colors.textFaint, border: `1px solid ${colors.border}`, padding: '0.18rem 0.5rem', borderRadius: '20px' }}>
-                          {s}
-                        </span>
-                      ))}
-                    </div>
-                    {cred.verificationUrl && (
-                      <div style={{ fontFamily: fonts.mono, fontSize: '0.68rem', color: accentColor, marginTop: '1rem' }}>
-                        Verify ↗
-                      </div>
+                  <div className="credential-art-overlay" />
+                  <span className="credential-serial">CREDENTIAL / {String(cred.id).padStart(3, '0')}</span>
+                  <span className="credential-category">{cred.category}</span>
+                  {cred.verificationUrl && <span className="credential-verified">VERIFIABLE ✓</span>}
+                </div>
+                <div className="credential-copy">
+                  <div className="credential-date">{cred.date} <span>—</span> {cred.organization}</div>
+                  <h3>{cred.title}</h3>
+                  <p>{cred.description}</p>
+                  <div className="credential-skills">
+                    {cred.skills.slice(0, 3).map((skill) => <span key={skill}>{skill}</span>)}
+                  </div>
+                  <div className="credential-card-bottom">
+                    <span>ISSUED BY <b>{cred.issuedBy}</b></span>
+                    {cred.verificationUrl ? (
+                      <a href={cred.verificationUrl} target="_blank" rel="noreferrer">VERIFY <b>↗</b></a>
+                    ) : (
+                      <span className="credential-no-link">PORTFOLIO RECORD</span>
                     )}
                   </div>
-                </a>
-              </TiltCard>
+                </div>
+              </article>
             </Reveal>
           );
         })}
+      </div>
+      <div className="showcase-footer-line">
+        <span>LEARNING IS A CONTINUOUS BODY OF WORK.</span>
+        <span>{String(withVisuals).padStart(2, '0')} VISUAL RECORDS</span>
       </div>
     </section>
   );

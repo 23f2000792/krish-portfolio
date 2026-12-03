@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { colors, fonts } from '../theme';
 import { Reveal } from './Reveal';
 import { stats } from '../data';
@@ -22,7 +22,6 @@ const handleDownloadResume = () => {
 
 export const Hero: React.FC = () => {
   const glowRef = useRef<HTMLDivElement | null>(null);
-  const [showPortrait, setShowPortrait] = useState(true);
 
   useEffect(() => {
     const el = glowRef.current;
@@ -34,13 +33,6 @@ export const Hero: React.FC = () => {
     };
     window.addEventListener('mousemove', onMove);
     return () => window.removeEventListener('mousemove', onMove);
-  }, []);
-
-  useEffect(() => {
-    const onResize = () => setShowPortrait(window.innerWidth >= 860);
-    onResize();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   return (
@@ -68,8 +60,8 @@ export const Hero: React.FC = () => {
       />
 
       {/* Portrait: large, offset accent frame behind it, faded into the background at the bottom so it feels integrated rather than a pasted photo. */}
-      {showPortrait && (
-        <Reveal
+      <Reveal
+          className="hero-portrait"
           delayMs={120}
           style={{
             position: 'absolute',
@@ -118,9 +110,8 @@ export const Hero: React.FC = () => {
             </div>
           </div>
         </Reveal>
-      )}
 
-      <div style={{ position: 'relative', zIndex: 2, maxWidth: '680px' }}>
+      <div className="hero-copy" style={{ position: 'relative', zIndex: 2, maxWidth: '680px' }}>
         <div style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: colors.accent, marginBottom: '1.5rem' }}>
           <Reveal>AI and data science. I build things, study what works, and teach what I learn.</Reveal>
         </div>

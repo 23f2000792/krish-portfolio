@@ -1,6 +1,6 @@
-# Krish Gupta — Portfolio
+# Krish Gupta — Premium Responsive Portfolio
 
-Responsive standalone Vite + React + TypeScript portfolio, prepared from the supplied source export.
+Standalone Vite + React + TypeScript portfolio.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ npm run preview
 
 The production build is generated in `dist/`.
 
-## Deploy to Vercel
+## Vercel settings
 
 - Framework preset: Vite
 - Root directory: `./`
@@ -26,19 +26,19 @@ The production build is generated in `dist/`.
 - Output directory: `dist`
 - Install command: `npm install`
 
-`vercel.json` includes the Vite build/output configuration and an SPA rewrite.
+## Latest visual and responsive refinements
 
-## Included refinements
+- Hero portrait now renders on mobile and tablet instead of being hidden below 860px.
+- Mobile hero uses a centered portrait, refined crop, smaller accent frame, responsive headline, and two-column stats.
+- Tablet hero places the portrait above the copy to avoid overlap.
+- Desktop hero retains the large editorial portrait composition.
+- Improved spacing, gutters, typography scaling, tap targets, and narrow-screen navigation.
+- Preserved the existing Projects case-study showcase and Credentials visual archive.
+- Added responsive image containment and reduced layout shift.
 
-- Responsive layout rules for desktop, tablet, and mobile breakpoints.
-- Consistent page gutters, section spacing, overflow handling, and typography scaling.
-- Mobile-friendly horizontal navigation and touch-device cursor behavior.
-- Reduced-motion support and visible keyboard focus states.
-- Preserves the original portfolio content, components, and embedded media.
+## Integrations
+
 - Resume download uses a browser-native download.
-- Contact form prepares a message in the visitor's email app via `mailto:`; the visitor must send it there.
+- Contact form prepares an email in the visitor's email app using `mailto:`; the visitor must send it there.
 
-## Notes
-
-The responsive work is implemented in `src/responsive.css` and imported by `src/main.tsx`.
-The supplied source was adapted away from AWS Quick-specific runtime APIs. A full local production build should be run before pushing to the production repository.
+Run `npm run build` locally before pushing to the production repository.
