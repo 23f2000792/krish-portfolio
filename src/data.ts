@@ -12,7 +12,7 @@ export interface CaseFile {
   imageKey?: string;
 }
 
-export const caseFiles: CaseFile[
+export const caseFiles: CaseFile[] = [
 {
     id: 'proj-05',
     index: '01',
