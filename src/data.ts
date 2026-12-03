@@ -124,7 +124,7 @@ export const caseFiles: CaseFile[] = [
   {
     id: 'proj-deckify',
     index: '07',
-    title: 'Deckify — AI PPT Generator',
+    title: 'Deckify - AI PPT Generator',
     tag: 'Generative AI · Productivity',
     summary: 'An AI-powered presentation generator that turns a simple prompt into a structured slide deck.',
     detail: 'An LLM-driven content generation pipeline behind a Next.js interface, designed to reduce the time spent outlining and assembling presentation decks.',
