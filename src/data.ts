@@ -15,7 +15,7 @@ export interface CaseFile {
 export const caseFiles: CaseFile[] = [
 {
     id: 'proj-07',
-    index: '01',
+    index: '02',
     title: 'Stock Market Trend Analyzer',
     tag: 'Machine Learning',
     summary: 'Uses AI to analyze and predict trends in the stock market.',
@@ -33,7 +33,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-01',
-    index: '02',
+    index: '05',
     title: 'YaatraSetu',
     tag: 'Web · Generative AI',
     summary:
@@ -52,7 +52,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-02',
-    index: '03',
+    index: '04',
     title: 'KrishiSetu',
     tag: 'Web · AgriTech',
     summary: 'A digital marketplace connecting farmers directly with buyers for fair, transparent trade.',
@@ -70,7 +70,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-03',
-    index: '04',
+    index: '06',
     title: 'UrjaSetu',
     tag: 'Web · Sustainability',
     summary: 'A community-driven platform for renewable energy trading, awareness and collaboration.',
@@ -88,7 +88,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-04',
-    index: '05',
+    index: '07',
     title: 'JanSetu',
     tag: 'Web · Civic Tech',
     summary: 'A citizen engagement platform to report civic issues, monitor resolutions, and get real-time city alerts.',
@@ -106,7 +106,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-05',
-    index: '06',
+    index: '01',
     title: 'Placement Portal V2',
     tag: 'Full-stack · Career Tech',
     summary: 'A centralized placement management platform designed to streamline student placement workflows.',
@@ -123,7 +123,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-deckify',
-    index: '07',
+    index: '03',
     title: 'Deckify - AI PPT Generator',
     tag: 'Generative AI · Productivity',
     summary: 'An AI-powered presentation generator that turns a simple prompt into a structured slide deck.',
