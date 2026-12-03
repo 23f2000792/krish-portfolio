@@ -31,7 +31,7 @@
  * competition credentials, filterable by category, cards linking to verification URLs where
  * available.
  */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { colors, fonts } from './theme';
 import { CustomCursor } from './components/CustomCursor';
 import { GrainOverlay } from './components/GrainOverlay';
@@ -49,8 +49,26 @@ import { Leadership } from './components/Leadership';
 import { Contact } from './components/Contact';
 
 export const App = () => {
+    const [themeMode, setThemeMode] = useState<'dark' | 'light'>(() => {
+        try {
+            return localStorage.getItem('krish-portfolio-theme') === 'light' ? 'light' : 'dark';
+        } catch {
+            return 'dark';
+        }
+    });
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = themeMode;
+        try {
+            localStorage.setItem('krish-portfolio-theme', themeMode);
+        } catch {
+            // Theme still works for this session if storage is unavailable.
+        }
+    }, [themeMode]);
+
     return (
         <div
+            data-theme={themeMode}
             style={{
                 position: 'relative',
                 backgroundColor: colors.bg,
@@ -63,7 +81,7 @@ export const App = () => {
             <GrainOverlay />
             <CustomCursor />
             <ScrollProgress />
-            <Nav />
+            <Nav themeMode={themeMode} onToggleTheme={() => setThemeMode((mode) => mode === 'dark' ? 'light' : 'dark')} />
             <main>
                 <Hero />
                 <TaglineStrip />
