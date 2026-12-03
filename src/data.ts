@@ -214,8 +214,8 @@ export const caseFiles: CaseFile[] = [
 
 export const stats = [
   { label: 'Projects', value: '11' },
-  { label: 'Event Registrations', value: '4,000+' },
-  { label: 'Events Led', value: '30+' },
+  { label: 'Community Impact', value: '5,000+' },
+  { label: 'Events Led', value: '100+' },
   { label: 'Technical Write-up', value: '1' },
 ];
 
