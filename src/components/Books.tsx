@@ -6,7 +6,7 @@ import { books } from '../books';
 
 export const Books: React.FC = () => {
   return (
-    <section id="books" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.warm }}>
+    <section id="books" className="portfolio-aligned-section books-section" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.warm }}>
       <Reveal>
         <span style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: colors.accent }}>05. Books</span>
       </Reveal>

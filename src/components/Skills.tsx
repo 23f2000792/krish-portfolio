@@ -12,7 +12,7 @@ const groups: { label: string; items: string[] }[] = [
 
 export const Skills: React.FC = () => {
   return (
-    <section id="skills" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.neutral }}>
+    <section id="skills" className="portfolio-aligned-section skills-section" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.neutral }}>
       <Reveal>
         <span style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: colors.accent }}>03. Skills &amp; stack</span>
       </Reveal>
