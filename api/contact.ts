@@ -104,8 +104,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     `<p style="margin:0;color:#c8bdad;font-size:15px;line-height:1.8">Your message has made it to my inbox. I appreciate you taking the time to write.</p>
      <div style="margin-top:22px;padding:18px;border:1px solid #302a23;border-radius:10px;background:#100f0d">
      <div style="font-size:10px;letter-spacing:2px;color:#5fd4c4;text-transform:uppercase;margin-bottom:10px">A quick note</div>
-     <p style="margin:0;color:#d8cebf;font-size:14px;line-height:1.8">I’ll review your enquiry and get back to you as soon as I can. You don’t need to submit it again.</p></div>`,
-    `If your message is time-sensitive, you can reply to this email.`
+     <p style="margin:0;color:#d8cebf;font-size:14px;line-height:1.8">I’ll review your enquiry and get back to you as soon as I can. You don’t need to submit it again.</p></div>`
   );
   const notificationHtml = emailShell(
     `New portfolio enquiry`,
