@@ -1,69 +1,70 @@
 import React from 'react';
-import { colors, fonts, zones, type } from '../theme';
 import { Reveal } from './Reveal';
 import { thoughts } from '../data';
 
 export const Thoughts: React.FC = () => {
+  const research = thoughts.find((t) => t.id === 'thought-02');
+  const memoir = thoughts.find((t) => t.id === 'thought-01');
+
   return (
-    <section id="thoughts" style={{ padding: '10rem 4vw', borderTop: `1px solid ${colors.border}`, background: zones.cool }}>
-      <Reveal>
-        <span style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: colors.accent }}>04. Thoughts</span>
-      </Reveal>
+    <section id="thoughts" className="thoughts-section">
+      <div className="thoughts-inner">
+        <Reveal>
+          <span className="thoughts-kicker"><i>04</i> / NOTES, RESEARCH & WRITING</span>
+        </Reveal>
+        <div className="thoughts-heading">
+          <Reveal delayMs={50}>
+            <h2>Work has a story.<br /><em>Here is some of mine.</em></h2>
+          </Reveal>
+          <Reveal delayMs={100}>
+            <p>Occasional write-ups on what I build, what I learn, and the people and experiences that stay with me after the work is done.</p>
+          </Reveal>
+        </div>
 
-      <h2
-        style={{
-          ...type.h2,
-          color: colors.text,
-          margin: '2rem 0 4rem',
-          maxWidth: '680px',
-        }}
-      >
-        <Reveal>Notes from building and leading, written down.</Reveal>
-      </h2>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', maxWidth: '900px' }}>
-        {thoughts.map((t, i) => {
-          const accentColor = i % 2 === 0 ? colors.accent : colors.accent2;
-          return (
-            <Reveal key={t.id} delayMs={i * 80}>
-              <a
-                href="#thoughts"
-                onClick={(e) => e.preventDefault()}
-                data-magnetic="true"
-                style={{
-                  display: 'flex',
-                  background: colors.panel,
-                  border: `1px solid ${colors.border}`,
-                  borderRadius: '14px',
-                  overflow: 'hidden',
-                  textDecoration: 'none',
-                  color: colors.text,
-                }}
-              >
-                <div style={{ width: '6px', background: accentColor, flexShrink: 0 }} />
-                <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: '2rem', padding: '1.75rem', flex: 1 }}>
-                  <span style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: accentColor }}>{t.date}</span>
-                  <div>
-                    <div style={{ fontFamily: fonts.serif, fontStyle: 'italic', fontWeight: 400, fontSize: '1.4rem', letterSpacing: '-0.01em', marginBottom: '0.6rem' }}>
-                      {t.title}
-                    </div>
-                    <div style={{ fontFamily: fonts.sans, fontSize: '0.92rem', color: colors.textMuted, lineHeight: 1.7, marginBottom: '0.9rem' }}>
-                      {t.excerpt}
-                    </div>
-                    <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                      {t.tags.map((tag) => (
-                        <span key={tag} style={{ fontFamily: fonts.mono, fontSize: '0.65rem', color: colors.textMuted, border: `1px solid ${colors.border}`, padding: '0.2rem 0.55rem', borderRadius: '20px' }}>
-                          {tag}
-                        </span>
-                      ))}
-                      <span style={{ fontFamily: fonts.mono, fontSize: '0.68rem', color: colors.textFaint }}>{t.readTime}</span>
-                    </div>
+        {research && (
+          <Reveal delayMs={130}>
+            <article className="thought-feature">
+              <div className="thought-feature-top">
+                <span>RESEARCH NOTE <b>01</b></span>
+                <span>30 MIN READ · MODEL EVALUATION</span>
+              </div>
+              <div className="thought-feature-body">
+                <div className="thought-feature-copy">
+                  <span className="thought-topic">NLP / TEXT CLASSIFICATION</span>
+                  <h3>{research.title}</h3>
+                  <p>Can a model tell human writing apart from AI-generated text without relying on a single tell? This write-up walks through the dataset, BERT fine-tuning, linguistic features and evaluation choices behind the experiment.</p>
+                  <div className="thought-metrics">
+                    <div><strong>0.948</strong><span>F1 SCORE</span></div>
+                    <div><strong>94.1%</strong><span>PRECISION</span></div>
+                    <div><strong>95.2%</strong><span>RECALL</span></div>
                   </div>
+                  <a className="thought-read-link" href="/articles/from-concept-to-accuracy.pdf" target="_blank" rel="noreferrer">READ THE PROJECT NOTE <b>↗</b></a>
                 </div>
-              </a>
-            </Reveal>
-          );
-        })}
+                <div className="thought-feature-art" aria-hidden="true">
+                  <span className="thought-art-index">0.948</span>
+                  <span className="thought-art-caption">FROM CONCEPT<br />TO ACCURACY</span>
+                  <div className="thought-art-lines"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+                </div>
+              </div>
+              <p className="thought-source-note">Based on the ML Challenge 2.0 project report. The reported evaluation used an 80/20 split and BERT, with sentence-length analysis and part-of-speech patterns explored alongside contextual embeddings.</p>
+            </article>
+          </Reveal>
+        )}
+
+        {memoir && (
+          <Reveal delayMs={180}>
+            <a className="thought-memoir" href="#books">
+              <div className="thought-memoir-number">02</div>
+              <div className="thought-memoir-copy">
+                <span>PERSONAL WRITING · COLLEGE & LEADERSHIP</span>
+                <h3>{memoir.title}</h3>
+                <p>{memoir.excerpt}</p>
+              </div>
+              <span className="thought-memoir-link">EXPLORE THE BOOK <b>↗</b></span>
+            </a>
+          </Reveal>
+        )}
+        <div className="thoughts-endnote"><span>NOT EVERYTHING WORTH BUILDING IS SOFTWARE.</span><span>FIELD NOTES / KG</span></div>
       </div>
     </section>
   );

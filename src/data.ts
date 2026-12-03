@@ -363,16 +363,16 @@ export const thoughts: Thought[] = [
     date: 'July 2026',
     title: 'When We Were Twenty',
     excerpt:
-      "A memoir about friendship, leadership, mistakes, and the unforgettable summer of Paradox 2026. More than a story about events, it's about the people who quietly changed who we became.",
+      "A personal account of the friendships, hard calls, behind-the-scenes work and unexpected lessons that shaped my time around Paradox 2026. The events are the setting. The people are the point.",
     tags: ['Memoir', 'Leadership', 'Friendship', 'College Life'],
-    readTime: '5 to 6 hour read',
+    readTime: 'Book project',
   },
   {
     id: 'thought-02',
     date: 'December 24, 2024',
     title: 'From Concept to Accuracy: Building an ML Model to Detect AI-Generated Text',
     excerpt:
-      'A walkthrough of building a model to detect AI-generated text, achieving high accuracy with an F1 score of 0.948.',
+      'A practical account of the ML Challenge 2.0 model: the dataset choices, BERT fine-tuning, language-pattern experiments and evaluation that led to a 0.948 F1 score.',
     tags: ['Machine Learning', 'AI Detection', 'NLP'],
     readTime: '30 min read',
   },

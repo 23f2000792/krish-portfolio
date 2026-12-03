@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * Returns a ref + boolean for a clip-path reveal on scroll — the element
+ * Returns a ref + boolean for a clip-path reveal on scroll - the element
  * stays fully present in the DOM (no layout shift) and un-clips/settles into
  * place the first time it crosses the viewport threshold. Deliberately not a
  * fade+translateY, which is the default every templated site reaches for.

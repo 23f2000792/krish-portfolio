@@ -1,4 +1,4 @@
-# Krish Gupta — Premium Responsive Portfolio
+# Krish Gupta - Premium Responsive Portfolio
 
 Standalone Vite + React + TypeScript portfolio.
 

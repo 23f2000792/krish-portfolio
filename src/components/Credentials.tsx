@@ -94,7 +94,7 @@ export const Credentials: React.FC = () => {
                   {cred.verificationUrl && <span className="credential-verified">VERIFIABLE ✓</span>}
                 </div>
                 <div className="credential-copy">
-                  <div className="credential-date">{cred.date} <span>—</span> {cred.organization}</div>
+                  <div className="credential-date">{cred.date} <span>-</span> {cred.organization}</div>
                   <h3>{cred.title}</h3>
                   <p>{cred.description}</p>
                   <div className="credential-skills">

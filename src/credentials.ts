@@ -347,4 +347,27 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://sportify.iitmbs.org/verify/MM-K-2025-001',
     imageKey: 'certMindMuse',
   },
+
+  {
+    id: 35,
+    title: 'Advanced Certificate in Machine Learning and Data Science',
+    organization: 'IIT Madras, Centre for Outreach and Digital Education',
+    date: 'Completed',
+    category: 'tech',
+    description: 'Completed the Advanced Certificate in Machine Learning and Data Science through IIT Madras CODE.',
+    skills: ['Machine Learning', 'Data Science', 'Applied AI'],
+    issuedBy: 'IIT Madras, Centre for Outreach and Digital Education',
+    imageKey: 'certAdvancedMLDS',
+  },
+  {
+    id: 36,
+    title: 'Diploma in Programming',
+    organization: 'IIT Madras BS Degree Program',
+    date: 'May 2026',
+    category: 'tech',
+    description: 'Completed the credit requirements for the Diploma in Programming by the May 2026 term.',
+    skills: ['Programming', 'Computer Science', 'Software Development'],
+    issuedBy: 'IIT Madras BS Degree Program',
+    imageKey: 'certDiplomaProgramming',
+  },
 ];

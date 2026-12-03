@@ -1,3 +1,5 @@
+import certAdvancedMLDS from './certificates/certAdvancedMLDS.webp';
+import certDiplomaProgramming from './certificates/certDiplomaProgramming.webp';
 import certMindMuse from './certificates/certMindMuse.webp';
 import certSaavanDeputyCore from './certificates/certSaavanDeputyCore.webp';
 import certIplAuctionVolunteer from './certificates/certIplAuctionVolunteer.webp';
@@ -20,5 +22,5 @@ export {
   certSportifyDeputySecretary, certSundarbansCoordinator, certByotHuffman,
   certCryptography, certLangchain, certPowerBI, certHuffmanSep, certISRO,
   certIITKgpStatistics, certHackerRankIntern, certNptelPython, certMindMuse,
-  certNptelScientificWriting,
+  certNptelScientificWriting, certAdvancedMLDS, certDiplomaProgramming,
 };

@@ -133,7 +133,7 @@ export const Hero: React.FC = () => {
         <div style={{ maxWidth: '560px', marginTop: '2.5rem' }}>
           <Reveal delayMs={160}>
             <p style={{ fontFamily: fonts.sans, fontSize: 'clamp(1rem, 1.6vw, 1.25rem)', color: colors.textMuted, lineHeight: 1.7, margin: 0 }}>
-              BS in Data Science at IIT Madras, AI minor from IIT Ropar. I build machine
+              BS in Data Science at IIT Madras, with a major in AI from IIT Ropar. I build machine
               learning systems, run applied research, and lead student communities that
               actually get things done.
             </p>
