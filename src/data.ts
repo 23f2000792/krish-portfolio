@@ -13,9 +13,27 @@ export interface CaseFile {
 }
 
 export const caseFiles: CaseFile[] = [
+{
+    id: 'proj-07',
+    index: '01',
+    title: 'Stock Market Trend Analyzer',
+    tag: 'Machine Learning',
+    summary: 'Uses AI to analyze and predict trends in the stock market.',
+    detail:
+      'An LSTM network trained on historical stock data after extensive preprocessing and feature engineering, aimed at finding directional patterns in notoriously volatile financial data.',
+    metrics: [
+      { label: 'Status', value: 'Research' },
+      { label: 'Model', value: 'LSTM' },
+      { label: 'Result', value: 'Notable test-set accuracy' },
+    ],
+    stack: ['Python', 'TensorFlow', 'LSTM', 'Time Series', 'Finance'],
+    github: 'https://github.com/23f2000792/ai-market-trend-analysis',
+    demo: 'https://ai-market-trend-analysis-v5.streamlit.app',
+    imageKey: 'projStockmarket',
+  },
   {
     id: 'proj-01',
-    index: '01',
+    index: '02',
     title: 'YaatraSetu',
     tag: 'Web · Generative AI',
     summary:
@@ -34,7 +52,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-02',
-    index: '02',
+    index: '03',
     title: 'KrishiSetu',
     tag: 'Web · AgriTech',
     summary: 'A digital marketplace connecting farmers directly with buyers for fair, transparent trade.',
@@ -52,7 +70,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-03',
-    index: '03',
+    index: '04',
     title: 'UrjaSetu',
     tag: 'Web · Sustainability',
     summary: 'A community-driven platform for renewable energy trading, awareness and collaboration.',
@@ -70,7 +88,7 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-04',
-    index: '04',
+    index: '05',
     title: 'JanSetu',
     tag: 'Web · Civic Tech',
     summary: 'A citizen engagement platform to report civic issues, monitor resolutions, and get real-time city alerts.',
@@ -88,25 +106,24 @@ export const caseFiles: CaseFile[] = [
   },
   {
     id: 'proj-05',
-    index: '05',
-    title: 'Deckify, AI PPT Generator',
-    tag: 'Generative AI',
-    summary: 'AI-powered app that generates presentation slides automatically from a simple prompt.',
-    detail:
-      'An LLM-driven content generation pipeline behind a Next.js frontend, served from a serverless backend for scalability.',
+    index: '06',
+    title: 'Placement Portal V2',
+    tag: 'Full-stack · Career Tech',
+    summary: 'A centralized placement management platform designed to streamline student placement workflows.',
+    detail: 'A major full-stack project with a dedicated student-facing portal and authentication flow. The platform brings placement-related access and workflows into one interface, with a live deployment and source repository for review.',
     metrics: [
-      { label: 'Status', value: 'Shipped' },
-      { label: 'Impact', value: '~70% faster deck creation' },
-      { label: 'Stack', value: 'LLM · Next.js' },
+      { label: 'Status', value: 'Deployed' },
+      { label: 'Type', value: 'Major full-stack project' },
+      { label: 'Access', value: 'Student placement portal' },
     ],
-    stack: ['AI', 'LLM', 'Next.js', 'Productivity'],
-    github: 'https://github.com/23f2000792/deckify-ppt-generator',
-    demo: 'https://deckify-ppt-generator.vercel.app/',
-    imageKey: 'projDeckify',
+    stack: ['Full-stack Development', 'Authentication', 'Web Application'],
+    github: 'https://github.com/23f2000792/Placement-Portal-V2',
+    demo: 'https://placement-portal-v2-woad.vercel.app/login',
+    imageKey: 'projPlacementPortal',
   },
   {
     id: 'proj-06',
-    index: '06',
+    index: '07',
     title: 'LLM Agent',
     tag: 'Agents · LLM',
     summary: 'A browser-based agent with multi-tool reasoning capabilities built on top of LLMs.',
@@ -121,24 +138,6 @@ export const caseFiles: CaseFile[] = [
     github: 'https://github.com/23f2000792/llm_agent',
     demo: 'https://llm-agent-five.vercel.app/',
     imageKey: 'projLlmagent',
-  },
-  {
-    id: 'proj-07',
-    index: '07',
-    title: 'Stock Market Trend Analyzer',
-    tag: 'Machine Learning',
-    summary: 'Uses AI to analyze and predict trends in the stock market.',
-    detail:
-      'An LSTM network trained on historical stock data after extensive preprocessing and feature engineering, aimed at finding directional patterns in notoriously volatile financial data.',
-    metrics: [
-      { label: 'Status', value: 'Research' },
-      { label: 'Model', value: 'LSTM' },
-      { label: 'Result', value: 'Notable test-set accuracy' },
-    ],
-    stack: ['Python', 'TensorFlow', 'LSTM', 'Time Series', 'Finance'],
-    github: 'https://github.com/23f2000792/ai-market-trend-analysis',
-    demo: 'https://ai-market-trend-analysis-v5.streamlit.app',
-    imageKey: 'projStockmarket',
   },
   {
     id: 'proj-08',

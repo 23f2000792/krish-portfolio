@@ -37,17 +37,18 @@ export const Projects: React.FC = () => {
 
       <div className="project-showcase-grid">
         {caseFiles.map((proj, i) => {
+          const isFeatured = proj.id === 'proj-07';
           const isOpen = openId === proj.id;
           const image = imageFor(proj.imageKey);
           const accentColor = i % 2 === 0 ? colors.accent : colors.accent2;
           return (
-            <Reveal key={proj.id} delayMs={Math.min(i, 5) * 65} className={`project-reveal ${i === 0 ? 'project-featured-reveal' : ''}`}>
+            <Reveal key={proj.id} delayMs={Math.min(i, 5) * 65} className={`project-reveal ${isFeatured ? 'project-featured-reveal' : ''}`}>
               <TiltCard
                 maxTilt={i === 0 ? 2.5 : 3.5}
                 onClick={() => setOpenId(isOpen ? null : proj.id)}
                 style={{ height: '100%' }}
               >
-                <article className={`project-card ${i === 0 ? 'project-card-featured' : ''} ${isOpen ? 'project-card-open' : ''}`}>
+                <article className={`project-card ${isFeatured ? 'project-card-featured' : ''} ${isOpen ? 'project-card-open' : ''}`}>
                   <button
                     type="button"
                     className="project-card-main"
@@ -63,7 +64,7 @@ export const Projects: React.FC = () => {
                       <div className="project-visual-shade" />
                       <span className="project-index">{proj.index} <i>—</i> CASE STUDY</span>
                       <span className="project-open-mark">{isOpen ? '−' : '+'}</span>
-                      {i === 0 && <span className="project-feature-label">FEATURED PROJECT</span>}
+                      {isFeatured && <span className="project-feature-label">FEATURED PROJECT</span>}
                     </div>
                     <div className="project-copy">
                       <div className="project-meta-line">

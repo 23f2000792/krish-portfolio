@@ -3,9 +3,10 @@ import { colors } from '../theme';
 import { Reveal } from './Reveal';
 import { credentials, type Credential } from '../credentials';
 import * as certMedia from '../brand/cert_media';
+import * as uploadedCertMedia from '../brand/certificates';
 
 const certImageFor = (key?: string): string | undefined =>
-  key ? (certMedia as Record<string, string>)[key] : undefined;
+  key ? ((uploadedCertMedia as Record<string, string>)[key] ?? (certMedia as Record<string, string>)[key]) : undefined;
 
 const categories: { id: Credential['category'] | 'all'; label: string }[] = [
   { id: 'all', label: 'All credentials' },
