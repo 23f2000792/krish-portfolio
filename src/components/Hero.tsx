@@ -38,6 +38,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="top"
+      className="hero-fullbleed"
       style={{
         minHeight: '100vh',
         display: 'flex',

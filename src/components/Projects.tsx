@@ -65,7 +65,7 @@ export const Projects: React.FC = () => {
 
       <div className="project-showcase-grid">
         {visibleProjects.map((proj, i) => {
-          const isFeatured = filter === 'All work' && proj.id === 'proj-07';
+          const isFeatured = filter === 'All work' && proj.id === 'proj-05';
           const isOpen = openId === proj.id;
           const image = imageFor(proj.imageKey);
           const accentColor = i % 2 === 0 ? colors.accent : colors.accent2;

@@ -12,26 +12,25 @@ export interface CaseFile {
   imageKey?: string;
 }
 
-export const caseFiles: CaseFile[] = [
+export const caseFiles: CaseFile[
 {
-    id: 'proj-07',
+    id: 'proj-05',
     index: '01',
-    title: 'Stock Market Trend Analyzer',
-    tag: 'Machine Learning',
-    summary: 'Explores whether historical price patterns can offer useful signals about future market movement.',
-    detail:
-      'This project treats market prices as a time series rather than a collection of isolated values. Historical data is cleaned and prepared for an LSTM model, then used to study how sequence-based learning behaves on noisy financial signals. It is an experimental forecasting project, not a trading recommendation.',
+    title: 'Placement Portal V2',
+    tag: 'Full-stack · Career Tech',
+    summary: 'A student-facing placement portal intended to bring placement information and related actions into one organized, authenticated experience instead of making students navigate disconnected channels.',
+    detail: 'Placement Portal V2 is built around a practical campus problem: students need a consistent place to access placement-related information and workflows. The project provides a dedicated login-based portal and a central interface for those activities. I am presenting it as a full-stack product build, with the live application and source code available for review. The emphasis is on making placement-related access easier to find and use through a single student-facing experience.',
     metrics: [
-      { label: 'Status', value: 'Research' },
-      { label: 'Model', value: 'LSTM' },
-      { label: 'Result', value: 'Model evaluation' },
+      { label: 'Status', value: 'Deployed' },
+      { label: 'Purpose', value: 'Student placement workflows' },
+      { label: 'Access', value: 'Authenticated portal' },
     ],
-    stack: ['Python', 'TensorFlow', 'LSTM', 'Time Series', 'Finance'],
-    github: 'https://github.com/23f2000792/ai-market-trend-analysis',
-    demo: 'https://ai-market-trend-analysis-v5.streamlit.app',
-    imageKey: 'projStockmarket',
+    stack: ['Full-stack Development', 'Authentication', 'Web Application'],
+    github: 'https://github.com/23f2000792/Placement-Portal-V2',
+    demo: 'https://placement-portal-v2-woad.vercel.app/login',
+    imageKey: 'projPlacementPortal',
   },
-  {
+{
     id: 'proj-01',
     index: '02',
     title: 'YatraSetu',
@@ -50,7 +49,7 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://yatra-setu-nu.vercel.app/',
     imageKey: 'projYatrasetu',
   },
-  {
+{
     id: 'proj-02',
     index: '03',
     title: 'KrishiSetu',
@@ -68,7 +67,7 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://krishi-setu-beta.vercel.app/',
     imageKey: 'projKrishisetu',
   },
-  {
+{
     id: 'proj-03',
     index: '04',
     title: 'UrjaSetu',
@@ -86,7 +85,7 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://urja-setu-seven.vercel.app/',
     imageKey: 'projUrjasetu',
   },
-  {
+{
     id: 'proj-04',
     index: '05',
     title: 'JanSetu',
@@ -104,26 +103,9 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://jan-setu-one.vercel.app/',
     imageKey: 'projJansetu',
   },
-  {
-    id: 'proj-05',
-    index: '06',
-    title: 'Placement Portal V2',
-    tag: 'Full-stack · Career Tech',
-    summary: 'A student-facing placement portal intended to bring placement information and related actions into one organized, authenticated experience instead of making students navigate disconnected channels.',
-    detail: 'Placement Portal V2 is built around a practical campus problem: students need a consistent place to access placement-related information and workflows. The project provides a dedicated login-based portal and a central interface for those activities. I am presenting it as a full-stack product build, with the live application and source code available for review. The emphasis is on making placement-related access easier to find and use through a single student-facing experience.',
-    metrics: [
-      { label: 'Status', value: 'Deployed' },
-      { label: 'Purpose', value: 'Student placement workflows' },
-      { label: 'Access', value: 'Authenticated portal' },
-    ],
-    stack: ['Full-stack Development', 'Authentication', 'Web Application'],
-    github: 'https://github.com/23f2000792/Placement-Portal-V2',
-    demo: 'https://placement-portal-v2-woad.vercel.app/login',
-    imageKey: 'projPlacementPortal',
-  },
-  {
+{
     id: 'proj-deckify',
-    index: '07',
+    index: '06',
     title: 'Deckify - AI PPT Generator',
     tag: 'Generative AI · Productivity',
     summary: 'A productivity tool that helps someone move from a rough topic or prompt to a first-pass presentation structure.',
@@ -138,7 +120,25 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://deckify-ppt-generator.vercel.app/',
     imageKey: 'projDeckify',
   },
-  {
+{
+    id: 'proj-08',
+    index: '07',
+    title: 'Data Analyst Agent',
+    tag: 'Data Science · Agents',
+    summary: 'A data-analysis assistant designed to take some of the repetitive first steps out of exploring a dataset.',
+    detail:
+      'The workflow accepts a dataset, performs exploratory checks, creates visual summaries, and produces a readable overview of potential patterns. It is meant to help users get oriented with unfamiliar data more quickly, while leaving interpretation and validation to the analyst.',
+    metrics: [
+      { label: 'Status', value: 'Shipped' },
+      { label: 'Stack', value: 'Python · Pandas' },
+      { label: 'Core capability', value: 'Dataset exploration and summaries' },
+    ],
+    stack: ['Python', 'Pandas', 'Matplotlib', 'AI Agent', 'Automation'],
+    github: 'https://github.com/23f2000792/TDS_Data_Analyst_Agent',
+    demo: 'https://tds-data-analyst-agent-2.onrender.com/',
+    imageKey: 'projDataanalyst',
+  },
+{
     id: 'proj-06',
     index: '08',
     title: 'LLM Agent',
@@ -156,25 +156,25 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://llm-agent-five.vercel.app/',
     imageKey: 'projLlmagent',
   },
-  {
-    id: 'proj-08',
+{
+    id: 'proj-07',
     index: '09',
-    title: 'Data Analyst Agent',
-    tag: 'Data Science · Agents',
-    summary: 'A data-analysis assistant designed to take some of the repetitive first steps out of exploring a dataset.',
+    title: 'Stock Market Trend Analyzer',
+    tag: 'Machine Learning',
+    summary: 'Explores whether historical price patterns can offer useful signals about future market movement.',
     detail:
-      'The workflow accepts a dataset, performs exploratory checks, creates visual summaries, and produces a readable overview of potential patterns. It is meant to help users get oriented with unfamiliar data more quickly, while leaving interpretation and validation to the analyst.',
+      'This project treats market prices as a time series rather than a collection of isolated values. Historical data is cleaned and prepared for an LSTM model, then used to study how sequence-based learning behaves on noisy financial signals. It is an experimental forecasting project, not a trading recommendation.',
     metrics: [
-      { label: 'Status', value: 'Shipped' },
-      { label: 'Stack', value: 'Python · Pandas' },
-      { label: 'Core capability', value: 'Dataset exploration and summaries' },
+      { label: 'Status', value: 'Research' },
+      { label: 'Model', value: 'LSTM' },
+      { label: 'Result', value: 'Model evaluation' },
     ],
-    stack: ['Python', 'Pandas', 'Matplotlib', 'AI Agent', 'Automation'],
-    github: 'https://github.com/23f2000792/TDS_Data_Analyst_Agent',
-    demo: 'https://tds-data-analyst-agent-2.onrender.com/',
-    imageKey: 'projDataanalyst',
+    stack: ['Python', 'TensorFlow', 'LSTM', 'Time Series', 'Finance'],
+    github: 'https://github.com/23f2000792/ai-market-trend-analysis',
+    demo: 'https://ai-market-trend-analysis-v5.streamlit.app',
+    imageKey: 'projStockmarket',
   },
-  {
+{
     id: 'proj-09',
     index: '10',
     title: 'News Headline Generator',
@@ -192,7 +192,7 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://huggingface.co/spaces/krish200510/headline-generator2',
     imageKey: 'projNews',
   },
-  {
+{
     id: 'proj-10',
     index: '11',
     title: 'BlastGrid',
@@ -209,7 +209,8 @@ export const caseFiles: CaseFile[] = [
     github: 'https://github.com/KrishGupta-12/BlastGrid',
     demo: 'https://blast-grid.vercel.app/',
     imageKey: 'projBlastgrid',
-  },
+  }
+
 ];
 
 export const stats = [
