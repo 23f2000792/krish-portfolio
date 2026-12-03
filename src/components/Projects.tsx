@@ -37,7 +37,7 @@ export const Projects: React.FC = () => {
           </Reveal>
           <Reveal delayMs={120}>
             <p className="showcase-intro">
-              A mix of deployed products, hackathon builds and experiments. Open a card to see what went into it and try the live version.
+              A collection of products, prototypes, and technical experiments. Each case study explains the problem it explores, what I built, and the tools behind it. Where a live demo is available, you can try it yourself.
             </p>
           </Reveal>
         </div>
