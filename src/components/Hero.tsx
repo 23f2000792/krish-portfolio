@@ -133,14 +133,12 @@ export const Hero: React.FC = () => {
         <div style={{ maxWidth: '560px', marginTop: '2.5rem' }}>
           <Reveal delayMs={160}>
             <p style={{ fontFamily: fonts.sans, fontSize: 'clamp(1rem, 1.6vw, 1.25rem)', color: colors.textMuted, lineHeight: 1.7, margin: 0 }}>
-              BS in Data Science at IIT Madras, with a major in AI from IIT Ropar. I build machine
-              learning systems, run applied research, and lead student communities that
-              actually get things done.
+              I study Data Science at IIT Madras and have pursued focused AI coursework at IIT Ropar. I enjoy turning analytical ideas into working software, testing them against real use cases, and bringing teams together to deliver.
             </p>
           </Reveal>
         </div>
 
-        <div style={{ marginTop: '2rem' }}>
+        <div className="hero-actions" style={{ marginTop: '2rem', display: 'flex', alignItems: 'center', gap: '0.9rem', flexWrap: 'wrap' }}>
           <Reveal delayMs={200}>
             <button
               onClick={handleDownloadResume}
@@ -162,6 +160,9 @@ export const Hero: React.FC = () => {
             >
               Download resume ↓
             </button>
+          </Reveal>
+          <Reveal delayMs={240}>
+            <a href="#projects" className="hero-project-link">Explore selected work <span aria-hidden="true">↘</span></a>
           </Reveal>
         </div>
       </div>

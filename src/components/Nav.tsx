@@ -5,6 +5,7 @@ const navItems = [
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'thoughts', label: 'Writing' },
   { id: 'books', label: 'Books' },
   { id: 'credentials', label: 'Credentials' },
   { id: 'leadership', label: 'Leadership' },
@@ -94,6 +95,7 @@ export const Nav: React.FC = () => {
           return (
             <button
               key={item.id}
+              aria-current={isActive ? 'location' : undefined}
               data-magnetic="true"
               onClick={() => scrollTo(item.id)}
               style={{
