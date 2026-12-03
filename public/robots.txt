@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\nSitemap: https://krishgupta.in/sitemap.xml\n

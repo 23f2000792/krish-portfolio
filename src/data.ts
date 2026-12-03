@@ -213,10 +213,10 @@ export const caseFiles: CaseFile[] = [
 ];
 
 export const stats = [
-  { label: 'Projects', value: '20+' },
-  { label: 'Community Impact', value: '5000+' },
+  { label: 'Projects', value: '11' },
+  { label: 'Event Registrations', value: '4,000+' },
   { label: 'Events Led', value: '30+' },
-  { label: 'Research Works', value: '2' },
+  { label: 'Technical Write-up', value: '1' },
 ];
 
 export const skills = {
@@ -274,7 +274,7 @@ export const experiences: ExperienceEntry[] = [
       'Driving planning, coordination, and execution of sports and esports activities under Paradox as a Deputy Core of the Sports Department.',
     achievements: [
       "Organized Saavan '26, coordinating 9 online sports and esports events across registrations, operations, logistics, and cross-functional teams",
-      'Coordinated execution across events with 6,500+ participant registrations spanning multiple sports and esports formats',
+      'Coordinated registrations and delivery across the nine-event online sports and esports lineup.',
       'Managed end-to-end operational workflows including registration systems, event SOPs, participant support, and dashboards',
     ],
   },
@@ -285,7 +285,7 @@ export const experiences: ExperienceEntry[] = [
     description:
       'Led operations of the official Sports Society of the IIT Madras BS Degree Programme, coordinating 7 functional departments.',
     achievements: [
-      'Directed planning and execution of 30+ online and offline events, including Paradox 2026 and Rashtriya Khel Mahotsav, serving 5,000+ participant registrations',
+      'Helped plan and execute 30+ online and offline sports activities, including events during Paradox 2026 and Rashtriya Khel Mahotsav.',
       "Founded Sportify HER, a women-centric sports initiative focused on expanding female participation",
       'Designed SOPs, analytics dashboards, documentation systems, and event workflows, improving operational consistency',
       'Led collaboration with faculty, student leaders, volunteers, external organizations, and media teams across logistics, publicity, sponsorships, and execution',
@@ -296,10 +296,10 @@ export const experiences: ExperienceEntry[] = [
     role: 'Regional Coordinator',
     duration: 'Aug 2024 to Jul 2025',
     description:
-      'Coordinated regional operations for the Chandigarh Region, conducting 25+ community events with average participation of 500+ students and 3 meetups averaging 40+ students.',
+      'Coordinated regional community activities for the Chandigarh Region and helped organize student meetups and engagement initiatives.',
     achievements: [
-      "Co-founded Aryavarta Sangam and contributed to the Voices of Power series with 5,000+ attendees",
-      'Facilitated feedback sessions and grievance redressals, reducing communication delays with central teams by 30%',
+      "Co-founded Aryavarta Sangam and contributed to the Voices of Power series.",
+      'Facilitated feedback sessions and grievance redressals, helping students communicate issues to central teams.',
     ],
   },
   {
@@ -308,9 +308,9 @@ export const experiences: ExperienceEntry[] = [
     duration: 'Apr 2025 to Jun 2025',
     description: 'Managed large-scale event planning and execution for college fest activities.',
     achievements: [
-      'Successfully organized event for 1200+ participants',
-      'Reduced planning time by 30% through process optimization',
-      'Led team of 20+ volunteers across multiple departments',
+      'Led planning and execution of Kampus Run as an event head.',
+      'Coordinated event planning, operations and volunteer responsibilities.',
+      'Worked with volunteers and cross-functional teams during event delivery.',
     ],
   },
   {
@@ -320,8 +320,8 @@ export const experiences: ExperienceEntry[] = [
     description: "Led editorial operations and content strategy for 'Saṃskṛta Makarandah', the Sanskrit publication.",
     achievements: [
       'Coordinated writers and reviewers to ensure quality',
-      'Increased publication readership by 60%',
-      'Streamlined editorial workflow, reducing production time by 25%',
+      'Worked on editorial planning and publication quality.',
+      'Coordinated the editorial workflow from contributions through review.',
     ],
   },
   {
@@ -330,9 +330,9 @@ export const experiences: ExperienceEntry[] = [
     duration: 'Jun 2024 to Oct 2024',
     description: 'Led content development for newsletters and magazines featuring sports news and analytics.',
     achievements: [
-      'Published 12+ research articles on sports analytics',
-      'Established research collaboration with 5+ institutions',
-      'Developed data-driven insights improving platform engagement by 45%',
+      'Produced sports-related research and publication content.',
+      'Supported research and publication initiatives within the society.',
+      'Contributed data-informed content and analysis for student-facing publications.',
     ],
   },
   {
@@ -341,9 +341,9 @@ export const experiences: ExperienceEntry[] = [
     duration: 'Aug 2024 to Jan 2025',
     description: 'Connected with industry professionals and supported placement initiatives for students.',
     achievements: [
-      'Facilitated connections with 50+ industry professionals',
-      'Improved placement success rate by 15%',
-      'Organized career development workshops for 200+ students',
+      'Supported outreach to industry professionals.',
+      'Helped communicate placement initiatives and opportunities to students.',
+      'Supported career development and outreach activities.',
     ],
   },
 ];

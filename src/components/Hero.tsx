@@ -113,7 +113,7 @@ export const Hero: React.FC = () => {
 
       <div className="hero-copy" style={{ position: 'relative', zIndex: 2, maxWidth: '680px' }}>
         <div style={{ fontFamily: fonts.mono, fontSize: '0.78rem', color: colors.accent, marginBottom: '1.5rem' }}>
-          <Reveal>AI and data science. I build things, study what works, and teach what I learn.</Reveal>
+          <Reveal>Data science, applied machine learning, software, and student operations.</Reveal>
         </div>
 
         <h1

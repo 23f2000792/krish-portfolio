@@ -33,7 +33,7 @@ export const Projects: React.FC = () => {
             <span className="showcase-kicker"><span>02</span> / SELECTED WORK</span>
           </Reveal>
           <Reveal delayMs={70}>
-            <h2 className="showcase-title">Ideas into <em>impact.</em></h2>
+            <h2 className="showcase-title">Selected <em>projects.</em></h2>
           </Reveal>
           <Reveal delayMs={120}>
             <p className="showcase-intro">
@@ -134,7 +134,7 @@ export const Projects: React.FC = () => {
         })}
       </div>
       <div className="showcase-footer-line">
-        <span>BUILT WITH CURIOSITY. REFINED THROUGH EXECUTION.</span>
+        <span>PROJECTS, EXPERIMENTS AND BUILDS.</span>
         <a href="https://github.com/23f2000792" target="_blank" rel="noreferrer">MORE ON GITHUB ↗</a>
       </div>
     </section>
