@@ -40,11 +40,20 @@ export const Thoughts: React.FC = () => {
                   </div>
                   <a className="thought-read-link" href="/articles/from-concept-to-accuracy.pdf" target="_blank" rel="noreferrer">READ THE PROJECT NOTE <b>↗</b></a>
                 </div>
-                <div className="thought-feature-art" aria-hidden="true">
-                  <span className="thought-art-index">0.948</span>
-                  <span className="thought-art-caption">FROM CONCEPT<br />TO ACCURACY</span>
-                  <div className="thought-art-lines"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
-                </div>
+                <aside className="thought-feature-art" aria-label="Model evaluation summary">
+                  <div className="thought-art-heading"><span>MODEL PERFORMANCE</span><span>01 / 03</span></div>
+                  <div className="thought-score-row">
+                    <span className="thought-score-label">F1</span>
+                    <strong>0.948</strong>
+                    <span className="thought-score-context">reported<br />score</span>
+                  </div>
+                  <div className="thought-score-bars">
+                    <div><span>Precision</span><b>94.1%</b><i><em style={{width:'94.1%'}} /></i></div>
+                    <div><span>Recall</span><b>95.2%</b><i><em style={{width:'95.2%'}} /></i></div>
+                    <div><span>F1 score</span><b>94.8%</b><i><em style={{width:'94.8%'}} /></i></div>
+                  </div>
+                  <span className="thought-art-caption">FROM CONCEPT TO ACCURACY</span>
+                </aside>
               </div>
               <p className="thought-source-note">Based on the ML Challenge 2.0 project report. The reported evaluation used an 80/20 split and BERT, with sentence-length analysis and part-of-speech patterns explored alongside contextual embeddings.</p>
             </article>

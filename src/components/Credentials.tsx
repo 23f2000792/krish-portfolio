@@ -108,6 +108,16 @@ export const Credentials: React.FC = () => {
                       <span className="credential-no-link">PORTFOLIO RECORD</span>
                     )}
                   </div>
+                  {image && (
+                    <a
+                      className="credential-download"
+                      href={image}
+                      download={`${cred.title.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()}.webp`}
+                      aria-label={`Download ${cred.title} certificate`}
+                    >
+                      DOWNLOAD CERTIFICATE <b>↓</b>
+                    </a>
+                  )}
                 </div>
               </article>
             </Reveal>

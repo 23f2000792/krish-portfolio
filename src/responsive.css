@@ -844,3 +844,56 @@ main > section:not(#top) > * { position: relative; }
  .thought-feature-top { padding:.85rem 1rem; }
  .thought-source-note { padding:1rem; }
 }
+
+/* Refined research note: restrained hierarchy, no oversized decorative score */
+.thought-feature-art {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  padding:clamp(1.4rem,3vw,2.5rem);
+  min-height:0;
+  background:
+    radial-gradient(ellipse at 90% 0%,rgba(95,212,196,.07),transparent 48%),
+    #171613;
+  border-left:1px solid rgba(246,239,228,.1);
+}
+.thought-art-heading {
+  display:flex;justify-content:space-between;gap:1rem;
+  color:#827767;font:.58rem/1.4 "SF Mono","Courier New",monospace;letter-spacing:.12em;
+}
+.thought-art-heading span:last-child { color:#5fd4c4; }
+.thought-score-row {
+  display:grid;grid-template-columns:38px auto 1fr;align-items:center;gap:1rem;
+  margin:2.2rem 0 1.8rem;padding:1.3rem 0;
+  border-top:1px solid rgba(246,239,228,.12);
+  border-bottom:1px solid rgba(246,239,228,.12);
+}
+.thought-score-label {
+  display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(95,212,196,.45);
+  border-radius:50%;color:#5fd4c4;font:.65rem "SF Mono","Courier New",monospace;
+}
+.thought-score-row strong { color:#f6efe4;font:500 clamp(3.2rem,5vw,5.1rem)/.9 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em; }
+.thought-score-context { color:#827767;font:.62rem/1.5 "SF Mono","Courier New",monospace;letter-spacing:.04em; }
+.thought-score-bars { display:flex;flex-direction:column;gap:1.15rem; }
+.thought-score-bars div { display:grid;grid-template-columns:1fr auto;gap:.45rem .8rem;align-items:center; }
+.thought-score-bars span { color:#b3a894;font-size:.78rem; }
+.thought-score-bars b { color:#e9e1d5;font:500 .78rem "SF Mono","Courier New",monospace; }
+.thought-score-bars i { grid-column:1/-1;height:3px;background:rgba(246,239,228,.09);overflow:hidden; }
+.thought-score-bars i em { display:block;height:100%;background:#5fd4c4; }
+.thought-feature-art .thought-art-caption { margin-top:auto;padding-top:2rem;text-align:left;letter-spacing:.13em; }
+.credential-download {
+  display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;
+  margin-top:1rem;padding:.8rem 0;border-top:1px solid rgba(246,239,228,.1);
+  color:#5fd4c4;text-decoration:none;
+  font:700 .62rem/1.4 "SF Mono","Courier New",monospace;letter-spacing:.09em;
+}
+.credential-download b {font-size:1rem;transition:transform .2s;}
+.credential-download:hover {color:#f6efe4;}
+.credential-download:hover b {transform:translateY(3px);}
+@media(max-width:760px) {
+ .thought-feature-art { min-height:0;border-left:0;border-top:1px solid rgba(246,239,228,.1);padding:1.4rem; }
+ .thought-score-row { margin:1.3rem 0;padding:1rem 0; }
+ .thought-score-row strong { font-size:3.4rem; }
+ .thought-feature-art .thought-art-caption { padding-top:1.5rem; }
+}
