@@ -17,12 +17,12 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-sportify',
     index: '01',
-    title: 'Sportify — IIT Madras BS Sports Society',
+    title: 'Sportify - IIT Madras BS Sports Society',
     tag: 'Full-stack · Community Platform',
     summary: 'The official Sportify society website, combining its public presence with event archives, team information, certificate verification, helpdesk and grievance workflows.',
     detail: 'I built the Sportify website as a feature-rich digital home for the IIT Madras BS Degree Programme Sports Society. Beyond the public-facing identity and event discovery, it brings together past events, chronicles and highlights, team information, a certificate verification system, a helpdesk and a grievance portal. The project is supported by a backend and an administrative interface, making it more than a static society landing page: it serves community-facing information and operational workflows in one ecosystem.',
     metrics: [
-      { label: 'Organization', value: 'IIT Madras BS Sportify' },
+      { label: 'Organization', value: 'Sportify Society, IIT Madras BS' },
       { label: 'Key capability', value: 'Certificate verification' },
       { label: 'Platform', value: 'Website + backend admin' },
     ],
@@ -70,7 +70,7 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-sports-oms',
     index: '04',
-    title: 'Sports OMS — Operations Management System',
+    title: 'Sports OMS - Operations Management System',
     tag: 'Full-stack · Operations Product',
     summary: 'A purpose-built operations platform for the Paradox Sports Department at IIT Madras, designed to centralize departmental workflows and make on-ground coordination easier.',
     detail: 'Sports OMS is an internal operations management system I built for the Sports Department, Paradox, IIT Madras. It brings the department’s operational picture into one workspace: command-centre visibility, event and session oversight, readiness tracking, task coordination, schedules, duty rosters, staffing control, issue and request handling, verticals, people and access, reporting, and activity history. The goal is to replace scattered coordination with a clearer shared system, surface staffing and coverage gaps early, and help teams make decisions and execute smoothly on the ground. The deployed interface includes an automatically refreshed command centre and a staffing desk.',
@@ -231,7 +231,7 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-finwise',
     index: '13',
-    title: 'FinWise — Personal Finance Dashboard',
+    title: 'FinWise - Personal Finance Dashboard',
     tag: 'Web · Finance & Data Visualization',
     summary: 'A personal finance experience focused on presenting financial information clearly through a dashboard, progress views and insight-led guidance.',
     detail: 'FinWise presents a financial overview in a clean dashboard experience, helping users bring their financial information into one place, follow trends and make more informed decisions. The interface emphasizes visual summaries and progress tracking, with AI-powered insights positioned as a way to identify patterns and offer spending guidance. This project explores how data visualization and contextual assistance can make personal finance easier to understand.',
@@ -277,14 +277,14 @@ export const caseFiles: CaseFile[] = [
       { label: 'Roles', value: 'Admin and learner' },
       { label: 'Core focus', value: 'Quiz management and score tracking' },
     ],
-    stack: ['Python', 'Flask', 'Flask-SQLAlchemy', 'SQLite', 'Flask-Session', 'Jinja2', 'Matplotlib'],
+    stack: ['Python', 'Flask', 'Flask-SQLAlchemy', 'SQLite'],
     github: 'https://github.com/23f2000792/quiz-master-app-v1',
     imageKey: 'projQuizMaster',
   },
 ];
 
 export const stats = [
-  { label: 'Projects', value: '11' },
+  { label: 'Projects', value: '15+' },
   { label: 'Participants reached', value: '5,000+' },
   { label: 'Events Led', value: '100+' },
   { label: 'Technical Write-up', value: '1' },
