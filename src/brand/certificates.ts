@@ -1,3 +1,6 @@
+import certIITRoparMajorAI from './certificates/certIITRoparMajorAI.webp';
+import certRKMLeadArchitect from './certificates/certRKMLeadArchitect.webp';
+import certZinnovatio from './certificates/certZinnovatio.webp';
 import certMathEconomics from './certificates/certMathEconomics.webp';
 import certAdvancedMLDS from './certificates/certAdvancedMLDS.webp';
 import certDiplomaProgramming from './certificates/certDiplomaProgramming.webp';
@@ -23,5 +26,5 @@ export {
   certSportifyDeputySecretary, certSundarbansCoordinator, certByotHuffman,
   certCryptography, certLangchain, certPowerBI, certHuffmanSep, certISRO,
   certIITKgpStatistics, certHackerRankIntern, certNptelPython, certMindMuse,
-  certNptelScientificWriting, certAdvancedMLDS, certDiplomaProgramming, certMathEconomics,
+  certNptelScientificWriting, certAdvancedMLDS, certDiplomaProgramming, certMathEconomics, certIITRoparMajorAI, certRKMLeadArchitect, certZinnovatio,
 };
