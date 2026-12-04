@@ -11,7 +11,7 @@ export interface Credential {
   imageKey?: string;
 }
 
-export const credentials: Credential[
+export const credentials: Credential[] = [
 {
     id: 38,
     title: 'Major Certification in Artificial Intelligence',
