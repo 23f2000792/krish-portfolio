@@ -70,7 +70,7 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-sports-oms',
     index: '04',
-    title: 'Sports OMS - Operations Management System',
+    title: 'Sports - Operations Management System',
     tag: 'Full-stack · Operations Product',
     summary: 'A purpose-built operations platform for the Paradox Sports Department at IIT Madras, designed to centralize departmental workflows and make on-ground coordination easier.',
     detail: 'Sports OMS is an internal operations management system I built for the Sports Department, Paradox, IIT Madras. It brings the department’s operational picture into one workspace: command-centre visibility, event and session oversight, readiness tracking, task coordination, schedules, duty rosters, staffing control, issue and request handling, verticals, people and access, reporting, and activity history. The goal is to replace scattered coordination with a clearer shared system, surface staffing and coverage gaps early, and help teams make decisions and execute smoothly on the ground. The deployed interface includes an automatically refreshed command centre and a staffing desk.',
