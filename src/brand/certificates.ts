@@ -1,3 +1,4 @@
+import certMathEconomics from './certificates/certMathEconomics.webp';
 import certAdvancedMLDS from './certificates/certAdvancedMLDS.webp';
 import certDiplomaProgramming from './certificates/certDiplomaProgramming.webp';
 import certMindMuse from './certificates/certMindMuse.webp';
@@ -22,5 +23,5 @@ export {
   certSportifyDeputySecretary, certSundarbansCoordinator, certByotHuffman,
   certCryptography, certLangchain, certPowerBI, certHuffmanSep, certISRO,
   certIITKgpStatistics, certHackerRankIntern, certNptelPython, certMindMuse,
-  certNptelScientificWriting, certAdvancedMLDS, certDiplomaProgramming,
+  certNptelScientificWriting, certAdvancedMLDS, certDiplomaProgramming, certMathEconomics,
 };

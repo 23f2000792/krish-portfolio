@@ -12,7 +12,78 @@ export interface Credential {
 }
 
 export const credentials: Credential[] = [
-  {
+{
+    id: 36,
+    title: 'Diploma in Programming',
+    organization: 'IIT Madras BS Degree Program',
+    date: 'May 2026',
+    category: 'tech',
+    description: 'Completed the credit requirements for the Diploma in Programming by the May 2026 term.',
+    skills: ['Programming', 'Computer Science', 'Software Development'],
+    issuedBy: 'IIT Madras BS Degree Program',
+    verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/f9f75030d9d63ac875ae4f24deab94993604d042540edb8caae50d646dfad916',
+    imageKey: 'certDiplomaProgramming',
+  },
+{
+    id: 35,
+    title: 'Advanced Certificate in Machine Learning and Data Science',
+    organization: 'IIT Madras, Centre for Outreach and Digital Education',
+    date: 'Completed',
+    category: 'tech',
+    description: 'Completed the Advanced Certificate in Machine Learning and Data Science through IIT Madras CODE.',
+    skills: ['Machine Learning', 'Data Science', 'Applied AI'],
+    issuedBy: 'IIT Madras, Centre for Outreach and Digital Education',
+    verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/362278240061038e4c5558c6987bda80c3c2b59488684b0cc4de82c584d67355',
+    imageKey: 'certAdvancedMLDS',
+  },
+{
+    id: 19,
+    title: 'Deputy Core of Sports - Saavan’26',
+    organization: 'IIT Madras BS Degree Program',
+    date: '2026',
+    category: 'leadership',
+    description: 'Certificate of Recognition for successful execution of Saavan ’26 as Deputy Core of Sports.',
+    skills: ['Sports Operations', 'Leadership', 'Event Execution'],
+    issuedBy: 'Head, Student Affairs, IIT Madras BS Degree Program',
+    verificationUrl: 'https://verify.iitmparadox.org/?cert=D23FD0D0-1A8F-49D9-9F04-A887DA50AF01',
+    imageKey: 'certSaavanDeputyCore',
+  },
+{
+    id: 34,
+    title: 'Founder & Event Director - MindMuse',
+    organization: 'The Sportify, IIT Madras BS Degree Program',
+    date: 'MindMuse · Women in Sports Edition',
+    category: 'leadership',
+    description: 'Recognized for conceptualizing, strategically planning and executing MindMuse, the Women in Sports Edition organized under The Sportify.',
+    skills: ['Initiative Building', 'Strategic Planning', 'Event Direction'],
+    issuedBy: 'The Sportify, IIT Madras BS Degree Program',
+    verificationUrl: 'https://sportify.iitmbs.org/verify/MM-K-2025-001',
+    imageKey: 'certMindMuse',
+  },
+{
+    id: 11,
+    title: 'Machine Learning Challenge 2.0, 2nd Place',
+    organization: 'Wayanad House, IIT Madras',
+    date: 'October 2024',
+    category: 'competition',
+    description: 'Secured 2nd position in "AI Generated Text Detection in English Articles" with an F1 score of 0.934.',
+    skills: ['Machine Learning', 'NLP', 'Text Classification'],
+    issuedBy: 'Wayanad House, IIT Madras',
+    imageKey: 'certMlchallenge',
+  },
+{
+    id: 3,
+    title: 'Design-a-Thon 2025',
+    organization: 'IIIT Nagpur',
+    date: 'October 2025',
+    category: 'hackathon',
+    description:
+      'Developed SoulSync, a wellness and emotional resonance platform. Finished 7th nationally out of 367 registered teams.',
+    skills: ['UI/UX Design', 'Product Ideation', 'Prototyping'],
+    issuedBy: 'IIIT Nagpur',
+    imageKey: 'certDesignathon',
+  },
+{
     id: 1,
     title: 'Gen AI Exchange Hackathon 2025',
     organization: 'Google Cloud',
@@ -25,7 +96,42 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://certificate.hack2skill.com/user/genaipoweredmarketplace/2025H2S08GH-P701417',
     imageKey: 'certGenai',
   },
-  {
+{
+    id: 24,
+    title: 'AI/ML for Geodata Analytics',
+    organization: 'Indian Institute of Remote Sensing, ISRO',
+    date: '3-14 August 2026',
+    category: 'tech',
+    description: 'Completed the 10-hour online course on AI/ML for Geodata Analytics conducted by IIRS, ISRO.',
+    skills: ['Artificial Intelligence', 'Machine Learning', 'Geospatial Analytics'],
+    issuedBy: 'Indian Institute of Remote Sensing, ISRO',
+    verificationUrl: 'https://isrolms.iirs.gov.in/mod/customcert/verify_certificate.php',
+    imageKey: 'certISRO',
+  },
+{
+    id: 21,
+    title: 'Event Head - Kampus Run, Paradox’25',
+    organization: 'Paradox, IIT Madras',
+    date: '2025',
+    category: 'leadership',
+    description: 'Recognized for serving as Event Head for Kampus Run at IITM Paradox’25.',
+    skills: ['Event Leadership', 'Operations', 'Volunteer Coordination'],
+    issuedBy: 'Head, Student Affairs, IIT Madras BS Degree Program',
+    verificationUrl: 'https://verify.iitmparadox.org/?cert=593F85D2-334C-9070-BF9D-35BD8ED166A7',
+    imageKey: 'certKampusRun',
+  },
+{
+    id: 37,
+    title: 'Mathematics for Economics - I',
+    organization: 'NPTEL · IIT Guwahati',
+    date: 'July–October 2026',
+    category: 'tech',
+    description: 'Successfully completed the 12-week NPTEL course Mathematics for Economics - I, with a consolidated score of 52%.',
+    skills: ['Mathematical Economics', 'Quantitative Analysis', 'Mathematical Modeling'],
+    issuedBy: 'NPTEL, Indian Institute of Technology Guwahati',
+    imageKey: 'certMathEconomics',
+  },
+{
     id: 2,
     title: 'Zinnovatio Hackathon 2025',
     organization: 'Chandigarh University',
@@ -36,19 +142,7 @@ export const credentials: Credential[] = [
     skills: ['AI Product Architecture', 'Computer Vision', 'System Design'],
     issuedBy: 'Dept. of Computer Science Engineering, Chandigarh University',
   },
-  {
-    id: 3,
-    title: 'Design-a-Thon 2025',
-    organization: 'IIIT Nagpur',
-    date: 'October 2025',
-    category: 'hackathon',
-    description:
-      'Developed SoulSync, a wellness and emotional resonance platform. Finished 7th nationally out of 367 registered teams.',
-    skills: ['UI/UX Design', 'Product Ideation', 'Prototyping'],
-    issuedBy: 'IIIT Nagpur',
-    imageKey: 'certDesignathon',
-  },
-  {
+{
     id: 4,
     title: 'Introduction to Deploy ML Apps using GCP',
     organization: 'IIT Madras',
@@ -61,7 +155,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/462b1d5363f77742e6ff3997cd0fbaf0b621c366f8e09a1abb5b6d4cb9493a63',
     imageKey: 'certMlappsGcp',
   },
-  {
+{
     id: 5,
     title: 'Mathematical Foundations for Machine Learning',
     organization: 'IIT Madras',
@@ -73,7 +167,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/d80c47c3c6aa807ac8585cf40f2fa5246ed6b2466db48b37c0aaf674062e321c',
     imageKey: 'certMathfoundations',
   },
-  {
+{
     id: 8,
     title: 'Introduction to Data Engineering using Azure',
     organization: 'NPTEL, IIT Madras',
@@ -85,7 +179,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://elearn.nptel.ac.in/Ecertificate/?q=NP25WS275573835868',
     imageKey: 'certAzure',
   },
-  {
+{
     id: 9,
     title: 'Hands-on Dynamic Programming',
     organization: 'IIT Madras',
@@ -97,7 +191,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/6b1293ef7e499a8ba1140dbe773528cae9bc5769feca0768e30adc3bf611e8ff',
     imageKey: 'certDynamicprogramming',
   },
-  {
+{
     id: 10,
     title: 'Understanding Google Cloud Platform',
     organization: 'IIT Madras',
@@ -109,18 +203,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/d4c6fd06493f241732057bb7434ecdde43ed405139f429bfa1bdc1bc6678060e',
     imageKey: 'certUnderstandinggcp',
   },
-  {
-    id: 11,
-    title: 'Machine Learning Challenge 2.0, 2nd Place',
-    organization: 'Wayanad House, IIT Madras',
-    date: 'October 2024',
-    category: 'competition',
-    description: 'Secured 2nd position in "AI Generated Text Detection in English Articles" with an F1 score of 0.934.',
-    skills: ['Machine Learning', 'NLP', 'Text Classification'],
-    issuedBy: 'Wayanad House, IIT Madras',
-    imageKey: 'certMlchallenge',
-  },
-  {
+{
     id: 12,
     title: 'SQL (Advanced) Certificate',
     organization: 'HackerRank',
@@ -132,7 +215,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://www.hackerrank.com/certificates/dbc25dfaf0bf',
     imageKey: 'certSqladvanced',
   },
-  {
+{
     id: 13,
     title: "Winner, 50 Ka Funda (Trading Simulation)",
     organization: 'Paradox 2024, IIT Madras',
@@ -144,7 +227,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://verify.iitmparadox.org/?cert=PRDX24P0939',
     imageKey: 'cert50kafunda',
   },
-  {
+{
     id: 15,
     title: 'Making Interactive Dashboards with Power BI',
     organization: 'IIT Madras BS Degree Program',
@@ -156,7 +239,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/f23f7f6b0e81d3a2bdb1905e580cd9bca1f1856260d316924fdc3c8dbea56ccf',
     imageKey: 'certPowerBI',
   },
-  {
+{
     id: 16,
     title: 'SuperHack 2025 Global AI Hackathon',
     organization: 'SuperOps',
@@ -168,7 +251,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://certificate.hack2skill.com/legacy/2025H2S09SH-P00750',
     imageKey: 'certSuperhack',
   },
-  {
+{
     id: 17,
     title: 'Cryptography for Beginners',
     organization: 'IIT Madras BS Degree Program',
@@ -180,7 +263,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/2657c96f20efc5acc99d13241447d24cc10ee3aa772baa4ee175b9f2bb6b8edf',
     imageKey: 'certCryptography',
   },
-  {
+{
     id: 18,
     title: 'Build Your Own Text Compressor using Huffman Coding',
     organization: 'IIT Madras BS Degree Program',
@@ -192,19 +275,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/9544be80d8630520a78fe8cab25af8954fea3aa62daeefaa15ef1f0a1c82b039',
     imageKey: 'certByotHuffman',
   },
-  {
-    id: 19,
-    title: 'Deputy Core of Sports - Saavan’26',
-    organization: 'IIT Madras BS Degree Program',
-    date: '2026',
-    category: 'leadership',
-    description: 'Certificate of Recognition for successful execution of Saavan ’26 as Deputy Core of Sports.',
-    skills: ['Sports Operations', 'Leadership', 'Event Execution'],
-    issuedBy: 'Head, Student Affairs, IIT Madras BS Degree Program',
-    verificationUrl: 'https://verify.iitmparadox.org/?cert=D23FD0D0-1A8F-49D9-9F04-A887DA50AF01',
-    imageKey: 'certSaavanDeputyCore',
-  },
-  {
+{
     id: 20,
     title: 'Sportify Deputy Secretary',
     organization: 'IIT Madras BS Degree Program',
@@ -215,19 +286,7 @@ export const credentials: Credential[] = [
     issuedBy: 'Program Coordinator, IIT Madras BS Degree Program',
     imageKey: 'certSportifyDeputySecretary',
   },
-  {
-    id: 21,
-    title: 'Event Head - Kampus Run, Paradox’25',
-    organization: 'Paradox, IIT Madras',
-    date: '2025',
-    category: 'leadership',
-    description: 'Recognized for serving as Event Head for Kampus Run at IITM Paradox’25.',
-    skills: ['Event Leadership', 'Operations', 'Volunteer Coordination'],
-    issuedBy: 'Head, Student Affairs, IIT Madras BS Degree Program',
-    verificationUrl: 'https://verify.iitmparadox.org/?cert=593F85D2-334C-9070-BF9D-35BD8ED166A7',
-    imageKey: 'certKampusRun',
-  },
-  {
+{
     id: 22,
     title: 'Regional Coordinator - Sundarbans',
     organization: 'IIT Madras BS Degree Program',
@@ -238,7 +297,7 @@ export const credentials: Credential[] = [
     issuedBy: 'Program Coordinator, IIT Madras BS Degree Program',
     imageKey: 'certSundarbansCoordinator',
   },
-  {
+{
     id: 23,
     title: 'Volunteer - IPL Auction Showdown, Margazhi’26',
     organization: 'Margazhi, IIT Madras',
@@ -250,19 +309,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://verify.iitmparadox.org/?cert=B45AD962-B275-2A82-7D1E-2163F3173D7D',
     imageKey: 'certIplAuctionVolunteer',
   },
-  {
-    id: 24,
-    title: 'AI/ML for Geodata Analytics',
-    organization: 'Indian Institute of Remote Sensing, ISRO',
-    date: '3-14 August 2026',
-    category: 'tech',
-    description: 'Completed the 10-hour online course on AI/ML for Geodata Analytics conducted by IIRS, ISRO.',
-    skills: ['Artificial Intelligence', 'Machine Learning', 'Geospatial Analytics'],
-    issuedBy: 'Indian Institute of Remote Sensing, ISRO',
-    verificationUrl: 'https://isrolms.iirs.gov.in/mod/customcert/verify_certificate.php',
-    imageKey: 'certISRO',
-  },
-  {
+{
     id: 25,
     title: 'Foundations of Statistics and Applications',
     organization: 'IIT Kharagpur',
@@ -273,7 +320,7 @@ export const credentials: Credential[] = [
     issuedBy: 'Continuing Education Programme, IIT Kharagpur',
     imageKey: 'certIITKgpStatistics',
   },
-  {
+{
     id: 26,
     title: 'Software Engineer Intern - Role Certification',
     organization: 'HackerRank',
@@ -284,7 +331,7 @@ export const credentials: Credential[] = [
     issuedBy: 'HackerRank',
     imageKey: 'certHackerRankIntern',
   },
-  {
+{
     id: 27,
     title: 'Data to Decisions: Mastering Business Analysis with Python',
     organization: 'NPTEL+ · FRIYAY Learning Academy',
@@ -296,7 +343,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://elearn.nptel.ac.in/Ecertificate/?q=NP25WS982349302795',
     imageKey: 'certNptelPython',
   },
-  {
+{
     id: 28,
     title: 'Scientific Writing and Journal Publications',
     organization: 'NPTEL+ · IIT Bombay',
@@ -308,9 +355,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://elearn.nptel.ac.in/Ecertificate/?q=NP25WS924362699836',
     imageKey: 'certNptelScientificWriting',
   },
-
-
-  {
+{
     id: 31,
     title: 'Introduction to LangChain: Chains, Retrieval and RAG',
     organization: 'IIT Madras BS Degree Program',
@@ -322,8 +367,7 @@ export const credentials: Credential[] = [
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/848637031712d7031c3b60f22ba8089858f3aab9dccc987bc8aeb607be56882a',
     imageKey: 'certLangchain',
   },
-
-  {
+{
     id: 33,
     title: 'Build Text Compressor using Huffman Coding',
     organization: 'IIT Madras BS Degree Program',
@@ -334,42 +378,6 @@ export const credentials: Credential[] = [
     issuedBy: 'IIT Madras BS Degree Program',
     verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/5f71f76cdbb491a8419b3225d0039de72cc951141317e89644fffff3d6396afc',
     imageKey: 'certHuffmanSep',
-  },
-  {
-    id: 34,
-    title: 'Founder & Event Director - MindMuse',
-    organization: 'The Sportify, IIT Madras BS Degree Program',
-    date: 'MindMuse · Women in Sports Edition',
-    category: 'leadership',
-    description: 'Recognized for conceptualizing, strategically planning and executing MindMuse, the Women in Sports Edition organized under The Sportify.',
-    skills: ['Initiative Building', 'Strategic Planning', 'Event Direction'],
-    issuedBy: 'The Sportify, IIT Madras BS Degree Program',
-    verificationUrl: 'https://sportify.iitmbs.org/verify/MM-K-2025-001',
-    imageKey: 'certMindMuse',
-  },
+  }
 
-  {
-    id: 35,
-    title: 'Advanced Certificate in Machine Learning and Data Science',
-    organization: 'IIT Madras, Centre for Outreach and Digital Education',
-    date: 'Completed',
-    category: 'tech',
-    description: 'Completed the Advanced Certificate in Machine Learning and Data Science through IIT Madras CODE.',
-    skills: ['Machine Learning', 'Data Science', 'Applied AI'],
-    issuedBy: 'IIT Madras, Centre for Outreach and Digital Education',
-    verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/362278240061038e4c5558c6987bda80c3c2b59488684b0cc4de82c584d67355',
-    imageKey: 'certAdvancedMLDS',
-  },
-  {
-    id: 36,
-    title: 'Diploma in Programming',
-    organization: 'IIT Madras BS Degree Program',
-    date: 'May 2026',
-    category: 'tech',
-    description: 'Completed the credit requirements for the Diploma in Programming by the May 2026 term.',
-    skills: ['Programming', 'Computer Science', 'Software Development'],
-    issuedBy: 'IIT Madras BS Degree Program',
-    verificationUrl: 'https://ds.study.iitm.ac.in/document_verification/f9f75030d9d63ac875ae4f24deab94993604d042540edb8caae50d646dfad916',
-    imageKey: 'certDiplomaProgramming',
-  },
 ];
