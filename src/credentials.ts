@@ -39,7 +39,7 @@ export const credentials: Credential[] = [
 {
     id: 35,
     title: 'Advanced Certificate in Machine Learning and Data Science',
-    organization: 'IIT Madras, Centre for Outreach and Digital Education',
+    organization: 'IIT Madras BS Degree Program',
     date: 'Completed',
     category: 'tech',
     description: 'Completed the Advanced Certificate in Machine Learning and Data Science through IIT Madras CODE.',
@@ -50,12 +50,12 @@ export const credentials: Credential[] = [
   },
 {
     id: 39,
-    title: 'Principal Event Architect & National Lead — Rashtriya Khel Mahotsav 2026',
+    title: 'Principal Event Architect & National Lead - Rashtriya Khel Mahotsav 2026',
     organization: 'IIT Madras BS Degree Program · The Sportify',
     date: '2026',
     category: 'leadership',
-    description: 'Recognized for visionary leadership, conceptualisation and end-to-end execution of Rashtriya Khel Mahotsav 2026, a first-of-its-kind multi-city offline sports event spanning badminton, cricket and squash across 8 Indian cities: Mumbai, Hyderabad, Delhi, Chennai, Kolkata, Lucknow, Jaipur and Patna. The event catered to 800+ participants, with responsibility for framework design, operations, digital infrastructure and seamless multi-city coordination.',
-    skills: ['Multi-city Event Architecture', 'National Operations', 'Sports Event Management'],
+    description: 'Recognized for leadership, conceptualisation and end-to-end execution of Rashtriya Khel Mahotsav 2026, a first-of-its-kind multi-city offline sports event spanning badminton, cricket and squash across 8 Indian cities: Mumbai, Hyderabad, Delhi, Chennai, Kolkata, Lucknow, Jaipur and Patna. The event catered to 800+ participants, with responsibility for framework design, operations, digital infrastructure and seamless multi-city coordination.',
+    skills: ['Event Architecture', 'National Operations', 'Sports Event Management'],
     issuedBy: 'The Sportify, IIT Madras BS Degree Program',
     verificationUrl: 'https://sportify.iitmbs.org/verify/RKM26-FND-001',
     imageKey: 'certRKMLeadArchitect',
@@ -177,6 +177,7 @@ export const credentials: Credential[] = [
     description: 'Passed the HackerRank Software Engineer Intern role certification test.',
     skills: ['Software Engineering', 'Problem Solving', 'Programming'],
     issuedBy: 'HackerRank',
+    verificationUrl: 'https://www.hackerrank.com/certificates/e190dd409dce',
     imageKey: 'certHackerRankIntern',
   },
 {
@@ -368,6 +369,7 @@ export const credentials: Credential[] = [
     description: 'Successfully completed the 12-week NPTEL course Mathematics for Economics - I, with a consolidated score of 52%.',
     skills: ['Mathematical Economics', 'Quantitative Analysis', 'Mathematical Modeling'],
     issuedBy: 'NPTEL, Indian Institute of Technology Guwahati',
+    verificationUrl: 'https://nptel.ac.in/verify/NOC-R4S2-FQQV-VX1SM',
     imageKey: 'certMathEconomics',
   },
 {
