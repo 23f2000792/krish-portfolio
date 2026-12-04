@@ -65,7 +65,7 @@ export const Projects: React.FC = () => {
 
       <div className="project-showcase-grid">
         {visibleProjects.map((proj, i) => {
-          const isFeatured = filter === 'All work' && proj.id === 'proj-05';
+          const isFeatured = filter === 'All work' && proj.id === 'proj-sportify';
           const isOpen = openId === proj.id;
           const image = imageFor(proj.imageKey);
           const accentColor = i % 2 === 0 ? colors.accent : colors.accent2;
@@ -123,6 +123,7 @@ export const Projects: React.FC = () => {
                         <div className="project-links">
                           {proj.github && <a href={proj.github} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>SOURCE CODE ↗</a>}
                           {proj.demo && proj.demo !== proj.github && <a href={proj.demo} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>LIVE EXPERIENCE ↗</a>}
+                          {proj.adminPortal && <a href={proj.adminPortal} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>ADMIN PORTAL ↗</a>}
                         </div>
                       </div>
                     </div>
