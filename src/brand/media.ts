@@ -17,3 +17,6 @@ import projSportsOms from '../assets/sports-oms.webp';
 import projSportify from '../assets/sportify.webp';
 import projFinWise from '../assets/finwise.webp';
 export { projSportsOms, projSportify, projFinWise };
+
+import projQuizMaster from '../assets/quiz-master.webp';
+export { projQuizMaster };
