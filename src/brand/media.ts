@@ -20,3 +20,6 @@ export { projSportsOms, projSportify, projFinWise };
 
 import projQuizMaster from '../assets/quiz-master.webp';
 export { projQuizMaster };
+
+import projDocuMind from '../assets/documind.webp';
+export { projDocuMind };
