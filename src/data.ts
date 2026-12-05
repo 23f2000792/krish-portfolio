@@ -49,7 +49,6 @@ export const caseFiles: CaseFile[] = [
     demo: 'https://nifty-trend-analyzer.streamlit.app/',
     imageKey: 'projNiftyTrendAnalyzer',
 },
-,
 {
     id: 'proj-documind',
     index: '03',
