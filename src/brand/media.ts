@@ -23,3 +23,6 @@ export { projQuizMaster };
 
 import projDocuMind from '../assets/documind.webp';
 export { projDocuMind };
+
+import projNiftyTrendAnalyzer from '../assets/nifty-trend-analyzer.webp';
+export { projNiftyTrendAnalyzer };

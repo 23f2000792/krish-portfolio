@@ -33,8 +33,26 @@ export const caseFiles: CaseFile[] = [
     imageKey: 'projSportify',
 },
 {
-    id: 'proj-documind',
+    id: 'proj-nifty-trend-analyzer',
     index: '02',
+    title: 'Nifty 50 Trend Analyzer',
+    tag: 'Machine Learning · NLP · Quant Research',
+    summary: 'A deployed market-research dashboard that combines Nifty 50 price and fundamental data, news processing, walk-forward model evaluation, explainability and benchmarked strategy backtesting.',
+    detail: 'Built an end-to-end research pipeline for the Nifty 50 universe. It fetches OHLCV and fundamentals, ingests financial RSS headlines, computes technical features, trains an XGBoost classifier with walk-forward validation, and evaluates a strategy against the Nifty 50 benchmark. The dashboard exposes ranked probabilities, stock-level SHAP explanations, backtest and benchmark views, and refresh controls. VADER is the lightweight sentiment backend in the hosted app, while FinBERT is available for local or CI runs. Importantly, the current production ranking excludes sentiment-derived features until point-in-time news coverage and incremental value pass the project’s validation gates. This is an educational research tool, not a trading recommendation.',
+    metrics: [
+      { label: 'Walk-forward accuracy', value: '50.2%' },
+      { label: 'Strategy backtest return', value: '-9.8%' },
+      { label: 'Relative to Nifty 50', value: '-8.9 pts' },
+    ],
+    stack: ['Python', 'Streamlit', 'Pandas', 'yfinance', 'XGBoost', 'SHAP', 'VADER', 'FinBERT', 'RSS'],
+    github: 'https://github.com/23f2000792/nifty-trend-analyzer',
+    demo: 'https://nifty-trend-analyzer.streamlit.app/',
+    imageKey: 'projNiftyTrendAnalyzer',
+},
+,
+{
+    id: 'proj-documind',
+    index: '03',
     title: 'DocuMind - RAG Document Q&A Assistant',
     tag: 'Generative AI · RAG Systems',
     summary: 'A document-grounded AI workspace that lets users query PDFs, DOCX files, TXT files and pasted text, with source-level citations and retrieval confidence controls.',
@@ -51,7 +69,7 @@ export const caseFiles: CaseFile[] = [
 },
 {
     id: 'proj-sports-oms',
-    index: '03',
+    index: '04',
     title: 'Sports - Operations Management System',
     tag: 'Full-stack · Operations Product',
     summary: 'A purpose-built operations platform for the Paradox Sports Department at IIT Madras, designed to centralize departmental workflows and make on-ground coordination easier.',
@@ -68,7 +86,7 @@ export const caseFiles: CaseFile[] = [
 },
 {
     id: 'proj-05',
-    index: '04',
+    index: '05',
     title: 'Placement Portal V2',
     tag: 'Full-stack · Career Tech',
     summary: 'A campus placement portal that gives students a dedicated online place to access placement services and related workflows.',
@@ -85,7 +103,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-08',
-    index: '05',
+    index: '06',
     title: 'Data Analyst Agent',
     tag: 'Data Science · Agents',
     summary: 'An agent-based data analysis assistant that helps turn a dataset into an initial set of summaries, visualizations and observations.',
@@ -103,7 +121,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-06',
-    index: '06',
+    index: '07',
     title: 'LLM Agent',
     tag: 'Agents · LLM',
     summary: 'A browser-based LLM agent that can use tools to work through multi-step questions.',
@@ -121,7 +139,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-07',
-    index: '07',
+    index: '08',
     title: 'Stock Market Trend Analyzer',
     tag: 'Machine Learning',
     summary: 'A time-series machine learning experiment that studies historical market data for patterns relevant to trend analysis.',
@@ -139,7 +157,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-01',
-    index: '08',
+    index: '09',
     title: 'YaatraSetu',
     tag: 'Web · Generative AI',
     summary:
@@ -158,7 +176,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-02',
-    index: '09',
+    index: '10',
     title: 'KrishiSetu',
     tag: 'Web · AgriTech',
     summary: 'A digital marketplace concept that helps farmers discover buyers and conduct agricultural trade with greater transparency.',
@@ -176,7 +194,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-deckify',
-    index: '10',
+    index: '11',
     title: 'Deckify - AI PPT Generator',
     tag: 'Generative AI · Productivity',
     summary: 'A generative AI tool that turns a topic or prompt into a structured starting point for a presentation.',
@@ -193,7 +211,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-finwise',
-    index: '11',
+    index: '12',
     title: 'FinWise - Personal Finance Dashboard',
     tag: 'Web · Finance & Data Visualization',
     summary: 'A personal finance experience focused on presenting financial information clearly through a dashboard, progress views and insight-led guidance.',
@@ -210,7 +228,7 @@ export const caseFiles: CaseFile[] = [
 },
 {
     id: 'proj-04',
-    index: '12',
+    index: '13',
     title: 'JanSetu',
     tag: 'Web · Civic Tech',
     summary: 'A civic-tech platform for reporting local problems and following their status through a digital workflow.',
@@ -228,7 +246,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-03',
-    index: '13',
+    index: '14',
     title: 'UrjaSetu',
     tag: 'Web · Sustainability',
     summary: 'A sustainability-focused platform concept for connecting energy producers and consumers and exploring peer-to-peer exchange.',
@@ -246,7 +264,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-09',
-    index: '14',
+    index: '15',
     title: 'News Headline Generator',
     tag: 'NLP',
     summary: "An NLP application that proposes a concise headline from the content of a news article.",
@@ -264,7 +282,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-quiz-master',
-    index: '15',
+    index: '16',
     title: 'Quiz Master',
     tag: 'Full-stack · EdTech',
     summary: 'A Flask-based quiz management platform with separate user and administrator workflows for organizing learning content, taking assessments and reviewing performance.',
@@ -280,7 +298,7 @@ export const caseFiles: CaseFile[] = [
   },
 {
     id: 'proj-10',
-    index: '16',
+    index: '17',
     title: 'BlastGrid',
     tag: 'Game Dev',
     summary: 'A browser-based Minesweeper-style puzzle with selectable difficulty and saved personal bests.',
