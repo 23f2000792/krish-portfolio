@@ -13,7 +13,7 @@ export interface CaseFile {
   imageKey?: string;
 }
 
-export const caseFiles: CaseFile[
+export const caseFiles: CaseFile[] = [
 {
     id: 'proj-sportify',
     index: '01',
@@ -44,12 +44,11 @@ export const caseFiles: CaseFile[
       { label: 'Grounding', value: 'Citations + confidence-based abstention' },
       { label: 'Deployment', value: 'Streamlit Cloud + Docker' },
     ],
-    stack: ['Python', 'Streamlit', 'NumPy', 'Scikit-learn', 'Sentence Transformers', 'FAISS (optional)', 'Docker', 'GitHub Actions'],
+    stack: ['Python', 'Streamlit', 'NumPy', 'Scikit-learn', 'Sentence Transformers'],
     github: 'https://github.com/23f2000792/DocuMind-RAG-Document-Q-A-Assistant',
     demo: 'https://documind-rag-document-q-a-assistant.streamlit.app/',
     imageKey: 'projDocuMind',
 },
-,
 {
     id: 'proj-sports-oms',
     index: '03',
