@@ -668,7 +668,7 @@ p{ text-wrap:pretty; }
 /* Final layout pass: tighter hero rhythm, deliberate project grid and complete navigation. */
 .hero h1 {
   line-height: .93 !important;
-  margin-bottom: 22px !important;
+  margin-bottom: 10px !important;
   padding-bottom: .12em !important;
 }
 .hero h1 em {
