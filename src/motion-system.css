@@ -1,0 +1,239 @@
+/* -------------------------------------------------------------------------
+   KG portfolio — unified motion + typography system
+   Motion is choreographed around one easing family and shared durations.
+   ------------------------------------------------------------------------- */
+:root {
+  --ease-epic: cubic-bezier(.22, 1, .36, 1);
+  --ease-cinematic: cubic-bezier(.76, 0, .24, 1);
+  --ease-spring: cubic-bezier(.34, 1.45, .64, 1);
+  --motion-fast: 220ms;
+  --motion-ui: 420ms;
+  --motion-reveal: 900ms;
+  --heading: 'Space Grotesk', 'Manrope', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-synthesis: none; text-rendering: optimizeLegibility; }
+.portfolio-shell { isolation: isolate; }
+.portfolio-shell main {
+  transform-origin: 50% 15%;
+  transition: opacity 380ms var(--ease-epic), transform 520ms var(--ease-epic), filter 380ms ease;
+}
+.portfolio-shell.phase-leaving main {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(.992);
+  filter: blur(7px);
+  pointer-events: none;
+}
+.portfolio-shell.phase-arriving main { animation: page-arrive 880ms var(--ease-epic) both; }
+@keyframes page-arrive {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0) scale(.988); filter: blur(9px); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+
+/* Stronger typographic system: tight display faces, measured body copy. */
+h1, h2, h3, h4, .menu-links a, .loader-wordmark, .hero-copy h1,
+.section-heading-row h2, .timeline-entry h3, .education-card h3,
+.ability-card-name, .ability-back-title, .ability-notes h3,
+.credential-details h3, .writing-row h3, .contact-heading h2,
+.wizard-success h3, .detail-modal h2, .door-page-heading h1,
+.project-card-body h4 {
+  font-family: var(--heading) !important;
+  font-optical-sizing: auto;
+  font-weight: 650;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.hero-copy h1 {
+  display: block;
+  font-size: clamp(88px, 11.5vw, 164px) !important;
+  line-height: .88 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.085em !important;
+}
+.hero-copy h1 .hero-heading-line { display: block; overflow: hidden; padding: .035em .12em .11em 0; }
+.hero-copy h1 .hero-heading-line > span {
+  display: block;
+  transform: translate3d(0, 116%, 0);
+  opacity: 0;
+  transition: transform 1050ms var(--ease-epic), opacity 650ms ease;
+}
+.hero-copy.is-visible h1 .hero-heading-line:first-child > span { transform: translate3d(0,0,0); opacity: 1; transition-delay: 100ms; }
+.hero-copy.is-visible h1 .hero-heading-line:nth-child(2) > span { transform: translate3d(0,0,0); opacity: 1; transition-delay: 230ms; }
+.hero-copy h1 em { font-style: normal !important; font-weight: 700 !important; color: var(--coral-deep) !important; }
+.hero-copy .hero-intro, .hero-copy .hero-detail, .hero-copy .hero-actions {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 760ms ease, transform 850ms var(--ease-epic);
+}
+.hero-copy.is-visible .hero-intro { opacity: 1; transform: none; transition-delay: 410ms; }
+.hero-copy.is-visible .hero-detail { opacity: 1; transform: none; transition-delay: 510ms; }
+.hero-copy.is-visible .hero-actions { opacity: 1; transform: none; transition-delay: 620ms; }
+.hero-portrait[data-reveal] .portrait-frame {
+  clip-path: inset(0 0 100% 0 round 19px);
+  transition: clip-path 1250ms var(--ease-epic);
+}
+.hero-portrait.is-visible .portrait-frame { clip-path: inset(0 0 0 0 round 19px); transition-delay: 220ms; }
+.hero-portrait .portrait-frame img { transform: scale(1.075); transition: transform 1650ms var(--ease-epic); }
+.hero-portrait.is-visible .portrait-frame img { transform: scale(1); transition-delay: 240ms; }
+.hero-portrait:after { transition: transform 1000ms var(--ease-epic), opacity 700ms ease; }
+.hero-portrait[data-reveal]:not(.is-visible):after { opacity: 0; transform: translate3d(18px, 18px, 0); }
+.hero-portrait.is-visible:after { opacity: 1; transform: none; transition-delay: 420ms; }
+
+/* Scroll reveals share one travel distance, blur and duration. */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  filter: blur(5px);
+  transition: opacity 850ms ease, transform 1000ms var(--ease-epic), filter 900ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+[data-reveal].is-visible { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
+.section-topline.is-visible > span:first-child { animation: label-slide 760ms var(--ease-epic) both; }
+.section-topline.is-visible > span:last-child { animation: label-slide 760ms var(--ease-epic) 100ms both; }
+.section-heading-row.is-visible > div { animation: heading-lift 900ms var(--ease-epic) 70ms both; }
+.section-heading-row.is-visible > .section-intro { animation: heading-lift 850ms var(--ease-epic) 190ms both; }
+@keyframes label-slide { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: none; } }
+@keyframes heading-lift { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+
+/* Door wall: each door rises in a deliberate left-to-right rhythm. */
+.door-wall[data-reveal] .work-door {
+  opacity: 0;
+  translate: 0 34px;
+  transition: opacity 850ms ease, translate 1050ms var(--ease-epic), transform 760ms var(--ease-epic), box-shadow 760ms var(--ease-epic), filter 760ms ease;
+}
+.door-wall.is-visible .work-door { opacity: 1; translate: 0 0; }
+.door-wall.is-visible .work-door:nth-child(1) { transition-delay: 80ms, 80ms, 0ms, 0ms, 0ms; }
+.door-wall.is-visible .work-door:nth-child(2) { transition-delay: 160ms, 160ms, 0ms, 0ms, 0ms; }
+.door-wall.is-visible .work-door:nth-child(3) { transition-delay: 240ms, 240ms, 0ms, 0ms, 0ms; }
+.door-wall.is-visible .work-door:nth-child(4) { transition-delay: 320ms, 320ms, 0ms, 0ms, 0ms; }
+.door-wall.is-visible .work-door:nth-child(5) { transition-delay: 400ms, 400ms, 0ms, 0ms, 0ms; }
+.work-door {
+  transform-origin: 10% 50%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, translate;
+  transition-timing-function: var(--ease-epic) !important;
+}
+.work-door:before {
+  transform-origin: 2% 50%;
+  transition: transform 820ms var(--ease-epic), filter 820ms ease, box-shadow 820ms ease;
+}
+.work-door:after { transition: inset 820ms var(--ease-epic), opacity 600ms ease; }
+.door-grain { transition: transform 950ms var(--ease-epic), opacity 700ms ease; }
+.door-plaque { transition: transform 780ms var(--ease-epic), box-shadow 780ms var(--ease-epic), filter 780ms ease; }
+.door-handle, .door-keyhole { transition: transform 650ms var(--ease-spring), filter 650ms ease; }
+.work-door:hover, .work-door:focus-visible {
+  transform: perspective(1500px) rotateY(-4deg) translate3d(0,-10px,0) scale(1.018) !important;
+  box-shadow: 0 30px 52px rgba(49,42,35,.2), inset 0 0 0 5px rgba(255,255,255,.93), inset 0 0 0 8px rgba(214,208,199,.5) !important;
+  z-index: 4;
+}
+.work-door:hover:before { transform: perspective(1100px) rotateY(-5deg) translateX(2px); filter: brightness(1.08); box-shadow: inset 0 0 0 2px rgba(255,255,255,.28), inset 0 0 28px rgba(0,0,0,.22); }
+.work-door:hover:after { inset: 30px 27px 18px; opacity: .9; }
+.work-door:hover .door-grain { transform: translateX(3px) scaleX(.985); opacity: .95; }
+.work-door:hover .door-plaque { transform: translateY(-5px) scale(1.025); box-shadow: 0 10px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.9); filter: saturate(1.08); }
+.work-door:hover .door-handle { transform: translateX(4px); }
+.work-door:hover .door-keyhole { transform: translateX(3px); }
+.work-door.is-opening {
+  z-index: 8;
+  transform: perspective(1300px) rotateY(-25deg) translate3d(8px,-4px,0) scale(.985) !important;
+  filter: brightness(1.08) saturate(1.1);
+  box-shadow: 26px 24px 55px rgba(38,31,25,.24), inset 0 0 0 5px rgba(255,255,255,.95), inset 0 0 0 8px rgba(214,208,199,.5) !important;
+}
+.work-door.is-opening:before { transform: perspective(1000px) rotateY(-19deg) translateX(5px); filter: brightness(1.13); }
+.work-door.is-opening .door-plaque { transform: translateY(-3px) translateZ(12px); }
+.work-door.is-opening .door-handle { transform: translateX(5px) translateZ(12px); }
+.door-open-label { transition: opacity 500ms ease, transform 700ms var(--ease-epic); }
+
+/* Collection, credential and writing cards move as a coordinated sequence. */
+.door-page-projects[data-reveal] .project-card,
+.credential-grid[data-reveal] .credential-card,
+.writing-list[data-reveal] .writing-row {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0) scale(.99);
+  transition: opacity 750ms ease, transform 900ms var(--ease-epic), box-shadow 500ms var(--ease-epic), border-color 400ms ease;
+}
+.door-page-projects.is-visible .project-card,
+.credential-grid.is-visible .credential-card,
+.writing-list.is-visible .writing-row { opacity: 1; transform: none; }
+.door-page-projects.is-visible .project-card:nth-child(1), .credential-grid.is-visible .credential-card:nth-child(1), .writing-list.is-visible .writing-row:nth-child(1) { transition-delay: 60ms,60ms,0ms,0ms; }
+.door-page-projects.is-visible .project-card:nth-child(2), .credential-grid.is-visible .credential-card:nth-child(2), .writing-list.is-visible .writing-row:nth-child(2) { transition-delay: 130ms,130ms,0ms,0ms; }
+.door-page-projects.is-visible .project-card:nth-child(3), .credential-grid.is-visible .credential-card:nth-child(3), .writing-list.is-visible .writing-row:nth-child(3) { transition-delay: 200ms,200ms,0ms,0ms; }
+.door-page-projects.is-visible .project-card:nth-child(4), .credential-grid.is-visible .credential-card:nth-child(4), .writing-list.is-visible .writing-row:nth-child(4) { transition-delay: 270ms,270ms,0ms,0ms; }
+.door-page-projects.is-visible .project-card:nth-child(5), .credential-grid.is-visible .credential-card:nth-child(5), .writing-list.is-visible .writing-row:nth-child(5) { transition-delay: 340ms,340ms,0ms,0ms; }
+.door-page-projects .project-card, .credential-card { will-change: transform; }
+.project-card, .credential-card, .education-card, .writing-row { transition-timing-function: var(--ease-epic); }
+.project-card:hover, .credential-card:hover { transform: translate3d(0,-7px,0); }
+.project-visual img, .credential-image img { transition: transform 1100ms var(--ease-epic), filter 900ms ease; }
+.project-card:hover .project-visual img { transform: scale(1.045); filter: saturate(1.08); }
+.credential-card:hover .credential-image img { transform: scale(1.035); }
+
+/* Timeline and ability-card motion. */
+.timeline.is-visible .timeline-entry { animation: timeline-enter 850ms var(--ease-epic) both; }
+.timeline.is-visible .timeline-entry:nth-child(2) { animation-delay: 90ms; }
+.timeline.is-visible .timeline-entry:nth-child(3) { animation-delay: 180ms; }
+.timeline.is-visible .timeline-entry:nth-child(4) { animation-delay: 270ms; }
+@keyframes timeline-enter { from { opacity: 0; transform: translate3d(0,24px,0); } to { opacity: 1; transform: none; } }
+.ability-card { transition: transform 620ms var(--ease-epic), filter 600ms ease !important; will-change: transform; }
+.ability-card-face { transition: transform 900ms var(--ease-cinematic), box-shadow 700ms ease !important; }
+.ability-card:hover:not(.is-flipped) { filter: drop-shadow(0 24px 35px rgba(56,46,35,.12)); }
+.ability-card.is-flipped .ability-card-front, .ability-card.is-flipped .ability-card-back { transition-duration: 1050ms !important; }
+.ability-card-photo img { transition: transform 1100ms var(--ease-epic); }
+.ability-card:hover .ability-card-photo img { transform: scale(1.045); }
+
+/* Menu, modal and contact-step transitions use the same rhythm. */
+.menu-panel { transition: transform 780ms var(--ease-epic), opacity 520ms ease, visibility 0s linear 780ms !important; }
+.menu-panel.is-open { transition: transform 780ms var(--ease-epic), opacity 520ms ease, visibility 0s !important; }
+.menu-links a { transition: color 300ms ease, padding 500ms var(--ease-epic), opacity 550ms ease, transform 650ms var(--ease-epic); }
+.menu-panel:not(.is-open) .menu-links a { opacity: 0; transform: translate3d(0,18px,0); }
+.menu-panel.is-open .menu-links a { opacity: 1; transform: none; }
+.menu-panel.is-open .menu-links a:nth-child(1) { transition-delay: 100ms; }
+.menu-panel.is-open .menu-links a:nth-child(2) { transition-delay: 150ms; }
+.menu-panel.is-open .menu-links a:nth-child(3) { transition-delay: 200ms; }
+.menu-panel.is-open .menu-links a:nth-child(4) { transition-delay: 250ms; }
+.menu-panel.is-open .menu-links a:nth-child(5) { transition-delay: 300ms; }
+.menu-panel.is-open .menu-links a:nth-child(6) { transition-delay: 350ms; }
+.modal-scrim { animation: scrim-in 320ms ease both; }
+.detail-modal { animation: modal-in 720ms var(--ease-epic) both; transform-origin: 50% 15%; }
+@keyframes scrim-in { from { opacity: 0; backdrop-filter: blur(0); } to { opacity: 1; backdrop-filter: blur(12px); } }
+@keyframes modal-in { from { opacity: 0; transform: translate3d(0,28px,0) scale(.975); } to { opacity: 1; transform: none; } }
+.contact-wizard fieldset { animation: wizard-enter 600ms var(--ease-epic) both; }
+@keyframes wizard-enter { from { opacity: 0; transform: translate3d(0,14px,0); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.wizard-progress span { transition: width 650ms var(--ease-epic); }
+
+/* Consistent button and link response; no abrupt one-off easing. */
+a, button { touch-action: manipulation; }
+.button-primary, .button-text, .back-to-wall, .text-action, .wizard-next, .wizard-back,
+.credential-filters button, .menu-toggle, .modal-close {
+  transition-duration: 360ms;
+  transition-timing-function: var(--ease-epic);
+}
+.button-primary:hover, .wizard-next:hover, .back-to-wall:hover { transform: translate3d(0,-3px,0); }
+
+@media (hover: none), (pointer: coarse) {
+  .work-door:hover, .work-door:focus-visible { transform: none !important; }
+  .work-door:hover:before, .work-door:hover .door-grain, .work-door:hover .door-plaque,
+  .work-door:hover .door-handle, .work-door:hover .door-keyhole { transform: none; }
+  .ability-card { transform: none !important; }
+}
+@media (max-width: 760px) {
+  .hero-copy h1 { font-size: clamp(76px, 18vw, 124px) !important; }
+  .door-wall[data-reveal] .work-door { translate: 0 20px; }
+  .door-wall.is-visible .work-door:nth-child(n) { transition-delay: 80ms,80ms,0ms,0ms,0ms; }
+  .door-page-projects[data-reveal] .project-card,
+  .credential-grid[data-reveal] .credential-card { transform: translate3d(0,20px,0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; filter: none !important; }
+  [data-reveal], .door-wall[data-reveal] .work-door,
+  .door-page-projects[data-reveal] .project-card,
+  .credential-grid[data-reveal] .credential-card,
+  .writing-list[data-reveal] .writing-row { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; }
+}
+/* Pointer feedback never inherits the stagger delay used for the entrance. */
+.door-wall.is-visible .work-door:hover,
+.door-wall.is-visible .work-door:focus-visible,
+.door-wall.is-visible .work-door.is-opening { transition-delay: 0ms !important; }
+.door-page-projects.is-visible .project-card:hover,
+.credential-grid.is-visible .credential-card:hover { transform: translate3d(0,-7px,0) scale(1.006); }
