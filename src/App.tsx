@@ -308,7 +308,6 @@ export default function App() {
                 <p className="hero-pretitle">Hello, I’m</p>
                 <h1>Krish<br /><em>Gupta</em></h1>
                 <p className="hero-description">I study Data Science at IIT Madras, build software for practical problems and help student teams bring events together. I like being part of the whole process, from the first idea to the details on the day.</p>
-                <p className="hero-education">DATA SCIENCE AT IIT MADRAS <span>·</span> MAJOR COMPLETED AT IIT ROPAR</p>
                 <div className="hero-actions"><button className="button-primary" onClick={() => navigateHome('projects')}>See my work <Arrow /></button><a className="button-download" href="https://www.linkedin.com/in/krish-gupta-11612327a/" target="_blank" rel="noreferrer" aria-label="Open Krish Gupta LinkedIn profile in a new tab">LinkedIn <span aria-hidden="true">↗</span></a></div>
               </div>
               <div className="hero-visual">
