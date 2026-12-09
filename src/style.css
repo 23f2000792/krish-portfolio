@@ -674,3 +674,21 @@ p{ text-wrap:pretty; }
  .credential-feature-top{font-size:8px}
  .credential-card-title{font-size:18px}
 }
+
+/* Hero name descender protection.
+   The display line-height was too tight for the lowercase "p" in Gupta.
+   Keep the oversized type, but reserve enough room below the baseline. */
+.hero-copy,
+.hero h1,
+.hero h1 em {
+  overflow: visible !important;
+}
+.hero h1 {
+  line-height: 1.02 !important;
+  padding-bottom: .08em !important;
+}
+.hero h1 em {
+  line-height: 1.02 !important;
+  padding-bottom: .16em !important;
+  vertical-align: baseline;
+}
