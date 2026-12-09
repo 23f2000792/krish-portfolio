@@ -48,12 +48,11 @@ const streams: WorkStream[] = [
 
 const navigationItems = [
   { label: 'Home', id: 'home', active: 'home' },
-  { label: 'Projects', id: 'selected-work', active: 'work' },
   { label: 'About', id: 'about', active: 'about' },
+  { label: 'Education', id: 'education', active: 'education' },
   { label: 'Skills', id: 'capabilities', active: 'skills' },
-  { label: 'Approach', id: 'method', active: 'approach' },
-  { label: 'Experience', id: 'trajectory', active: 'experience' },
-  { label: 'Credentials', id: 'credentials', active: 'credentials' },
+  { label: 'Projects', id: 'projects', active: 'projects' },
+  { label: 'Certificates', id: 'credentials', active: 'credentials' },
   { label: 'Writing', id: 'writing', active: 'writing' },
   { label: 'Contact', id: 'contact', active: 'contact' },
 ];
@@ -104,7 +103,7 @@ export default function App() {
   const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [contactError, setContactError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState(() => streamFromPath(window.location.pathname) ? 'work' : 'home');
+  const [activeNav, setActiveNav] = useState(() => streamFromPath(window.location.pathname) ? 'projects' : 'home');
   const selectedStream = streams.find(stream => stream.id === activeStream) ?? null;
   const selectedProjects = useMemo(() => selectedStream ? caseFiles.filter(project => selectedStream.projectIds.includes(project.id)) : [], [selectedStream]);
   const filteredCredentials = useMemo(() => {
@@ -167,12 +166,11 @@ export default function App() {
     if (activeStream) return;
     const sectionToNav: Record<string, string> = {
       home: 'home',
-      'selected-work': 'work',
-      work: 'work',
       about: 'about',
+      education: 'education',
       capabilities: 'skills',
-      method: 'approach',
-      trajectory: 'experience',
+      projects: 'projects',
+      'project-collections': 'projects',
       credentials: 'credentials',
       writing: 'writing',
       contact: 'contact',
@@ -216,7 +214,7 @@ export default function App() {
   function navigateToStream(id: string) {
     if (transitioning) return;
     setMenuOpen(false);
-    setActiveNav('work');
+    setActiveNav('projects');
     setTransitioning(true);
     window.setTimeout(() => {
       window.history.pushState({}, '', `/work/${id}/`);
@@ -228,7 +226,7 @@ export default function App() {
   }
 
   function navigateHome(anchor?: string) {
-    const navKey: Record<string, string> = { 'selected-work': 'work', capabilities: 'skills', method: 'approach', trajectory: 'experience' };
+    const navKey: Record<string, string> = { capabilities: 'skills' };
     setActiveNav(anchor ? (navKey[anchor] ?? anchor) : 'home');
     if (selectedStream) {
       setTransitioning(true);
@@ -307,7 +305,7 @@ export default function App() {
       <main key={selectedStream?.id ?? 'home'} className="page-content">
         {selectedStream ? (
           <section className={`stream-page tone-${selectedStream.tone}`}>
-            <div className="stream-topline"><button className="back-link" onClick={() => navigateHome('work')}>← ALL WORK</button><span>{selectedStream.number} / FIVE PRACTICE AREAS</span></div>
+            <div className="stream-topline"><button className="back-link" onClick={() => navigateHome('projects')}>← ALL WORK</button><span>{selectedStream.number} / FIVE PRACTICE AREAS</span></div>
             <div className="stream-hero" data-reveal>
               <div className="stream-kicker">{selectedStream.note}</div>
               <h1>{selectedStream.title}<span>.</span></h1>
@@ -329,7 +327,7 @@ export default function App() {
                 <h1>Krish<br /><em>Gupta</em></h1>
                 <p className="hero-description">I study Data Science at IIT Madras, build software for practical problems and help student teams bring events together. I like being part of the whole process, from the first idea to the details on the day.</p>
                 <p className="hero-education">DATA SCIENCE AT IIT MADRAS <span>·</span> MAJOR COMPLETED AT IIT ROPAR</p>
-                <div className="hero-actions"><button className="button-primary" onClick={() => navigateHome('work')}>See my work <Arrow /></button><a className="button-download" href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf" aria-label="Download Krish Gupta resume as a PDF">Download resume <span aria-hidden="true">↓</span></a></div>
+                <div className="hero-actions"><button className="button-primary" onClick={() => navigateHome('projects')}>See my work <Arrow /></button><a className="button-download" href="https://www.linkedin.com/in/krish-gupta-11612327a/" target="_blank" rel="noreferrer" aria-label="Open Krish Gupta LinkedIn profile in a new tab">LinkedIn <span aria-hidden="true">↗</span></a></div>
               </div>
               <div className="hero-visual">
                 <div className="portrait-index">01 <span>/</span> THE PERSON</div>
@@ -339,21 +337,54 @@ export default function App() {
               </div>
               <div className="hero-footer"><span>STUDYING / BUILDING / ORGANISING</span><span>SCROLL TO EXPLORE ↓</span></div>
             </section>
-
             <section className="signal-strip" aria-label="Selected impact">
               {stats.map((item, index) => <div className="signal-stat" key={item.label}><strong>{item.value}</strong><span>{item.label}</span><small>0{index + 1}</small></div>)}
             </section>
-
-            <section className="section featured-section" id="selected-work">
-              <SectionLabel number="01">SELECTED PROJECTS</SectionLabel>
+            <section className="section about-section" id="about">
+              <SectionLabel number="01">ABOUT</SectionLabel>
+              <div className="about-grid">
+                <div className="about-title" data-reveal><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Curious by nature.<br /><em>Practical by habit.</em></h2></div>
+                <div className="about-copy" data-reveal><p className="about-lead">I’m studying Data Science at IIT Madras. I also completed the Artificial Intelligence Major at IIT Ropar.</p><p>Most of my work sits across software, data and student operations. I enjoy taking an idea from a rough first sketch to a tool or process that people can actually use.</p><p>Working with student teams has taught me to plan carefully, communicate clearly and stay useful when things change. Those lessons matter just as much to me as the technical side of a project.</p><a className="inline-link" href="https://www.linkedin.com/in/krish-gupta-11612327a/" target="_blank" rel="noreferrer">More about my work <Arrow /></a></div>
+              </div>
+            
+              <div className="about-experience" data-reveal>
+                <div className="about-experience-heading">
+                  <div><p className="eyebrow">WHERE I’VE CONTRIBUTED</p><h3>Experience built alongside the work.</h3></div>
+                  <p>Student communities, sports events and editorial work have taught me to plan carefully, communicate clearly and keep things moving when plans change.</p>
+                </div>
+                <div className="timeline-list">
+                {experiences.map((item, index) => <article className="timeline-item" key={`${item.organization}-${item.role}`} data-reveal><div className="timeline-meta"><span>{String(index + 1).padStart(2, '0')}</span><small>{item.duration}</small></div><div className="timeline-body"><h3>{item.role}</h3><p className="timeline-org">{item.organization}</p><p>{item.description}</p><ul>{item.achievements.slice(0, 3).map(achievement => <li key={achievement}>{achievement}</li>)}</ul></div><span className="timeline-dot" /></article>)}
+              </div>
+              </div>
+            
+            </section>
+            <section className="section education-section" id="education">
+              <SectionLabel number="02">EDUCATION</SectionLabel>
+              <div className="education-intro" data-reveal>
+                <div><p className="eyebrow">ACADEMIC BACKGROUND</p><h2>Where I’ve studied<br /><em>and what I’ve learned.</em></h2></div>
+                <p>My studies have given me a foundation in data, computing and artificial intelligence, with plenty of room to apply that learning through projects.</p>
+              </div>
+              <div className="education-block education-block-standalone" data-reveal>
+                <div className="education-heading"><span>ACADEMIC RECORD</span><span>INSTITUTIONS AND PROGRAMMES</span></div>
+                <div className="education-list">{education.slice(0, 2).map((item, index) => <div className="education-row" key={item.institution}><span>0{index + 1}</span><div><h3>{item.institution}</h3><p>{item.degree}</p></div><small>{item.period}</small></div>)}</div>
+              </div>
+            </section>
+            <section className="capabilities-section" id="capabilities">
+              <div className="section-label section-label-light"><span>03</span><i />SKILLS AND TOOLS</div>
+              <div className="capabilities-top" data-reveal><h2>Tools I use<br /><em>and know well.</em></h2><p>These are the tools I use most often in projects and coursework. I would rather know a useful set well than list every tool I have tried once.</p></div>
+              <div className="capability-columns">
+                {skillColumns.map((column, index) => <div className="capability-column" key={column.label} data-reveal><div className="capability-number">0{index + 1}</div><h3>{column.label}</h3><ul>{column.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
+              </div>
+            </section>
+            <section className="section featured-section" id="projects">
+              <SectionLabel number="04">SELECTED PROJECTS</SectionLabel>
               <div className="section-heading" data-reveal><div><p className="eyebrow">A FEW PROJECTS</p><h2>Things I’ve built.<br /><em>Problems I wanted to solve.</em></h2></div><p className="heading-aside">A selection of software, data and event projects. Each began with a real task, a question or something that could work better.</p></div>
               <div className="featured-grid">
                 {featuredProjects.map((project, index) => <ProjectCard project={project} index={index} key={project.id} onOpen={() => setProjectOpen(project)} featured />)}
               </div>
             </section>
-
-            <section className="work-index-section" id="work">
-              <div className="section-label section-label-light"><span>02</span><i />BROWSE BY INTEREST</div>
+            <section className="work-index-section" id="project-collections">
+              <div className="section-label section-label-light"><span>04</span><i />PROJECT COLLECTIONS</div>
               <div className="work-index-heading" data-reveal><div><p className="eyebrow">BROWSE PROJECTS</p><h2>Different interests.<br /><em>Different kinds of work.</em></h2></div><p>Choose an area to see the projects, what I set out to do and how I approached each one.</p></div>
               <div className="stream-list">
                 {streams.map(stream => <button className={`stream-row tone-${stream.tone}`} key={stream.id} onClick={() => navigateToStream(stream.id)}>
@@ -362,47 +393,8 @@ export default function App() {
               </div>
               <div className="work-index-foot"><span>{caseFiles.length} SELECTED PROJECTS / FIVE COLLECTIONS</span><span>CHOOSE A COLLECTION TO BROWSE</span></div>
             </section>
-
-            <section className="method-section" id="method">
-              <div className="section-label section-label-light"><span>03</span><i />HOW I APPROACH A PROJECT</div>
-              <div className="method-heading" data-reveal><h2>Start with the problem.<br /><em>Stay close to the details.</em></h2><p>I like to understand what is needed, make a clear plan, build a useful first version and improve it with feedback.</p></div>
-              <div className="method-steps">
-                {[
-                  ['01', 'Listen first', 'Understand what people need and what is getting in their way.'],
-                  ['02', 'Make a plan', 'Break the problem into clear steps and decide what matters most.'],
-                  ['03', 'Build and test', 'Put together a working version, try it out and learn from the results.'],
-                  ['04', 'Keep improving', 'Fix the rough edges, document the work and make it easier to use.'],
-                ].map(([number, title, description], index) => <article className="method-step" key={number} data-reveal><span className="method-step-number">{number}</span><span className="method-step-connector" /><h3>{title}</h3><p>{description}</p><span className="method-step-end">{index === 3 ? 'OUTCOME' : 'NEXT'}</span></article>)}
-              </div>
-            </section>
-
-            <section className="section about-section" id="about">
-              <SectionLabel number="04">A LITTLE CONTEXT</SectionLabel>
-              <div className="about-grid">
-                <div className="about-title" data-reveal><p className="eyebrow">A LITTLE ABOUT ME</p><h2>Curious by nature.<br /><em>Practical by habit.</em></h2></div>
-                <div className="about-copy" data-reveal><p className="about-lead">I’m studying Data Science at IIT Madras. I also completed the Artificial Intelligence Major at IIT Ropar.</p><p>Most of my work sits across software, data and student operations. I enjoy taking an idea from a rough first sketch to a tool or process that people can actually use.</p><p>Working with student teams has taught me to plan carefully, communicate clearly and stay useful when things change. Those lessons matter just as much to me as the technical side of a project.</p><a className="inline-link" href="https://www.linkedin.com/in/krish-gupta-11612327a/" target="_blank" rel="noreferrer">More about my work <Arrow /></a></div>
-              </div>
-            </section>
-
-            <section className="capabilities-section" id="capabilities">
-              <div className="section-label section-label-light"><span>05</span><i />SKILLS AND TOOLS</div>
-              <div className="capabilities-top" data-reveal><h2>Tools I use<br /><em>and know well.</em></h2><p>These are the tools I use most often in projects and coursework. I would rather know a useful set well than list every tool I have tried once.</p></div>
-              <div className="capability-columns">
-                {skillColumns.map((column, index) => <div className="capability-column" key={column.label} data-reveal><div className="capability-number">0{index + 1}</div><h3>{column.label}</h3><ul>{column.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
-              </div>
-            </section>
-
-            <section className="section trajectory-section" id="trajectory">
-              <SectionLabel number="06">EXPERIENCE AND RESPONSIBILITY</SectionLabel>
-              <div className="section-heading" data-reveal><div><p className="eyebrow">WHERE I’VE CONTRIBUTED</p><h2>Work with people.<br /><em>Learn by doing.</em></h2></div><p className="heading-aside">Student communities, sports events and editorial work have given me plenty of chances to plan, coordinate and learn from the people around me.</p></div>
-              <div className="timeline-list">
-                {experiences.map((item, index) => <article className="timeline-item" key={`${item.organization}-${item.role}`} data-reveal><div className="timeline-meta"><span>{String(index + 1).padStart(2, '0')}</span><small>{item.duration}</small></div><div className="timeline-body"><h3>{item.role}</h3><p className="timeline-org">{item.organization}</p><p>{item.description}</p><ul>{item.achievements.slice(0, 3).map(achievement => <li key={achievement}>{achievement}</li>)}</ul></div><span className="timeline-dot" /></article>)}
-              </div>
-              <div className="education-block" data-reveal><div className="education-heading"><span>EDUCATION</span><span>ACADEMIC BACKGROUND</span></div><div className="education-list">{education.slice(0, 2).map((item, index) => <div className="education-row" key={item.institution}><span>0{index + 1}</span><div><h3>{item.institution}</h3><p>{item.degree}</p></div><small>{item.period}</small></div>)}</div></div>
-            </section>
-
             <section className="credentials-section" id="credentials">
-              <div className="section-label section-label-light"><span>07</span><i />LEARNING AND RECOGNITION</div>
+              <div className="section-label section-label-light"><span>05</span><i />LEARNING AND RECOGNITION</div>
               <div className="credentials-heading" data-reveal><div><p className="eyebrow">COURSES, RECOGNITION AND RESPONSIBILITY</p><h2>Work worth keeping a record of.</h2></div><p>Certificates and recognitions from coursework, competitions and the teams I have worked with. Each record includes the original document where it is available.</p></div>
               {showCredentialFeature && featuredCredential && <button className="credential-feature" onClick={() => setCredentialOpen(featuredCredential)} data-reveal>
                 <span className="credential-feature-copy">
@@ -425,18 +417,16 @@ export default function App() {
               <div className="credential-archive-heading"><div><p className="eyebrow">THE ARCHIVE</p><h3>{credentialQuery.trim() ? 'Matching records' : credentialFilter === 'all' ? 'More milestones' : `${filterOptions.find(option => option.value === credentialFilter)?.label ?? 'Selected'} records`}</h3></div><span>{filteredCredentials.length} {filteredCredentials.length === 1 ? 'RECORD' : 'RECORDS'} FOUND</span></div>
               {archiveCredentials.length > 0 ? <div className="credential-grid">{archiveCredentials.map((credential, index) => <CredentialCard credential={credential} index={index} key={credential.id} onOpen={() => setCredentialOpen(credential)} />)}</div> : <div className="credential-empty"><strong>No matching records.</strong><span>Try a different name, organisation or category.</span><button type="button" onClick={() => { setCredentialFilter('all'); setCredentialQuery(''); }}>CLEAR SEARCH</button></div>}
             </section>
-
             <section className="section writing-section" id="writing">
-              <SectionLabel number="08">WRITING AND BOOKS</SectionLabel>
+              <SectionLabel number="06">WRITING AND BOOKS</SectionLabel>
               <div className="section-heading" data-reveal><div><p className="eyebrow">A FEW THINGS I’VE WRITTEN</p><h2>Ideas, lessons<br /><em>and stories.</em></h2></div><p className="heading-aside">A technical write-up and two books. One is about a modelling project. The others are about student life, leadership and the people who make those years memorable.</p></div>
               <div className="writing-entries">
                 {thoughts.filter(item => !/when we were twenty/i.test(item.title)).map((item, index) => <a className="writing-entry" href="/articles/from-concept-to-accuracy.pdf" target="_blank" rel="noreferrer" key={item.id}><span>ARTICLE / 0{index + 1}</span><div><h3>{item.title}</h3><p>{item.excerpt}</p><small>{item.date} · {item.readTime}</small></div><Arrow /></a>)}
                 {books.map((book, index) => <a className="writing-entry book-entry" href={book.buyUrl} target="_blank" rel="noreferrer" key={book.id}><span>BOOK / 0{index + 1}</span><div><h3>{book.title}</h3><strong>{book.subtitle}</strong><p>{book.description}</p><small>{book.published} · {book.pages} pages</small></div><Arrow /></a>)}
               </div>
             </section>
-
             <section className="contact-section" id="contact">
-              <div className="contact-topline"><SectionLabel number="09">GET IN TOUCH</SectionLabel><span>KRISH GUPTA / PUNJAB, INDIA</span></div>
+              <div className="contact-topline"><SectionLabel number="07">GET IN TOUCH</SectionLabel><span>KRISH GUPTA / PUNJAB, INDIA</span></div>
               <div className="contact-grid"><div className="contact-copy" data-reveal><p className="eyebrow">PROJECTS, QUESTIONS OR OPPORTUNITIES</p><h2>Have something<br /><em>in mind?</em></h2><p>I’m happy to hear about a project, an opportunity or a question. Send me a few lines and I’ll get back to you.</p><a href="mailto:krishgupta200510@gmail.com">krishgupta200510@gmail.com <Arrow /></a><div className="contact-links"><a href="https://www.linkedin.com/in/krish-gupta-11612327a/" target="_blank" rel="noreferrer">LINKEDIN <Arrow /></a><a href="https://github.com/23f2000792" target="_blank" rel="noreferrer">GITHUB <Arrow /></a></div></div>
                 <div className="contact-form-wrap" data-reveal>
                   {contactStatus === 'sent' ? <div className="form-success"><span>MESSAGE SENT</span><h3>Thanks for writing.</h3><p>Your message has been sent. I’ll get back to you as soon as I can.</p><button onClick={() => setContactStatus('idle')}>SEND ANOTHER MESSAGE <Arrow /></button></div> : <form className="simple-contact-form" onSubmit={submitContact}>

@@ -73,3 +73,18 @@ Run `npm install` and `npm run build` before deploying.
 - Rebuilt the homepage project grid around one wide lead case study and three balanced supporting cards. Tablet and mobile layouts have dedicated arrangements.
 - The main navigation now includes direct links to Home, Projects, About, Skills, Approach, Experience, Credentials, Writing and Contact. The same destinations are available in the mobile menu.
 - Project collection pages retain their dedicated `/work/<collection>/` paths; the navigation can return to the homepage and jump to any section.
+
+## Homepage section order
+
+The homepage and both desktop and mobile navigation follow this order:
+
+1. Home
+2. About (includes the experience timeline)
+3. Education
+4. Skills
+5. Projects (featured work followed by the five project collections)
+6. Certificates
+7. Writing
+8. Contact
+
+The hero links to the LinkedIn profile. The résumé remains available as a separate navbar action and uses the site's display sans-serif typography. The project collections remain available at `/work/<collection>/`.
