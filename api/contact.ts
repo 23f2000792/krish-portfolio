@@ -30,33 +30,44 @@ function validEmail(value: string): boolean {
 }
 function emailShell(title: string, eyebrow: string, body: string, footer: string): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-  <body style="margin:0;padding:0;background:#171715;color:#f1ece3;font-family:Arial,Helvetica,sans-serif">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0">A message from Krish Gupta’s portfolio contact form.</div>
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#171715;padding:28px 12px">
-  <tr><td align="center">
-    <table role="presentation" width="620" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:620px;background:#24211d;border:1px solid #4a4137;border-collapse:separate;border-spacing:0">
-      <tr><td style="height:4px;background:#ed8e6d;font-size:0;line-height:0">&nbsp;</td></tr>
-      <tr><td style="padding:30px 34px 10px">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
-          <td style="font-size:13px;font-weight:700;letter-spacing:1.5px;color:#f1ece3">KG <span style="color:#8cb6a3">/</span> KRISH GUPTA</td>
-          <td align="right" style="font-size:10px;letter-spacing:1.4px;color:#a49a8c">PORTFOLIO · CONTACT</td>
-        </tr></table>
-        <div style="margin-top:34px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#ed8e6d">${eyebrow}</div>
-        <h1 style="margin:12px 0 20px;font-size:30px;line-height:1.2;letter-spacing:-.6px;font-weight:600;color:#f1ece3">${title}</h1>
-        ${body}
-        <div style="margin:26px 0 24px">
-          <a href="${SITE_URL}" style="display:inline-block;background:#ed8e6d;color:#ffffff;text-decoration:none;font-weight:700;padding:14px 19px;font-size:12px">VISIT PORTFOLIO&nbsp; ↗</a>
-          <a href="https://www.linkedin.com/in/krish-gupta-11612327a/" style="display:inline-block;margin:12px 0 0 14px;color:#ed8e6d;text-decoration:none;font-size:12px">LinkedIn ↗</a>
-        </div>
-        <div style="height:1px;background:#4a4137;font-size:0;line-height:0">&nbsp;</div>
-        <p style="margin:18px 0 0;color:#bdb3a6;font-size:12px;line-height:1.8">${footer}</p>
-        <p style="margin:22px 0 0;color:#f1ece3;font-size:12px;font-weight:700">Krish Gupta</p>
-        <p style="margin:4px 0 26px;color:#bdb3a6;font-size:11px">Data Science · Applied AI · Product &amp; Leadership · India</p>
-      </td></tr>
-      <tr><td style="padding:15px 34px;background:#1d1b18;border-top:1px solid #4a4137;color:#a49a8c;font-size:10px;line-height:1.6">Sent securely from the contact form at krishgupta.in. You can reply directly to this email to continue the conversation.</td></tr>
-    </table>
-    <p style="margin:18px 0 0;color:#a49a8c;font-size:10px;text-align:center">© Krish Gupta · ${new Date().getFullYear()}</p>
-  </td></tr></table></body></html>`;
+  <body style="margin:0;padding:0;background:#f1efe9;color:#191b20;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">A message from Krish Gupta’s portfolio.</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#f1efe9;padding:34px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="620" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:620px;border:1px solid #d9d5cc;border-collapse:separate;border-spacing:0;background:#fbfaf6;">
+        <tr><td style="height:5px;background:#e45f42;font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td style="background:#191b20;padding:25px 30px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>
+            <td valign="middle" style="font-size:13px;line-height:1.4;font-weight:700;letter-spacing:1.3px;color:#f4f1e9;">
+              <span style="display:inline-block;padding:7px 8px;margin-right:9px;background:#e45f42;color:#ffffff;font-size:11px;letter-spacing:0;">KG</span>KRISH GUPTA
+            </td>
+            <td align="right" valign="middle" style="font-size:9px;letter-spacing:1.2px;color:#b5b4ad;">PERSONAL STUDIO&nbsp; / &nbsp;CONTACT</td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="padding:34px 30px 30px;">
+          <p style="margin:0 0 12px;color:#e45f42;font-size:10px;line-height:1.4;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;">${eyebrow}</p>
+          <h1 style="margin:0 0 20px;color:#191b20;font-size:30px;line-height:1.18;font-weight:700;letter-spacing:-.8px;">${title}</h1>
+          ${body}
+          <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:26px 0 25px;"><tr>
+            <td style="background:#191b20;border-bottom:3px solid #e45f42;">
+              <a href="${SITE_URL}" style="display:inline-block;padding:14px 18px;color:#ffffff;text-decoration:none;font-size:12px;line-height:1;font-weight:700;">VISIT PORTFOLIO&nbsp; ↗</a>
+            </td>
+            <td style="padding-left:17px;">
+              <a href="https://www.linkedin.com/in/krish-gupta-11612327a/" style="color:#4565c8;text-decoration:none;font-size:12px;font-weight:700;">LinkedIn ↗</a>
+            </td>
+          </tr></table>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="height:1px;background:#dedbd2;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+          <p style="margin:18px 0 0;color:#71716d;font-size:12px;line-height:1.75;">${footer}</p>
+          <p style="margin:22px 0 0;color:#191b20;font-size:13px;line-height:1.4;font-weight:700;">Krish Gupta</p>
+          <p style="margin:5px 0 0;color:#71716d;font-size:11px;line-height:1.6;">Data Science / Software / Student Operations</p>
+        </td></tr>
+        <tr><td style="padding:16px 30px;background:#e8e6df;border-top:1px solid #d9d5cc;color:#77776f;font-size:10px;line-height:1.65;">
+          Sent from the contact form at <a href="${SITE_URL}" style="color:#4565c8;text-decoration:none;">krishgupta.in</a>. You can reply directly to this email to continue the conversation.
+        </td></tr>
+      </table>
+      <p style="margin:16px 0 0;color:#898981;font-size:10px;line-height:1.5;text-align:center;">© Krish Gupta · ${new Date().getFullYear()} · Punjab, India</p>
+    </td></tr>
+  </table></body></html>`;
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
@@ -110,18 +121,22 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const ackHtml = emailShell(
     `Thanks for reaching out, ${safeName}.`,
     'MESSAGE RECEIVED',
-    `<p style="margin:0;color:#c8bdad;font-size:15px;line-height:1.8">Your message has made it to my inbox. I appreciate you taking the time to write.</p>
-     <div style="margin-top:22px;padding:18px;border:1px solid #302a23;border-radius:10px;background:#100f0d">
-     <div style="font-size:10px;letter-spacing:2px;color:#8cb6a3;text-transform:uppercase;margin-bottom:10px">A quick note</div>
-     <p style="margin:0;color:#d8cebf;font-size:14px;line-height:1.8">I’ll review your enquiry and get back to you as soon as I can. You don’t need to submit it again.</p></div>`,
-    `If your message is time-sensitive, you can whatsapp or call me at 9878449480.`
+    `<p style="margin:0;color:#555a55;font-size:15px;line-height:1.8">Thanks for getting in touch. Your message has reached my inbox, and I appreciate you taking the time to write.</p>
+     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:22px;background:#f1efe9;border:1px solid #dedbd2;border-left:4px solid #4565c8;"><tr><td style="padding:17px 18px;">
+       <p style="margin:0 0 8px;color:#4565c8;font-size:10px;line-height:1.4;font-weight:700;letter-spacing:1px;text-transform:uppercase;">WHAT HAPPENS NEXT</p>
+       <p style="margin:0;color:#555a55;font-size:14px;line-height:1.75;">I’ll read through your note and reply by email as soon as I can. There’s no need to send it again.</p>
+     </td></tr></table>`,
+    `This is an automatic confirmation that your message was received successfully.`
   );
   const notificationHtml = emailShell(
     `New portfolio enquiry`,
     'CONTACT FORM',
-    `<p style="color:#c8bdad;font-size:14px;line-height:1.8"><strong style="color:#f6efe4">From:</strong> ${safeName}<br><strong style="color:#f6efe4">Email:</strong> ${safeEmail}</p>
-     <div style="padding:20px;border:1px solid #302a23;border-radius:10px;background:#100f0d;color:#d8cebf;font-size:14px;line-height:1.8;overflow-wrap:anywhere">${safeMessage}</div>
-     <p style="font-size:12px;color:#8e8170">Reply directly to this email to respond to ${safeName}.</p>`,
+    `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 18px;background:#f1efe9;border:1px solid #dedbd2;"><tr><td style="padding:15px 17px;color:#555a55;font-size:13px;line-height:1.8;">
+       <strong style="color:#191b20;">NAME</strong>&nbsp;&nbsp; ${safeName}<br><strong style="color:#191b20;">EMAIL</strong>&nbsp;&nbsp; <a href="mailto:${safeEmail}" style="color:#4565c8;text-decoration:none;">${safeEmail}</a>
+     </td></tr></table>
+     <p style="margin:0 0 9px;color:#e45f42;font-size:10px;line-height:1.4;font-weight:700;letter-spacing:1.2px;">MESSAGE</p>
+     <div style="padding:18px;border:1px solid #dedbd2;background:#fbfaf6;color:#444944;font-size:14px;line-height:1.8;overflow-wrap:anywhere;">${safeMessage}</div>
+     <p style="margin:15px 0 0;font-size:12px;line-height:1.7;color:#71716d;">Reply directly to this email to respond to ${safeName}.</p>`,
     'Received through the contact form on krishgupta.in.'
   );
 

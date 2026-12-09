@@ -552,3 +552,125 @@ p{ text-wrap:pretty; }
   .hero h1{font-size:70px}
   .button-primary,.button-download{padding-inline:12px;gap:10px}
 }
+
+/* Credential archive: document-first browsing with a clear featured record. */
+.credentials-section{background:#25282e;color:#f2efe8}
+.credentials-heading{margin-bottom:34px}
+.credentials-heading h2{max-width:720px;font-size:clamp(42px,5.6vw,72px);line-height:.99;letter-spacing:-.065em}
+.credential-feature{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.82fr);gap:clamp(24px,5vw,64px);align-items:center;text-align:left;margin:0 0 34px;padding:clamp(24px,4vw,42px);border:1px solid rgba(255,255,255,.16);border-radius:8px;background:linear-gradient(120deg,#30343b 0%,#292d33 62%,#34383c 100%);color:#f5f2eb;cursor:pointer;overflow:hidden;position:relative;transition:transform .35s var(--ease),border-color .3s ease,box-shadow .35s ease}
+.credential-feature:before{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(228,95,66,.18);border-radius:50%;right:-115px;top:-185px;box-shadow:0 0 0 32px rgba(228,95,66,.035),0 0 0 72px rgba(69,101,200,.035);pointer-events:none}
+.credential-feature:hover{transform:translateY(-4px);border-color:rgba(228,95,66,.48);box-shadow:0 24px 52px rgba(0,0,0,.16)}
+.credential-feature-copy{display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:1;min-width:0}
+.credential-feature-top{display:flex;justify-content:space-between;gap:16px;width:100%;font:9px var(--mono);letter-spacing:.08em;color:#b7b7b0}
+.credential-feature-category{font:600 10px var(--sans);color:#e78b70;margin-top:35px}
+.credential-feature-title{display:block;font:750 clamp(27px,3.4vw,44px)/1.08 var(--display);letter-spacing:-.055em;margin-top:13px;max-width:620px}
+.credential-feature-description{font:13px/1.8 var(--sans);color:#c2c1ba;max-width:570px;margin-top:15px}
+.credential-feature-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:21px}
+.credential-feature-tags>span{padding:6px 9px;border:1px solid rgba(255,255,255,.17);border-radius:3px;font:10px var(--sans);color:#e0ded6}
+.credential-feature-action{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding-bottom:7px;border-bottom:1px solid var(--signal);font:700 10px var(--sans);letter-spacing:.04em;color:#f6f2e9}
+.credential-feature-action .arrow{color:#ee8b6f}
+.credential-feature-document{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:15px;background:#e5e1d8;border:1px solid rgba(255,255,255,.3);box-shadow:12px 14px 0 rgba(0,0,0,.16);transform:rotate(1.2deg);transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+.credential-feature:hover .credential-feature-document{transform:rotate(0deg) translateY(-3px);box-shadow:15px 18px 0 rgba(0,0,0,.18)}
+.credential-feature-document img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;background:#f6f4ee}
+.credential-document-caption{display:block;padding:10px 3px 0;color:#66675f;font:8px/1.5 var(--mono);letter-spacing:.055em}
+.credential-document-fallback{display:grid;place-items:center;min-height:180px;background:#efede5;color:#25282e;font:800 42px var(--display);letter-spacing:-.06em}
+.credential-toolbar{align-items:flex-start;margin-top:7px;padding:18px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.credential-filters{gap:7px}
+.credential-filters button{display:inline-flex;align-items:center;gap:10px;padding:9px 12px;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:4px;color:#d0cec6;font:600 11px var(--sans);letter-spacing:0;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+.credential-filters button span{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:rgba(255,255,255,.1);color:#c8c6be;font:9px var(--mono)}
+.credential-filters button:hover{border-color:rgba(228,95,66,.7);transform:translateY(-1px)}
+.credential-filters button.selected{background:var(--signal);border-color:var(--signal);color:#fff}
+.credential-filters button.selected span{background:rgba(255,255,255,.2);color:#fff}
+.credential-search{display:flex;align-items:center;gap:9px;min-width:210px;padding:0 0 8px;border-bottom:1px solid rgba(255,255,255,.28);color:#bdbbb3}
+.credential-search svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+.credential-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f4f1e9;font:12px var(--sans)}
+.credential-search input::placeholder{color:#a09f98}
+.credential-search input:focus-visible{outline:0}
+.credential-archive-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:38px 0 18px}
+.credential-archive-heading .eyebrow{margin:0 0 8px;color:#e78b70}
+.credential-archive-heading h3{margin:0;color:#f5f2eb;font:700 clamp(24px,3vw,34px)/1.1 var(--display);letter-spacing:-.045em}
+.credential-archive-heading>span{font:9px var(--mono);letter-spacing:.08em;color:#aaa9a2}
+.credential-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.credential-card{padding:0;min-height:0;text-align:left;border:1px solid rgba(255,255,255,.13);border-radius:6px;background:#2c3036;color:#f2efe8;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:transform .35s var(--ease),background .25s ease,border-color .25s ease,box-shadow .35s ease}
+.credential-card:hover{transform:translateY(-5px);background:#333840;border-color:rgba(228,95,66,.55);box-shadow:0 16px 30px rgba(0,0,0,.16)}
+.credential-card-visual{display:block;position:relative;aspect-ratio:1.58;overflow:hidden;background:#e6e2d9;border-bottom:1px solid rgba(255,255,255,.12)}
+.credential-card-visual>img{display:block;width:100%;height:100%;object-fit:contain;padding:12px;background:#e6e2d9;transition:transform .5s var(--ease-out)}
+.credential-card:hover .credential-card-visual>img{transform:scale(1.035)}
+.credential-card-visual-index{position:absolute;left:12px;top:11px;padding:5px 7px;background:rgba(25,27,32,.82);color:#f5f2eb;font:8px var(--mono);letter-spacing:.07em}
+.credential-card-open{position:absolute;right:11px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fbfaf5;color:#191b20;transition:background .25s ease,color .25s ease,transform .25s ease}
+.credential-card:hover .credential-card-open{background:var(--signal);color:white;transform:rotate(45deg)}
+.credential-card-content{display:flex;flex-direction:column;align-items:stretch;flex:1;padding:17px 17px 15px;min-width:0}
+.credential-card-top{display:flex;justify-content:space-between;gap:10px;font:9px var(--sans);color:#c3c1b8;letter-spacing:0}
+.credential-card-top span:first-child{color:#ee947a;font-weight:700}
+.credential-card-title{display:block;font:700 17px/1.25 var(--display);letter-spacing:-.035em;margin:15px 0 6px;color:#f5f2eb}
+.credential-card-org{display:block;font:11px/1.55 var(--sans);color:#bcbab2}
+.credential-card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}
+.credential-card-tags>span{padding:4px 7px;border:1px solid rgba(255,255,255,.13);border-radius:3px;color:#d1cfc7;font:9px var(--sans)}
+.credential-card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:15px;border-top:1px solid rgba(255,255,255,.12);font:700 9px var(--sans);letter-spacing:.025em;color:#e7e4dc}
+.credential-card-bottom .arrow{color:#ee8b6f}
+.credential-empty{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:40px 0;color:#d1cfc7}
+.credential-empty strong{font:700 20px var(--display);color:#f5f2eb}
+.credential-empty span{font:12px var(--sans);color:#b3b1a9}
+.credential-empty button{margin-top:8px;border:1px solid rgba(255,255,255,.2);border-radius:4px;background:transparent;color:#f5f2eb;padding:9px 12px;font:700 10px var(--sans);cursor:pointer}
+.credential-issued-by{display:flex;flex-direction:column;gap:7px;padding:16px 0;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.credential-issued-by span,.credential-modal-skills>span{font:700 9px var(--sans);letter-spacing:.08em;color:#8a8a82}
+.credential-issued-by strong{font:600 13px/1.5 var(--sans);color:var(--ink)}
+.credential-modal-skills{margin-top:20px}
+.credential-modal-skills>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.credential-modal-skills>div>span{padding:7px 10px;border:1px solid var(--line);border-radius:4px;color:#555a55;font:11px var(--sans)}
+
+/* Project cards: one clear lead case study, then a consistent supporting grid. */
+.featured-grid .project-card.is-featured:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:stretch}
+.featured-grid .project-card.is-featured:first-child .project-card-image{height:100%;min-height:355px;aspect-ratio:auto}
+.featured-grid .project-card.is-featured:first-child .project-card-content{justify-content:center;padding:clamp(26px,4vw,48px)}
+.project-card-content{gap:0}
+.project-card-tag-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.project-card-tag{font:700 10px var(--sans);letter-spacing:.025em}
+.project-card-number{font:9px var(--mono);color:#92938b}
+.project-card-title{display:block;font:750 clamp(22px,2.5vw,32px)/1.12 var(--display);letter-spacing:-.05em;margin:13px 0 9px;color:var(--ink)}
+.project-card-summary{display:block;font:14px/1.75 var(--sans);color:#62655f;margin:0 0 19px;max-width:64ch}
+.project-card-technologies{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 20px}
+.project-card-technologies>span:first-child{margin-right:4px;color:#898a82;font:700 8px var(--sans);letter-spacing:.07em}
+.project-tech-chip{padding:5px 8px;border:1px solid rgba(25,27,32,.12);border-radius:3px;background:rgba(255,255,255,.38);color:#555a55;font:10px var(--sans)}
+.project-card-bottom{font:700 9px var(--sans);letter-spacing:.025em;color:#777971}
+.project-card-bottom>span:last-child{display:flex;align-items:center;gap:8px}
+.project-featured-flag{position:absolute;right:14px;bottom:14px;z-index:2;padding:7px 9px;border:1px solid rgba(255,255,255,.5);background:rgba(25,27,32,.82);color:white;font:8px var(--sans);font-weight:700;letter-spacing:.07em}
+.modal-subheading{margin-top:24px;color:#85877f;font:700 9px var(--sans);letter-spacing:.08em}
+.modal-stack{margin-top:12px}
+.modal-links a{padding:11px 13px;border:1px solid var(--line);border-radius:4px;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.modal-links a:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+@media(max-width:900px){
+ .credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .credential-feature{grid-template-columns:minmax(0,1fr) minmax(250px,.82fr);gap:24px}
+ .credential-toolbar{flex-direction:column;align-items:stretch}
+ .credential-search{width:100%;max-width:360px}
+}
+@media(max-width:640px){
+ .credential-feature{grid-template-columns:1fr;padding:21px;gap:24px}
+ .credential-feature-category{margin-top:25px}
+ .credential-feature-title{font-size:29px}
+ .credential-feature-document{max-width:100%;transform:none;padding:9px}
+ .credential-feature-document img{max-height:230px}
+ .credential-archive-heading{align-items:flex-start;flex-direction:column;gap:8px}
+ .credential-grid{grid-template-columns:1fr}
+ .credential-card-visual{aspect-ratio:1.7}
+ .credential-card-content{padding:16px}
+ .credential-search{max-width:none}
+ .featured-grid .project-card.is-featured:first-child{grid-column:auto;display:flex}
+ .featured-grid .project-card.is-featured:first-child .project-card-image{min-height:0;aspect-ratio:1.55}
+ .featured-grid .project-card.is-featured:first-child .project-card-content{padding:20px}
+ .project-card-technologies{gap:5px}
+ .project-card-summary{font-size:13px}
+ .modal-links{flex-wrap:wrap;gap:9px}
+}
+.project-card-image{display:block;min-width:0}
+.project-card-content{min-width:0}
+.credential-card-content{min-width:0}
+.credential-card-title,.credential-feature-title{overflow-wrap:anywhere}
+@media(max-width:640px){
+ .credential-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:thin}
+ .credential-filters button{flex:0 0 auto}
+ .credential-feature-top{font-size:8px}
+ .credential-card-title{font-size:18px}
+}

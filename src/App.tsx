@@ -53,12 +53,20 @@ const skillColumns = [
   { label: 'WHAT I WORK ON', items: ['Data analysis', 'Predictive modelling', 'Document search', 'Product development', 'Event operations'] },
 ];
 const filterOptions = [
-  { label: 'All credentials', value: 'all' },
+  { label: 'All records', value: 'all' },
   { label: 'Technical', value: 'tech' },
   { label: 'Leadership', value: 'leadership' },
   { label: 'Competitions', value: 'competition' },
   { label: 'Hackathons', value: 'hackathon' },
-];
+] as const;
+
+const featuredCredentialId = 38;
+const credentialCategoryNames: Record<Credential['category'], string> = {
+  tech: 'Technical',
+  leadership: 'Leadership',
+  competition: 'Competition',
+  hackathon: 'Hackathon',
+};
 
 function streamFromPath(path: string): string | null {
   const match = path.match(/^\/work\/([^/]+)\/?$/);
@@ -80,13 +88,24 @@ export default function App() {
   const [projectOpen, setProjectOpen] = useState<CaseFile | null>(null);
   const [credentialOpen, setCredentialOpen] = useState<Credential | null>(null);
   const [credentialFilter, setCredentialFilter] = useState('all');
+  const [credentialQuery, setCredentialQuery] = useState('');
   const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [contactError, setContactError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
   const selectedStream = streams.find(stream => stream.id === activeStream) ?? null;
   const selectedProjects = useMemo(() => selectedStream ? caseFiles.filter(project => selectedStream.projectIds.includes(project.id)) : [], [selectedStream]);
-  const filteredCredentials = useMemo(() => credentials.filter(item => credentialFilter === 'all' || item.category === credentialFilter), [credentialFilter]);
+  const filteredCredentials = useMemo(() => {
+    const query = credentialQuery.trim().toLowerCase();
+    return credentials.filter(item => {
+      const matchesCategory = credentialFilter === 'all' || item.category === credentialFilter;
+      const searchable = [item.title, item.organization, item.description, item.issuedBy, ...item.skills].join(' ').toLowerCase();
+      return matchesCategory && (!query || searchable.includes(query));
+    });
+  }, [credentialFilter, credentialQuery]);
+  const featuredCredential = credentials.find(item => item.id === featuredCredentialId);
+  const showCredentialFeature = credentialFilter === 'all' && credentialQuery.trim().length === 0 && Boolean(featuredCredential);
+  const archiveCredentials = showCredentialFeature ? filteredCredentials.filter(item => item.id !== featuredCredentialId) : filteredCredentials;
   const featuredProjects = useMemo(() => featuredIds.map(id => caseFiles.find(project => project.id === id)).filter((project): project is CaseFile => Boolean(project)), []);
 
   useEffect(() => {
@@ -116,7 +135,7 @@ export default function App() {
     }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
-  }, [activeStream]);
+  }, [activeStream, credentialFilter, credentialQuery]);
 
   useEffect(() => {
     if (activeStream) return;
@@ -357,9 +376,27 @@ export default function App() {
 
             <section className="credentials-section" id="credentials">
               <div className="section-label section-label-light"><span>07</span><i />LEARNING AND RECOGNITION</div>
-              <div className="credentials-heading" data-reveal><div><p className="eyebrow">LEARNING, COMPETITIONS AND RECOGNITION</p><h2>A few milestones along the way.</h2></div><p>A selection of courses, competition results and contributions from the past few years. Open a record to see the details.</p></div>
-              <div className="credential-toolbar"><div className="credential-filters">{filterOptions.map(option => <button key={option.value} className={credentialFilter === option.value ? 'selected' : ''} onClick={() => setCredentialFilter(option.value)}>{option.label}</button>)}</div><span>{filteredCredentials.length} RECORDS</span></div>
-              <div className="credential-grid">{filteredCredentials.map((credential, index) => <button className="credential-card" key={credential.id} onClick={() => setCredentialOpen(credential)} data-reveal><span className="credential-card-top"><span>{credential.category.toUpperCase()}</span><span>{credential.date}</span></span><span className="credential-card-title">{credential.title}</span><span className="credential-card-org">{credential.organization}</span><span className="credential-card-bottom"><span>VIEW RECORD</span><Arrow /></span></button>)}</div>
+              <div className="credentials-heading" data-reveal><div><p className="eyebrow">COURSES, RECOGNITION AND RESPONSIBILITY</p><h2>Work worth keeping a record of.</h2></div><p>Certificates and recognitions from coursework, competitions and the teams I have worked with. Each record includes the original document where it is available.</p></div>
+              {showCredentialFeature && featuredCredential && <button className="credential-feature" onClick={() => setCredentialOpen(featuredCredential)} data-reveal>
+                <span className="credential-feature-copy">
+                  <span className="credential-feature-top"><span>FEATURED RECORD / 01</span><span>{featuredCredential.date}</span></span>
+                  <span className="credential-feature-category">{credentialCategoryNames[featuredCredential.category]} · {featuredCredential.organization}</span>
+                  <span className="credential-feature-title">{featuredCredential.title}</span>
+                  <span className="credential-feature-description">{featuredCredential.description}</span>
+                  <span className="credential-feature-tags">{featuredCredential.skills.slice(0, 3).map(skill => <span key={skill}>{skill}</span>)}</span>
+                  <span className="credential-feature-action">OPEN CERTIFICATE <Arrow /></span>
+                </span>
+                <span className="credential-feature-document">{featuredCredential.imageKey && credentialImages[featuredCredential.imageKey] ? <img src={credentialImages[featuredCredential.imageKey]} alt={`${featuredCredential.title} certificate preview`} loading="lazy" /> : <span className="credential-document-fallback">KG / 38</span>}<span className="credential-document-caption">ISSUED BY / {featuredCredential.issuedBy}</span></span>
+              </button>}
+              <div className="credential-toolbar">
+                <div className="credential-filters" role="group" aria-label="Filter credentials">{filterOptions.map(option => {
+                  const count = option.value === 'all' ? credentials.length : credentials.filter(item => item.category === option.value).length;
+                  return <button type="button" key={option.value} aria-pressed={credentialFilter === option.value} className={credentialFilter === option.value ? 'selected' : ''} onClick={() => setCredentialFilter(option.value)}>{option.label}<span>{count}</span></button>;
+                })}</div>
+                <label className="credential-search"><span className="sr-only">Search credentials</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input type="search" value={credentialQuery} onChange={event => setCredentialQuery(event.target.value)} placeholder="Search records" /></label>
+              </div>
+              <div className="credential-archive-heading"><div><p className="eyebrow">THE ARCHIVE</p><h3>{credentialQuery.trim() ? 'Matching records' : credentialFilter === 'all' ? 'More milestones' : `${filterOptions.find(option => option.value === credentialFilter)?.label ?? 'Selected'} records`}</h3></div><span>{filteredCredentials.length} {filteredCredentials.length === 1 ? 'RECORD' : 'RECORDS'} FOUND</span></div>
+              {archiveCredentials.length > 0 ? <div className="credential-grid">{archiveCredentials.map((credential, index) => <CredentialCard credential={credential} index={index} key={credential.id} onOpen={() => setCredentialOpen(credential)} />)}</div> : <div className="credential-empty"><strong>No matching records.</strong><span>Try a different name, organisation or category.</span><button type="button" onClick={() => { setCredentialFilter('all'); setCredentialQuery(''); }}>CLEAR SEARCH</button></div>}
             </section>
 
             <section className="section writing-section" id="writing">
@@ -399,15 +436,17 @@ export default function App() {
             <div className="modal-index">PROJECT / {projectOpen.index}</div>
             <div className="modal-media">{projectOpen.imageKey && projectImages[projectOpen.imageKey] && <img src={projectImages[projectOpen.imageKey]} alt={`${projectOpen.title} project preview`} />}</div>
             <p className="eyebrow">{projectOpen.tag}</p><h2>{projectOpen.title}</h2><p className="modal-summary">{projectOpen.summary}</p><p className="modal-detail">{projectOpen.detail}</p>
-            <div className="modal-metrics">{projectOpen.metrics.map(metric => <div key={metric.label}><small>{metric.label}</small><strong>{metric.value}</strong></div>)}</div>
-            <div className="modal-stack">{projectOpen.stack.map(item => <span key={item}>{item}</span>)}</div>
-            <div className="modal-links">{projectOpen.demo && <a href={projectOpen.demo} target="_blank" rel="noreferrer">LIVE PROJECT <Arrow /></a>}{projectOpen.github && <a href={projectOpen.github} target="_blank" rel="noreferrer">SOURCE CODE <Arrow /></a>}</div>
+            {projectOpen.metrics.length > 0 && <><div className="modal-subheading">PROJECT NOTES</div><div className="modal-metrics">{projectOpen.metrics.map(metric => <div key={metric.label}><small>{metric.label}</small><strong>{metric.value}</strong></div>)}</div></>}
+            <div className="modal-subheading">TOOLS AND TECHNOLOGIES</div><div className="modal-stack">{projectOpen.stack.map(item => <span key={item}>{item}</span>)}</div>
+            <div className="modal-links">{projectOpen.demo && <a href={projectOpen.demo} target="_blank" rel="noreferrer">OPEN PROJECT <Arrow /></a>}{projectOpen.github && <a href={projectOpen.github} target="_blank" rel="noreferrer">VIEW SOURCE <Arrow /></a>}{projectOpen.adminPortal && <a href={projectOpen.adminPortal} target="_blank" rel="noreferrer">ADMIN PORTAL <Arrow /></a>}</div>
           </>}
           {credentialOpen && <>
             <div className="modal-index">CREDENTIAL / {String(credentialOpen.id).padStart(3, '0')}</div>
             <div className="credential-modal-image">{credentialOpen.imageKey && credentialImages[credentialOpen.imageKey] ? <img src={credentialImages[credentialOpen.imageKey]} alt={`${credentialOpen.title} certificate`} /> : <span>KRISH GUPTA / CREDENTIAL</span>}</div>
-            <p className="eyebrow">{credentialOpen.category.toUpperCase()} · {credentialOpen.date}</p><h2>{credentialOpen.title}</h2><p className="credential-modal-org">{credentialOpen.organization}</p><p className="modal-detail">{credentialOpen.description}</p>
-            {credentialOpen.verificationUrl && <a className="verify-link" href={credentialOpen.verificationUrl} target="_blank" rel="noreferrer">VERIFY CREDENTIAL <Arrow /></a>}
+            <p className="eyebrow">{credentialCategoryNames[credentialOpen.category].toUpperCase()} · {credentialOpen.date}</p><h2>{credentialOpen.title}</h2><p className="credential-modal-org">{credentialOpen.organization}</p><p className="modal-detail">{credentialOpen.description}</p>
+            <div className="credential-issued-by"><span>ISSUED BY</span><strong>{credentialOpen.issuedBy}</strong></div>
+            {credentialOpen.skills.length > 0 && <div className="credential-modal-skills"><span>AREAS COVERED</span><div>{credentialOpen.skills.map(skill => <span key={skill}>{skill}</span>)}</div></div>}
+            {credentialOpen.verificationUrl && <a className="verify-link" href={credentialOpen.verificationUrl} target="_blank" rel="noreferrer">OPEN VERIFICATION PAGE <Arrow /></a>}
           </>}
         </div>
       </div>}
@@ -417,8 +456,32 @@ export default function App() {
 
 function ProjectCard({ project, index, onOpen, featured = false }: { project: CaseFile; index: number; onOpen: () => void; featured?: boolean }) {
   const image = project.imageKey ? projectImages[project.imageKey] : undefined;
-  return <button className={`project-card ${featured ? 'is-featured' : ''}`} onClick={onOpen} data-reveal>
-    <div className="project-card-image">{image ? <img src={image} alt={`${project.title} preview`} loading="lazy" /> : <div className="project-image-fallback">KG<span>/{project.index}</span></div>}<span className="project-card-index">{project.index} / SELECTED WORK</span><span className="project-card-open"><Arrow /></span></div>
-    <div className="project-card-content"><div className="project-card-tag">{project.tag}</div><h3>{project.title}</h3><p>{project.summary}</p><div className="project-card-bottom"><span>{project.stack.slice(0, 3).join(' · ')}</span><span>VIEW PROJECT <Arrow /></span></div></div>
+  return <button className={`project-card ${featured ? 'is-featured' : ''}`} onClick={onOpen} data-reveal aria-label={`Open project details for ${project.title}`}>
+    <span className="project-card-image">{image ? <img src={image} alt={`${project.title} preview`} loading="lazy" /> : <span className="project-image-fallback">KG<span>/{project.index}</span></span>}<span className="project-card-index">PROJECT / {project.index}</span><span className="project-card-open"><Arrow /></span>{featured && index === 0 && <span className="project-featured-flag">FEATURED PROJECT</span>}</span>
+    <span className="project-card-content">
+      <span className="project-card-tag-row"><span className="project-card-tag">{project.tag}</span><span className="project-card-number">{String(index + 1).padStart(2, '0')}</span></span>
+      <span className="project-card-title">{project.title}</span>
+      <span className="project-card-summary">{project.summary}</span>
+      <span className="project-card-technologies"><span>BUILT WITH</span>{project.stack.slice(0, 4).map(item => <span className="project-tech-chip" key={item}>{item}</span>)}</span>
+      <span className="project-card-bottom"><span>PROJECT DETAILS</span><span>OPEN CASE STUDY <Arrow /></span></span>
+    </span>
+  </button>;
+}
+
+function CredentialCard({ credential, index, onOpen }: { credential: Credential; index: number; onOpen: () => void }) {
+  const image = credential.imageKey ? credentialImages[credential.imageKey] : undefined;
+  return <button className="credential-card" type="button" onClick={onOpen} data-reveal aria-label={`View ${credential.title} certificate details`}>
+    <span className="credential-card-visual">
+      {image ? <img src={image} alt={`${credential.title} document preview`} loading="lazy" /> : <span className="credential-document-fallback">KG / {String(credential.id).padStart(2, '0')}</span>}
+      <span className="credential-card-visual-index">RECORD / {String(index + 1).padStart(2, '0')}</span>
+      <span className="credential-card-open"><Arrow /></span>
+    </span>
+    <span className="credential-card-content">
+      <span className="credential-card-top"><span>{credentialCategoryNames[credential.category]}</span><span>{credential.date}</span></span>
+      <span className="credential-card-title">{credential.title}</span>
+      <span className="credential-card-org">{credential.organization}</span>
+      <span className="credential-card-tags">{credential.skills.slice(0, 2).map(skill => <span key={skill}>{skill}</span>)}</span>
+      <span className="credential-card-bottom"><span>{credential.verificationUrl ? 'CERTIFICATE & VERIFICATION' : 'CERTIFICATE DETAILS'}</span><Arrow /></span>
+    </span>
   </button>;
 }

@@ -58,3 +58,11 @@ This folder is initialised as a Git repository on the `main` branch. To publish 
 git remote add origin https://github.com/<your-account>/<new-repository>.git
 git push -u origin main
 ```
+
+## Latest presentation updates
+
+- The credentials area now opens with a featured IIT Ropar AI Major record, followed by a searchable archive with real certificate previews, category counts, and issuer/skills details in the record viewer.
+- Featured project cards now give the lead case study more room, show technology tags individually, and use a clearer path into the project details. Project details include metrics, tools, live links, source links, and an admin portal link where one is available.
+- Contact confirmation and notification emails now use the same warm paper, ink, coral and blue palette as the portfolio. The HTML is built with inline styles and presentation tables for broad email-client support.
+
+Run `npm install` and `npm run build` before deploying.
