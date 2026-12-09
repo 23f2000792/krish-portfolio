@@ -66,3 +66,10 @@ git push -u origin main
 - Contact confirmation and notification emails now use the same warm paper, ink, coral and blue palette as the portfolio. The HTML is built with inline styles and presentation tables for broad email-client support.
 
 Run `npm install` and `npm run build` before deploying.
+
+## Hero, project layout and navigation refinement
+
+- Tightened the vertical rhythm between the two lines of the hero name and reduced the gap before the introduction while retaining descender room for the `p` in Gupta.
+- Rebuilt the homepage project grid around one wide lead case study and three balanced supporting cards. Tablet and mobile layouts have dedicated arrangements.
+- The main navigation now includes direct links to Home, Projects, About, Skills, Approach, Experience, Credentials, Writing and Contact. The same destinations are available in the mobile menu.
+- Project collection pages retain their dedicated `/work/<collection>/` paths; the navigation can return to the homepage and jump to any section.

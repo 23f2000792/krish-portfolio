@@ -46,6 +46,18 @@ const streams: WorkStream[] = [
   },
 ];
 
+const navigationItems = [
+  { label: 'Home', id: 'home', active: 'home' },
+  { label: 'Projects', id: 'selected-work', active: 'work' },
+  { label: 'About', id: 'about', active: 'about' },
+  { label: 'Skills', id: 'capabilities', active: 'skills' },
+  { label: 'Approach', id: 'method', active: 'approach' },
+  { label: 'Experience', id: 'trajectory', active: 'experience' },
+  { label: 'Credentials', id: 'credentials', active: 'credentials' },
+  { label: 'Writing', id: 'writing', active: 'writing' },
+  { label: 'Contact', id: 'contact', active: 'contact' },
+];
+
 const featuredIds = ['proj-sports-oms', 'proj-documind', 'proj-nifty-trend-analyzer', 'proj-sportify'];
 const skillColumns = [
   { label: 'ENGINEERING', items: ['Python', 'TypeScript', 'React', 'FastAPI', 'PostgreSQL'] },
@@ -92,7 +104,7 @@ export default function App() {
   const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [contactError, setContactError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState('home');
+  const [activeNav, setActiveNav] = useState(() => streamFromPath(window.location.pathname) ? 'work' : 'home');
   const selectedStream = streams.find(stream => stream.id === activeStream) ?? null;
   const selectedProjects = useMemo(() => selectedStream ? caseFiles.filter(project => selectedStream.projectIds.includes(project.id)) : [], [selectedStream]);
   const filteredCredentials = useMemo(() => {
@@ -113,11 +125,25 @@ export default function App() {
       setActiveStream(streamFromPath(window.location.pathname));
       setProjectOpen(null);
       setCredentialOpen(null);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const hash = window.location.hash.slice(1);
+      window.requestAnimationFrame(() => {
+        if (hash) document.getElementById(hash)?.scrollIntoView({ behavior: 'auto' });
+        else window.scrollTo({ top: 0, behavior: 'auto' });
+      });
     };
     window.addEventListener('popstate', handlePop);
     return () => window.removeEventListener('popstate', handlePop);
   }, []);
+
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   useEffect(() => {
     const nodes = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
@@ -141,11 +167,14 @@ export default function App() {
     if (activeStream) return;
     const sectionToNav: Record<string, string> = {
       home: 'home',
+      'selected-work': 'work',
       work: 'work',
       about: 'about',
       capabilities: 'skills',
-      method: 'how',
+      method: 'approach',
       trajectory: 'experience',
+      credentials: 'credentials',
+      writing: 'writing',
       contact: 'contact',
     };
     const sections = Object.keys(sectionToNav)
@@ -187,6 +216,7 @@ export default function App() {
   function navigateToStream(id: string) {
     if (transitioning) return;
     setMenuOpen(false);
+    setActiveNav('work');
     setTransitioning(true);
     window.setTimeout(() => {
       window.history.pushState({}, '', `/work/${id}/`);
@@ -198,7 +228,7 @@ export default function App() {
   }
 
   function navigateHome(anchor?: string) {
-    const navKey: Record<string, string> = { capabilities: 'skills', method: 'how', trajectory: 'experience' };
+    const navKey: Record<string, string> = { 'selected-work': 'work', capabilities: 'skills', method: 'approach', trajectory: 'experience' };
     setActiveNav(anchor ? (navKey[anchor] ?? anchor) : 'home');
     if (selectedStream) {
       setTransitioning(true);
@@ -214,7 +244,9 @@ export default function App() {
       }, 220);
     } else {
       setMenuOpen(false);
+      window.history.pushState({}, '', anchor ? `#${anchor}` : '/');
       if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
@@ -254,27 +286,22 @@ export default function App() {
           <span className="brand-mark">KG</span><span className="brand-name">Krish Gupta</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {selectedStream ? <button onClick={() => navigateHome()}>Overview</button> : <>
-            <button className={activeNav === 'home' ? 'active' : ''} onClick={() => navigateHome()}>Home</button>
-            <button className={activeNav === 'work' ? 'active' : ''} onClick={() => navigateHome('work')}>Work</button>
-            <button className={activeNav === 'about' ? 'active' : ''} onClick={() => navigateHome('about')}>About</button>
-            <button className={activeNav === 'skills' ? 'active' : ''} onClick={() => navigateHome('capabilities')}>Skills</button>
-            <button className={activeNav === 'how' ? 'active' : ''} onClick={() => navigateHome('method')}>How I work</button>
-            <button className={activeNav === 'experience' ? 'active' : ''} onClick={() => navigateHome('trajectory')}>Experience</button>
-            <button className={activeNav === 'contact' ? 'active' : ''} onClick={() => navigateHome('contact')}>Contact</button>
-          </>}
+          {navigationItems.map(item => <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={activeNav === item.active ? 'active' : ''}
+            aria-current={activeNav === item.active ? 'location' : undefined}
+            onClick={event => { event.preventDefault(); navigateHome(item.id); }}
+          >{item.label}</a>)}
         </nav>
-        <div className="header-right"><span className="availability"><i /> OPEN TO INTERESTING PROJECTS</span><button className={`menu-button ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(value => !value)} aria-label="Toggle navigation" aria-expanded={menuOpen}><span /><span /></button></div>
+        <div className="header-right"><span className="availability"><i /> OPEN TO INTERESTING PROJECTS</span><a className="header-resume" href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Résumé <Arrow /></a><button className={`menu-button ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(value => !value)} aria-label="Toggle navigation" aria-expanded={menuOpen}><span /><span /></button></div>
       </header>
 
       <div className={`mobile-menu ${menuOpen ? 'visible' : ''}`} aria-hidden={!menuOpen}>
-        <button onClick={() => navigateHome()}>Home <Arrow /></button>
-        <button onClick={() => navigateHome('work')}>Work <Arrow /></button>
-        <button onClick={() => navigateHome('about')}>About <Arrow /></button>
-        <button onClick={() => navigateHome('capabilities')}>Skills <Arrow /></button>
-        <button onClick={() => navigateHome('method')}>How I work <Arrow /></button>
-        <button onClick={() => navigateHome('trajectory')}>Experience <Arrow /></button>
-        <button onClick={() => navigateHome('contact')}>Contact <Arrow /></button>
+        {navigationItems.map(item => <a key={item.id} href={`#${item.id}`} tabIndex={menuOpen ? 0 : -1} onClick={event => { event.preventDefault(); navigateHome(item.id); }}>
+          {item.label} <Arrow />
+        </a>)}
+        <a className="mobile-resume-link" tabIndex={menuOpen ? 0 : -1} href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Download résumé <Arrow /></a>
       </div>
 
       <main key={selectedStream?.id ?? 'home'} className="page-content">
@@ -456,7 +483,7 @@ export default function App() {
 
 function ProjectCard({ project, index, onOpen, featured = false }: { project: CaseFile; index: number; onOpen: () => void; featured?: boolean }) {
   const image = project.imageKey ? projectImages[project.imageKey] : undefined;
-  return <button className={`project-card ${featured ? 'is-featured' : ''}`} onClick={onOpen} data-reveal aria-label={`Open project details for ${project.title}`}>
+  return <button className={`project-card ${featured ? 'is-featured' : ''}`} onClick={onOpen} data-reveal data-lead={featured && index === 0 ? 'true' : undefined} aria-label={`Open project details for ${project.title}`}>
     <span className="project-card-image">{image ? <img src={image} alt={`${project.title} preview`} loading="lazy" /> : <span className="project-image-fallback">KG<span>/{project.index}</span></span>}<span className="project-card-index">PROJECT / {project.index}</span><span className="project-card-open"><Arrow /></span>{featured && index === 0 && <span className="project-featured-flag">FEATURED PROJECT</span>}</span>
     <span className="project-card-content">
       <span className="project-card-tag-row"><span className="project-card-tag">{project.tag}</span><span className="project-card-number">{String(index + 1).padStart(2, '0')}</span></span>
