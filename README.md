@@ -1,18 +1,22 @@
-# Krish Gupta — Personal Studio
+# Krish Gupta | Personal Portfolio
 
-A fresh React + Vite portfolio repository. This is a new visual direction rather than a recreation of the supplied reference site.
+A React and Vite portfolio for selected projects, studies, writing and student leadership.
 
 ## Design direction
 
-**Systems Studio** — an editorial portfolio built around the idea of turning complex problems into clear, useful systems.
+**Personal portfolio** built around selected projects, studies, writing and student leadership.
 
-- Warm limestone canvas, dark ink panels, signal orange, and restrained blue/sage accents.
-- Large, carefully typeset identity statement and a clean full-colour portrait treatment.
+- Warm neutral backgrounds, dark feature panels, a clear orange accent and restrained blue and sage details.
+- A clear introduction, considered typography and an unfiltered, full-colour portrait.
 - A work index organised into five named disciplines. Each discipline opens as its own page (`/work/<collection>/`).
-- Selected project case cards with dedicated detail modals, actual media, project descriptions, stack, metrics and source/live links.
-- Concise skills grouped by engineering, data/ML and areas of work.
-- Career timeline, education, credential archive, writing/books, and a simple three-field contact form.
-- Responsive layout, reduced-motion support, and a shared reveal/transition language.
+- Project cards with detail views, screenshots, descriptions, tools used and links to the source or live site.
+- A focused skills section covering engineering, data and practical areas of work.
+- Experience, education, certificates, writing and a straightforward contact form.
+- Responsive layouts, reduced-motion support and consistent transitions.
+
+## Resume download
+
+The existing PDF is stored at `public/Krish-Gupta-Resume.pdf` and is served at `/Krish-Gupta-Resume.pdf`. The homepage download link points to this file directly. The button uses the same DM Sans typography as the rest of the interface.
 
 ## Run locally
 

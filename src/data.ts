@@ -19,8 +19,8 @@ export const caseFiles: CaseFile[] = [
     index: '01',
     title: 'Sportify - IIT Madras BS Sports Society',
     tag: 'Full-stack · Community Platform',
-    summary: 'The official Sportify society website, combining its public presence with event archives, team information, certificate verification, helpdesk and grievance workflows.',
-    detail: 'I built the Sportify website as a feature-rich digital home for the IIT Madras BS Degree Programme Sports Society. Beyond the public-facing identity and event discovery, it brings together past events, chronicles and highlights, team information, a certificate verification system, a helpdesk and a grievance portal. The project is supported by a backend and an administrative interface, making it more than a static society landing page: it serves community-facing information and operational workflows in one ecosystem.',
+    summary: 'The Sportify website brings together society information, event archives, team details, certificate checks and ways for students to get help.',
+    detail: 'I built the website for the IIT Madras BS Degree Programme Sports Society. Students can find society information, browse past events, check certificates and reach the team through the helpdesk and grievance portal. There is also a backend and an admin area for keeping the information up to date.',
     metrics: [
       { label: 'Organization', value: 'Sportify Society, IIT Madras BS' },
       { label: 'Key capability', value: 'Certificate verification' },
@@ -36,8 +36,8 @@ export const caseFiles: CaseFile[] = [
     id: 'proj-nifty-trend-analyzer',
     index: '02',
     title: 'Nifty 50 Trend Analyzer',
-    tag: 'Machine Learning · NLP · Quant Research',
-    summary: 'A deployed market-research dashboard that combines Nifty 50 price and fundamental data, news processing, walk-forward model evaluation, explainability and benchmarked strategy backtesting.',
+    tag: 'Market data · Quantitative research',
+    summary: 'A market research dashboard that brings together Nifty 50 prices, company data and financial news, with model testing, strategy backtests and explanations for individual results.',
     detail: 'Built an end-to-end research pipeline for the Nifty 50 universe. It fetches OHLCV and fundamentals, ingests financial RSS headlines, computes technical features, trains an XGBoost classifier with walk-forward validation, and evaluates a strategy against the Nifty 50 benchmark. The dashboard exposes ranked probabilities, stock-level SHAP explanations, backtest and benchmark views, and refresh controls. VADER is the lightweight sentiment backend in the hosted app, while FinBERT is available for local or CI runs. Importantly, the current production ranking excludes sentiment-derived features until point-in-time news coverage and incremental value pass the project’s validation gates. This is an educational research tool, not a trading recommendation.',
     metrics: [
       { label: 'Walk-forward accuracy', value: '50.2%' },
@@ -52,13 +52,13 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-documind',
     index: '03',
-    title: 'DocuMind - RAG Document Q&A Assistant',
-    tag: 'Generative AI · RAG Systems',
-    summary: 'A document-grounded AI workspace that lets users query PDFs, DOCX files, TXT files and pasted text, with source-level citations and retrieval confidence controls.',
-    detail: 'DocuMind is a Retrieval-Augmented Generation assistant implemented from the core pipeline rather than relying on LangChain. It handles document loading, overlapping chunking, selectable semantic or TF-IDF embeddings, cosine-similarity retrieval, confidence gating and grounded answer generation. Responses cite the retrieved source chunks and page metadata, while low-confidence retrieval can abstain instead of inventing an answer. The Streamlit workspace includes a document library, conversational follow-ups, persistent index save and reload, adjustable retrieval settings, analytics, Markdown export and a Recall@k evaluation harness. Full and Lite deployment profiles provide graceful operation across machines with different dependency constraints, and the project includes Docker packaging and GitHub Actions tests.',
+    title: 'DocuMind',
+    tag: 'Document search & Q&A',
+    summary: 'A document Q&A workspace for PDFs, DOCX files, text files and pasted notes. Answers link back to the source passages, and the system can hold back when the documents do not provide a reliable answer.',
+    detail: 'DocuMind processes uploaded documents, splits them into searchable sections and finds the passages most relevant to a question. Answers include links to the source text and page details. When the documents do not provide a reliable answer, the system can say so instead of guessing. The Streamlit workspace includes a document library, follow-up questions, saved indexes, adjustable search settings, usage summaries and Markdown export. It also includes an evaluation workflow, two deployment profiles, Docker packaging and GitHub Actions tests.',
     metrics: [
-      { label: 'Architecture', value: 'RAG pipeline built from scratch' },
-      { label: 'Grounding', value: 'Citations + confidence-based abstention' },
+      { label: 'Architecture', value: 'Document search pipeline built from scratch' },
+      { label: 'Answer quality', value: 'Source links and confidence checks' },
       { label: 'Deployment', value: 'Streamlit Cloud + Docker' },
     ],
     stack: ['Python', 'Streamlit', 'NumPy', 'Scikit-learn', 'Sentence Transformers'],
@@ -71,7 +71,7 @@ export const caseFiles: CaseFile[] = [
     index: '04',
     title: 'Sports - Operations Management System',
     tag: 'Full-stack · Operations Product',
-    summary: 'A purpose-built operations platform for the Paradox Sports Department at IIT Madras, designed to centralize departmental workflows and make on-ground coordination easier.',
+    summary: 'An operations workspace for the Paradox Sports Department at IIT Madras, bringing schedules, duties, staffing and issue tracking into one place.',
     detail: 'Sports OMS is an internal operations management system I built for the Sports Department, Paradox, IIT Madras. It brings the department’s operational picture into one workspace: command-centre visibility, event and session oversight, readiness tracking, task coordination, schedules, duty rosters, staffing control, issue and request handling, verticals, people and access, reporting, and activity history. The goal is to replace scattered coordination with a clearer shared system, surface staffing and coverage gaps early, and help teams make decisions and execute smoothly on the ground. The deployed interface includes an automatically refreshed command centre and a staffing desk.',
     metrics: [
       { label: 'Built for', value: 'Paradox Sports · IIT Madras' },
@@ -88,7 +88,7 @@ export const caseFiles: CaseFile[] = [
     index: '05',
     title: 'Placement Portal',
     tag: 'Full-stack · Career Tech',
-    summary: 'A campus placement portal that gives students a dedicated online place to access placement services and related workflows.',
+    summary: 'A student-facing portal for accessing placement services and related information in one place.',
     detail: 'Placement Portal V2 is a student-facing campus recruitment application built around a dedicated portal and sign-in experience. It brings placement-related access into one interface, with the aim of making the student journey more organized and easier to navigate. The project demonstrates the design and implementation of a focused full-stack web application for a real student use case.',
     metrics: [
       { label: 'Status', value: 'Deployed' },
@@ -103,17 +103,17 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-08',
     index: '06',
-    title: 'Data Analyst Agent',
-    tag: 'Data Science · Agents',
-    summary: 'An agent-based data analysis assistant that helps turn a dataset into an initial set of summaries, visualizations and observations.',
+    title: 'Data Analyst Assistant',
+    tag: 'Data analysis · Automation',
+    summary: 'A data analysis assistant that creates an initial set of summaries, charts and observations from a dataset.',
     detail:
-      'The Data Analyst Agent is designed to reduce the repetitive work involved in getting familiar with a new dataset. It runs an exploratory analysis workflow, generates visual summaries and surfaces observations that can guide further investigation. It combines Python data tooling with an agent-oriented interface, while keeping interpretation and validation with the analyst.',
+      'The assistant takes a first pass through a new dataset, runs basic exploratory checks, creates charts and highlights observations worth investigating. It uses familiar Python data tools and leaves the interpretation and final decisions with the person doing the analysis.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Python · Pandas' },
       { label: 'Impact', value: 'Automated EDA workflow' },
     ],
-    stack: ['Python', 'Pandas', 'Matplotlib', 'AI Agent', 'Automation'],
+    stack: ['Python', 'Pandas', 'Matplotlib', 'Data analysis', 'Automation'],
     github: 'https://github.com/23f2000792/TDS_Data_Analyst_Agent',
     demo: 'https://tds-data-analyst-agent-2.onrender.com/',
     imageKey: 'projDataanalyst',
@@ -121,17 +121,17 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-06',
     index: '07',
-    title: 'LLM Agent',
-    tag: 'Agents · LLM',
-    summary: 'A browser-based LLM agent that can use tools to work through multi-step questions.',
+    title: 'Browser Assistant',
+    tag: 'Browser tools · Automation',
+    summary: 'A browser-based assistant that can use connected tools to work through questions with several steps.',
     detail:
-      'This project explores tool-using language models rather than a single-turn chatbot. The agent can choose supporting actions, incorporate their outputs and continue through a multi-step workflow before responding. The central engineering focus is the orchestration loop that connects an LLM with tools to handle questions requiring more than an immediate answer.',
+      'The assistant can choose a supporting tool, use its result and continue through a question that takes several steps. The main engineering challenge is coordinating the model and its tools so each action informs the next one before the final response is shown.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Python · LangChain' },
       { label: 'Impact', value: 'Multi-step reasoning for complex queries' },
     ],
-    stack: ['Python', 'LangChain', 'LLM', 'AI Agent', 'React'],
+    stack: ['Python', 'LangChain', 'Tool use', 'Automation', 'React'],
     github: 'https://github.com/23f2000792/llm_agent',
     demo: 'https://llm-agent-five.vercel.app/',
     imageKey: 'projLlmagent',
@@ -140,10 +140,10 @@ export const caseFiles: CaseFile[] = [
     id: 'proj-07',
     index: '08',
     title: 'Stock Market Trend Analyzer',
-    tag: 'Machine Learning',
-    summary: 'A time-series machine learning experiment that studies historical market data for patterns relevant to trend analysis.',
+    tag: 'Time series · Market research',
+    summary: 'A time-series project that looks for patterns in historical stock data and tests how well they hold up on unseen data.',
     detail:
-      'The Stock Market Trend Analyzer applies an LSTM model to historical stock data after preprocessing and feature engineering. It explores how sequential models learn patterns from financial time series and how those patterns perform on test data. Since markets are volatile and difficult to forecast, this is presented as a modelling experiment rather than a dependable investment prediction tool.',
+      'The Stock Market Trend Analyzer applies an LSTM model to historical stock data after cleaning and preparing the data. It tests whether patterns in earlier prices carry over to unseen periods. Markets are difficult to forecast, so this is a modelling experiment, not a trading recommendation.',
     metrics: [
       { label: 'Status', value: 'Research' },
       { label: 'Model', value: 'LSTM' },
@@ -158,11 +158,11 @@ export const caseFiles: CaseFile[] = [
     id: 'proj-01',
     index: '09',
     title: 'YaatraSetu',
-    tag: 'Web · Generative AI',
+    tag: 'Travel planning · Web app',
     summary:
-      'A train travel platform concept that brings journey planning and related services into a more connected experience.',
+      'A train travel concept that brings journey planning, passenger details and related services into one experience.',
     detail:
-      'YaatraSetu explores how train travel planning can feel less fragmented. It brings journey planning together with supporting features such as AI-assisted itinerary guidance, waitlist estimates, saved passenger details and food ordering linked to train status. The product goal is to reduce the effort of coordinating separate parts of a trip through one clearer interface.',
+      'YaatraSetu brings together train journey planning, itinerary guidance, waitlist estimates, saved passenger details and food ordering linked to train status. The aim is to make the different parts of planning a trip easier to manage in one place.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Stack', value: 'Next.js · Firebase' },
@@ -178,7 +178,7 @@ export const caseFiles: CaseFile[] = [
     index: '10',
     title: 'KrishiSetu',
     tag: 'Web · AgriTech',
-    summary: 'A digital marketplace concept that helps farmers discover buyers and conduct agricultural trade with greater transparency.',
+    summary: 'A marketplace concept designed to help farmers connect with buyers and follow the details of a sale.',
     detail:
       'KrishiSetu was developed at Zinnovatio Hackathon 2025 around the challenge of helping farmers reach buyers and understand the terms of a sale. The product combines marketplace workflows with farmer verification, crop guidance, community features and order information. Its focus is improving access and transparency across the farmer-to-buyer journey.',
     metrics: [
@@ -186,7 +186,7 @@ export const caseFiles: CaseFile[] = [
       { label: 'Stack', value: 'Next.js · Firebase' },
       { label: 'Recognition', value: 'Built at Zinnovatio Hackathon 2025' },
     ],
-    stack: ['Next.js', 'Firebase', 'Tailwind CSS', 'TypeScript', 'AI/ML'],
+    stack: ['Next.js', 'Firebase', 'Tailwind CSS', 'TypeScript'],
     github: 'https://github.com/KrishGupta-12/KrishiSetu',
     demo: 'https://krishi-setu-beta.vercel.app/',
     imageKey: 'projKrishisetu',
@@ -194,16 +194,16 @@ export const caseFiles: CaseFile[] = [
 {
     id: 'proj-deckify',
     index: '11',
-    title: 'Deckify - AI PPT Generator',
-    tag: 'Generative AI · Productivity',
-    summary: 'A generative AI tool that turns a topic or prompt into a structured starting point for a presentation.',
-    detail: 'Deckify is designed to shorten the gap between having an idea and starting a presentation. A user supplies a prompt and the application generates organized slide content that can be reviewed and refined. The project explores an LLM-powered productivity workflow, with generated material serving as a useful first draft rather than a replacement for editorial judgment.',
+    title: 'Deckify',
+    tag: 'Presentation builder',
+    summary: 'A presentation tool that turns a topic or prompt into a first draft of slide content.',
+    detail: 'Deckify helps users get past the blank-slide stage. Enter a topic or prompt and it creates an outline with suggested slide content that can be reviewed, edited and developed into a presentation.',
     metrics: [
       { label: 'Status', value: 'Shipped' },
       { label: 'Impact', value: 'Faster first-draft deck creation' },
       { label: 'Focus', value: 'Prompt-to-presentation workflow' },
     ],
-    stack: ['AI', 'LLM', 'Next.js', 'Productivity'],
+    stack: ['Next.js', 'Presentation workflow', 'Content generation'],
     github: 'https://github.com/23f2000792/deckify-ppt-generator',
     demo: 'https://deckify-ppt-generator.vercel.app/',
     imageKey: 'projDeckify',
@@ -213,14 +213,14 @@ export const caseFiles: CaseFile[] = [
     index: '12',
     title: 'FinWise - Personal Finance Dashboard',
     tag: 'Web · Finance & Data Visualization',
-    summary: 'A personal finance experience focused on presenting financial information clearly through a dashboard, progress views and insight-led guidance.',
-    detail: 'FinWise presents a financial overview in a clean dashboard experience, helping users bring their financial information into one place, follow trends and make more informed decisions. The interface emphasizes visual summaries and progress tracking, with AI-powered insights positioned as a way to identify patterns and offer spending guidance. This project explores how data visualization and contextual assistance can make personal finance easier to understand.',
+    summary: 'A personal finance dashboard for keeping track of income, spending, budgets and financial goals.',
+    detail: 'FinWise brings personal financial information into one dashboard. Users can follow spending, keep an eye on budgets and review simple summaries of where their money is going. The focus is on making everyday financial information easier to read and act on.',
     metrics: [
       { label: 'Product', value: 'Personal finance dashboard' },
       { label: 'Focus', value: 'Visualization & insights' },
       { label: 'Status', value: 'Deployed' },
     ],
-    stack: ['Web Application', 'Financial Dashboard', 'Data Visualization', 'AI-assisted Insights'],
+    stack: ['Web Application', 'Financial Dashboard', 'Data Visualization', 'Spending Insights'],
     github: 'https://github.com/23f2000792/FinWise',
     demo: 'https://fin-wise-v3.vercel.app/',
     imageKey: 'projFinWise',
@@ -230,7 +230,7 @@ export const caseFiles: CaseFile[] = [
     index: '13',
     title: 'JanSetu',
     tag: 'Web · Civic Tech',
-    summary: 'A civic-tech platform for reporting local problems and following their status through a digital workflow.',
+    summary: 'A platform concept for reporting local problems and following updates as they are handled.',
     detail:
       'JanSetu is built around a simple civic need: residents want to report local issues and know whether they are being addressed. The platform concept supports location-aware submissions, issue categorization, progress updates and distinct views for citizens and municipal teams. It focuses on making reporting and follow-up more transparent.',
     metrics: [
@@ -238,7 +238,7 @@ export const caseFiles: CaseFile[] = [
       { label: 'Stack', value: 'Next.js · Firebase · PWA' },
       { label: 'Impact', value: 'Faster civic issue resolution' },
     ],
-    stack: ['Next.js', 'Firebase', 'Tailwind CSS', 'AI/ML'],
+    stack: ['Next.js', 'Firebase', 'Tailwind CSS'],
     github: 'https://github.com/KrishGupta-12/JanSetu',
     demo: 'https://jan-setu-one.vercel.app/',
     imageKey: 'projJansetu',
@@ -256,7 +256,7 @@ export const caseFiles: CaseFile[] = [
       { label: 'Stack', value: 'Next.js · Firebase' },
       { label: 'Impact', value: 'P2P clean-energy trading' },
     ],
-    stack: ['Next.js', 'Firebase', 'Tailwind CSS', 'AI/ML'],
+    stack: ['Next.js', 'Firebase', 'Tailwind CSS'],
     github: 'https://github.com/23f2000792/UrjaSetu',
     demo: 'https://urja-setu-seven.vercel.app/',
     imageKey: 'projUrjasetu',
@@ -318,15 +318,15 @@ export const caseFiles: CaseFile[] = [
 export const stats = [
   { label: 'Projects', value: '20+' },
   { label: 'Participants reached', value: '5,000+' },
-  { label: 'Events Led', value: '100+' },
-  { label: 'Technical Write-up', value: '1' },
+  { label: 'Events led', value: '100+' },
+  { label: 'Technical write-up', value: '1' },
 ];
 
 export const skills = {
   languages: ['Python', 'SQL', 'JavaScript', 'TypeScript'],
   ml: ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'PyTorch'],
   tools: ['React', 'FastAPI', 'Flask', 'PostgreSQL', 'Git'],
-  focus: ['Machine Learning', 'Natural Language Processing', 'Computer Vision', 'LLM Applications'],
+  focus: ['Data analysis', 'Text classification', 'Computer vision', 'Predictive modelling'],
 };
 
 export interface EducationEntry {
@@ -349,7 +349,7 @@ export const education: EducationEntry[] = [
     degree: 'Major in Artificial Intelligence',
     period: '2024 to 2025',
     details:
-      'Focused on neural networks, convolutional neural networks (CNNs), reinforcement learning, NLP, and IoT applications, with hands-on labs building AI solutions for real-world problems.',
+      'Covered neural networks, convolutional networks, reinforcement learning, language processing and IoT applications, with practical lab work throughout the programme.',
   },
   {
     institution: 'St. Thomas Senior Secondary School, Ludhiana',
@@ -374,10 +374,10 @@ export const experiences: ExperienceEntry[] = [
     role: 'Deputy Core, Sports Department',
     duration: 'Aug 2026 to present',
     description:
-      'Driving planning, coordination, and execution of sports and esports activities under Paradox as a Deputy Core of the Sports Department.',
+      'I help plan and run sports and esports activities for Paradox, working with event teams on schedules, logistics and delivery.',
     achievements: [
-      "Organized Saavan ’26, coordinating nine online sports and esports events across registrations, operations, logistics, and participant support.",
-      'Managed event workflows, including registration systems, rulebooks, operational dashboards, and coordination with event teams to support execution.',
+      "Organised Saavan ’26 across nine online sports and esports events, looking after registrations, logistics and participant support with the event teams.",
+      'Set up registration workflows, rulebooks and tracking dashboards so event teams had the information they needed.',
     ],
   },
   {
@@ -385,12 +385,12 @@ export const experiences: ExperienceEntry[] = [
     role: 'Deputy Secretary',
     duration: 'Oct 2025 to May 2026',
     description:
-      'Led operations of the official Sports Society of the IIT Madras BS Degree Programme, coordinating 7 functional departments.',
+      'I led day-to-day operations for the official Sports Society of the IIT Madras BS Degree Programme, working with seven functional teams.',
     achievements: [
-      'Helped plan and execute 30+ online and offline sports activities, including events during Paradox 2026 and Rashtriya Khel Mahotsav.',
-      "Founded Sportify HER, a women-centric sports initiative focused on expanding female participation",
-      'Designed SOPs, analytics dashboards, documentation systems, and event workflows, improving operational consistency',
-      'Led collaboration with faculty, student leaders, volunteers, external organizations, and media teams across logistics, publicity, sponsorships, and execution',
+      'Helped organise more than 30 online and offline sports activities, including events at Paradox 2026 and Rashtriya Khel Mahotsav.',
+      "Started Sportify HER to create more opportunities for women to take part in sports.",
+      'Created SOPs, dashboards and shared documentation to make recurring event work easier to manage.',
+      'Worked with faculty, student leaders, volunteers and external teams on logistics, publicity, sponsorships and event delivery.',
     ],
   },
   {
@@ -398,7 +398,7 @@ export const experiences: ExperienceEntry[] = [
     role: 'Regional Coordinator',
     duration: 'Aug 2024 to Jul 2025',
     description:
-      'Coordinated regional community activities for the Chandigarh Region and helped organize student meetups and engagement initiatives.',
+      'I coordinated student activities in the Chandigarh Region and helped bring people together through meetups and community initiatives.',
     achievements: [
       "Co-founded Aryavarta Sangam and contributed to the Voices of Power series.",
       'Facilitated feedback sessions and grievance redressals, helping students communicate issues to central teams.',
@@ -408,7 +408,7 @@ export const experiences: ExperienceEntry[] = [
     organization: 'Paradox 2025',
     role: 'Event Head, Kampus Run',
     duration: 'Apr 2025 to Jun 2025',
-    description: 'Managed large-scale event planning and execution for college fest activities.',
+    description: 'I coordinated planning and event-day operations for Kampus Run during Paradox 2025.',
     achievements: [
       'Led planning and execution of Kampus Run as an event head.',
       'Coordinated event planning, operations and volunteer responsibilities.',
@@ -419,7 +419,7 @@ export const experiences: ExperienceEntry[] = [
     organization: 'Devabhasha',
     role: 'Managing Editor',
     duration: 'Sep 2023 to Apr 2025',
-    description: "Led editorial operations and content strategy for 'Saṃskṛta Makarandah', the Sanskrit publication.",
+    description: "I managed the editorial process for 'Saṃskṛta Makarandah', coordinating contributors, reviews and publication planning.",
     achievements: [
       'Coordinated writers and reviewers to ensure quality',
       'Worked on editorial planning and publication quality.',
@@ -430,7 +430,7 @@ export const experiences: ExperienceEntry[] = [
     organization: 'The Sportify Society, IIT Madras',
     role: 'Head of Research & Publications',
     duration: 'Jun 2024 to Oct 2024',
-    description: 'Led content development for newsletters and magazines featuring sports news and analytics.',
+    description: 'I worked on research and editorial content for sports newsletters and magazines.',
     achievements: [
       'Produced sports-related research and publication content.',
       'Supported research and publication initiatives within the society.',
@@ -441,7 +441,7 @@ export const experiences: ExperienceEntry[] = [
     organization: 'Student Placement Council',
     role: 'Volunteer, Outreach Team',
     duration: 'Aug 2024 to Jan 2025',
-    description: 'Connected with industry professionals and supported placement initiatives for students.',
+    description: 'I supported outreach to industry professionals and helped share placement opportunities with students.',
     achievements: [
       'Supported outreach to industry professionals.',
       'Helped communicate placement initiatives and opportunities to students.',
