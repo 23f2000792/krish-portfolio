@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { caseFiles, education, experiences, stats, thoughts } from './data';
 import type { CaseFile } from './data';
-import { streams } from './workStreams';
 import { credentials } from './credentials';
 import type { Credential } from './credentials';
 import { books } from './books';
@@ -20,7 +19,23 @@ const navigationItems = [
   { label: 'Contact', id: 'contact', active: 'contact' },
 ];
 
-const featuredIds = ['proj-sports-oms', 'proj-documind', 'proj-nifty-trend-analyzer', 'proj-sportify'];
+const projectCategoryById: Record<string, string> = {
+  'proj-sportify': 'sports', 'proj-sports-oms': 'sports',
+  'proj-05': 'web', 'proj-01': 'web', 'proj-02': 'web', 'proj-finwise': 'web',
+  'proj-04': 'web', 'proj-03': 'web', 'proj-quiz-master': 'web',
+  'proj-08': 'data', 'proj-07': 'data', 'proj-nifty-trend-analyzer': 'data',
+  'proj-06': 'tools', 'proj-documind': 'tools', 'proj-deckify': 'tools', 'proj-09': 'tools',
+  'proj-10': 'experiments',
+};
+const projectFilterOptions = [
+  { label: 'All work', value: 'all' },
+  { label: 'Web & products', value: 'web' },
+  { label: 'Data & research', value: 'data' },
+  { label: 'Tools & assistants', value: 'tools' },
+  { label: 'Sports & operations', value: 'sports' },
+  { label: 'Games & experiments', value: 'experiments' },
+] as const;
+
 const skillColumns = [
   { label: 'ENGINEERING', items: ['Python', 'TypeScript', 'React', 'FastAPI', 'PostgreSQL'] },
   { label: 'DATA & MODELLING', items: ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'PyTorch'] },
@@ -42,11 +57,6 @@ const credentialCategoryNames: Record<Credential['category'], string> = {
   hackathon: 'Hackathon',
 };
 
-function streamFromPath(path: string): string | null {
-  const match = path.match(/^\/work\/([^/]+)\/?$/);
-  const id = match?.[1];
-  return id && streams.some(stream => stream.id === id) ? id : null;
-}
 
 function Arrow({ diagonal = true }: { diagonal?: boolean }) {
   return <span className="arrow" aria-hidden="true">{diagonal ? '↗' : '→'}</span>;
@@ -82,8 +92,8 @@ function setCanonicalUrl(path: string) {
 }
 
 export default function App() {
-  const [activeStream, setActiveStream] = useState<string | null>(() => streamFromPath(window.location.pathname));
-  const [transitioning, setTransitioning] = useState(false);
+  const [projectFilter, setProjectFilter] = useState('all');
+  const [projectQuery, setProjectQuery] = useState('');
   const [projectOpen, setProjectOpen] = useState<CaseFile | null>(null);
   const [credentialOpen, setCredentialOpen] = useState<Credential | null>(null);
   const [credentialFilter, setCredentialFilter] = useState('all');
@@ -91,9 +101,15 @@ export default function App() {
   const [contactStatus, setContactStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [contactError, setContactError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState(() => streamFromPath(window.location.pathname) ? 'projects' : 'home');
-  const selectedStream = streams.find(stream => stream.id === activeStream) ?? null;
-  const selectedProjects = useMemo(() => selectedStream ? caseFiles.filter(project => selectedStream.projectIds.includes(project.id)) : [], [selectedStream]);
+  const [activeNav, setActiveNav] = useState('home');
+  const filteredProjects = useMemo(() => {
+    const query = projectQuery.trim().toLowerCase();
+    return caseFiles.filter(project => {
+      const matchesCategory = projectFilter === 'all' || projectCategoryById[project.id] === projectFilter;
+      const searchable = [project.title, project.tag, project.summary, project.detail, ...project.stack].join(' ').toLowerCase();
+      return matchesCategory && (!query || searchable.includes(query));
+    });
+  }, [projectFilter, projectQuery]);
   const filteredCredentials = useMemo(() => {
     const query = credentialQuery.trim().toLowerCase();
     return credentials.filter(item => {
@@ -105,11 +121,9 @@ export default function App() {
   const featuredCredential = credentials.find(item => item.id === featuredCredentialId);
   const showCredentialFeature = credentialFilter === 'all' && credentialQuery.trim().length === 0 && Boolean(featuredCredential);
   const archiveCredentials = showCredentialFeature ? filteredCredentials.filter(item => item.id !== featuredCredentialId) : filteredCredentials;
-  const featuredProjects = useMemo(() => featuredIds.map(id => caseFiles.find(project => project.id === id)).filter((project): project is CaseFile => Boolean(project)), []);
 
   useEffect(() => {
     const handlePop = () => {
-      setActiveStream(streamFromPath(window.location.pathname));
       setProjectOpen(null);
       setCredentialOpen(null);
       const hash = window.location.hash.slice(1);
@@ -148,16 +162,14 @@ export default function App() {
     }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
-  }, [activeStream, credentialFilter, credentialQuery]);
+  }, [projectFilter, projectQuery, credentialFilter, credentialQuery]);
 
   useEffect(() => {
-    if (activeStream) return;
     const sectionToNav: Record<string, string> = {
       home: 'home',
       about: 'about',
       capabilities: 'skills',
       projects: 'projects',
-      'project-collections': 'projects',
       experience: 'experience',
       credentials: 'credentials',
       writing: 'writing',
@@ -175,7 +187,7 @@ export default function App() {
     }, { rootMargin: '-22% 0px -62% 0px', threshold: [0, 0.15, 0.3, 0.5] });
     sections.forEach(section => observer.observe(section));
     return () => observer.disconnect();
-  }, [activeStream]);
+  }, []);
 
   useEffect(() => {
     const modalOpen = Boolean(projectOpen || credentialOpen);
@@ -196,44 +208,19 @@ export default function App() {
   }, [projectOpen, credentialOpen]);
 
   useEffect(() => {
-    const path = selectedStream ? `/work/${selectedStream.id}/` : '/';
-    const title = selectedStream ? selectedStream.seoTitle : HOME_TITLE;
-    const description = selectedStream ? selectedStream.seoDescription : HOME_DESCRIPTION;
-    const canonical = new URL(path, SITE_ORIGIN).toString();
-
-    document.title = title;
-    setMetaContent('meta[name="description"]', 'name', 'description', description);
-    setMetaContent('meta[property="og:title"]', 'property', 'og:title', title);
-    setMetaContent('meta[property="og:description"]', 'property', 'og:description', description);
-    setMetaContent('meta[property="og:url"]', 'property', 'og:url', canonical);
+    document.title = HOME_TITLE;
+    setMetaContent('meta[name="description"]', 'name', 'description', HOME_DESCRIPTION);
+    setMetaContent('meta[property="og:title"]', 'property', 'og:title', HOME_TITLE);
+    setMetaContent('meta[property="og:description"]', 'property', 'og:description', HOME_DESCRIPTION);
+    setMetaContent('meta[property="og:url"]', 'property', 'og:url', SITE_ORIGIN + '/');
     setMetaContent('meta[property="og:type"]', 'property', 'og:type', 'website');
-    setMetaContent('meta[name="twitter:title"]', 'name', 'twitter:title', title);
-    setMetaContent('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-    setCanonicalUrl(path);
-
-    const schema = selectedStream ? {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: title,
-      description,
-      url: canonical,
-      isPartOf: { '@type': 'WebSite', name: 'Krish Gupta', url: `${SITE_ORIGIN}/` },
-      about: { '@type': 'Person', name: 'Krish Gupta', url: `${SITE_ORIGIN}/` },
-      breadcrumb: {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_ORIGIN}/#projects` },
-          { '@type': 'ListItem', position: 3, name: selectedStream.title, item: canonical },
-        ],
-      },
-    } : {
-      '@context': 'https://schema.org',
-      '@type': 'ProfilePage',
-      name: HOME_TITLE,
-      description: HOME_DESCRIPTION,
-      url: canonical,
-      mainEntity: { '@type': 'Person', name: 'Krish Gupta', url: `${SITE_ORIGIN}/` },
+    setMetaContent('meta[name="twitter:title"]', 'name', 'twitter:title', HOME_TITLE);
+    setMetaContent('meta[name="twitter:description"]', 'name', 'twitter:description', HOME_DESCRIPTION);
+    setCanonicalUrl('/');
+    const schema = {
+      '@context': 'https://schema.org', '@type': 'ProfilePage',
+      name: HOME_TITLE, description: HOME_DESCRIPTION, url: SITE_ORIGIN + '/',
+      mainEntity: { '@type': 'Person', name: 'Krish Gupta', url: SITE_ORIGIN + '/' },
     };
     let schemaScript = document.head.querySelector<HTMLScriptElement>('#page-structured-data');
     if (!schemaScript) {
@@ -243,43 +230,18 @@ export default function App() {
       document.head.appendChild(schemaScript);
     }
     schemaScript.textContent = JSON.stringify(schema);
-  }, [selectedStream]);
-
-  function navigateToStream(id: string) {
-    if (transitioning) return;
-    setMenuOpen(false);
-    setActiveNav('projects');
-    setTransitioning(true);
-    window.setTimeout(() => {
-      window.history.pushState({}, '', `/work/${id}/`);
-      setActiveStream(id);
-      setProjectOpen(null);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      setTransitioning(false);
-    }, 260);
-  }
+  }, []);
 
   function navigateHome(anchor?: string) {
     const navKey: Record<string, string> = { capabilities: 'skills' };
     setActiveNav(anchor ? (navKey[anchor] ?? anchor) : 'home');
-    if (selectedStream) {
-      setTransitioning(true);
-      window.setTimeout(() => {
-        window.history.pushState({}, '', anchor ? `/#${anchor}` : '/');
-        setActiveStream(null);
-        setMenuOpen(false);
-        setTransitioning(false);
-        window.setTimeout(() => {
-          if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
-          else window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 50);
-      }, 220);
-    } else {
-      setMenuOpen(false);
-      window.history.pushState({}, '', anchor ? `#${anchor}` : '/');
-      if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
-      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMenuOpen(false);
+    const nextUrl = anchor ? `/#${anchor}` : '/';
+    if (window.location.pathname !== '/' || window.location.hash !== (anchor ? `#${anchor}` : '')) {
+      window.history.pushState({}, '', nextUrl);
     }
+    if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   async function submitContact(event: FormEvent<HTMLFormElement>) {
@@ -312,7 +274,7 @@ export default function App() {
 
 
   return (
-    <div className={`studio ${transitioning ? 'is-transitioning' : ''}`}>
+    <div className="studio">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <a className="brand" href="/" onClick={event => { event.preventDefault(); navigateHome(); }} aria-label="Krish Gupta home">
@@ -337,23 +299,8 @@ export default function App() {
         <a className="mobile-resume-link" tabIndex={menuOpen ? 0 : -1} href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Download resume <Arrow /></a>
       </div>
 
-      <main id="main-content" key={selectedStream?.id ?? 'home'} className="page-content">
-        {selectedStream ? (
-          <section className={`stream-page tone-${selectedStream.tone}`}>
-            <div className="stream-topline"><button className="back-link" onClick={() => navigateHome('projects')}>← ALL WORK</button><span>{selectedStream.number} / FIVE PRACTICE AREAS</span></div>
-            <div className="stream-hero" data-reveal>
-              <div className="stream-kicker">{selectedStream.note}</div>
-              <h1>{selectedStream.title}<span>.</span></h1>
-              <p>{selectedStream.intro}</p>
-              <div className="stream-count"><strong>{String(selectedProjects.length).padStart(2, '0')}</strong><span>PROJECTS IN THIS COLLECTION</span></div>
-            </div>
-            <div className="stream-grid">
-              {selectedProjects.map((project, index) => <ProjectCard project={project} index={index} key={project.id} onOpen={() => setProjectOpen(project)} />)}
-            </div>
-            <div className="stream-footer"><span>THE WORK CONTINUES.</span><button onClick={() => navigateHome('contact')}>HAVE A PROJECT IN MIND? <Arrow /></button></div>
-          </section>
-        ) : (
-          <>
+      <main id="main-content" className="page-content">
+        <>
             <section className="hero" id="home">
               <div className="hero-gridline" aria-hidden="true" />
               <div className="hero-copy">
@@ -398,26 +345,29 @@ export default function App() {
                 {skillColumns.map((column, index) => <div className="capability-column" key={column.label} data-reveal><div className="capability-number">0{index + 1}</div><h3>{column.label}</h3><ul>{column.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
               </div>
             </section>
-            <section className="section featured-section" id="projects">
-              <SectionLabel number="03">SELECTED PROJECTS</SectionLabel>
-              <div className="section-heading" data-reveal><div><p className="eyebrow">A FEW PROJECTS</p><h2>Things I’ve built.<br /><em>Problems I wanted to solve.</em></h2></div><p className="heading-aside">A selection of software, data and event projects. Each began with a real task, a question or something that could work better.</p></div>
-              <div className="featured-grid">
-                {featuredProjects.map((project, index) => <ProjectCard project={project} index={index} key={project.id} onOpen={() => setProjectOpen(project)} featured />)}
+            <section className="section projects-section" id="projects">
+              <SectionLabel number="03">PROJECTS</SectionLabel>
+              <div className="section-heading" data-reveal>
+                <div><p className="eyebrow">THE WORK, IN ONE PLACE</p><h2>Things I’ve built.<br /><em>Problems I wanted to solve.</em></h2></div>
+                <p className="heading-aside">Browse every project in one grid. Use the filters to narrow the work by its main focus, or search by name, tool or topic.</p>
               </div>
-            </section>
-            <section className="work-index-section" id="project-collections">
-              <div className="section-label section-label-light"><span>03</span><i />PROJECT COLLECTIONS</div>
-              <div className="work-index-heading" data-reveal><div><p className="eyebrow">BROWSE PROJECTS</p><h2>Different interests.<br /><em>Different kinds of work.</em></h2></div><p>Choose an area to see the projects, what I set out to do and how I approached each one.</p></div>
-              <div className="stream-list">
-                {streams.map(stream => <a className={`stream-row tone-${stream.tone}`} key={stream.id} href={`/work/${stream.id}/`} onClick={event => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  event.preventDefault();
-                  navigateToStream(stream.id);
-                }}>
-                  <span className="stream-row-number">{stream.number}</span><span className="stream-row-title">{stream.title}</span><span className="stream-row-short">{stream.short}</span><span className="stream-row-arrow"><Arrow /></span><span className="stream-row-line" />
-                </a>)}
+              <div className="project-browser" data-reveal>
+                <div className="project-filter-row" role="group" aria-label="Filter projects by category">
+                  {projectFilterOptions.map(option => {
+                    const count = option.value === 'all' ? caseFiles.length : caseFiles.filter(project => projectCategoryById[project.id] === option.value).length;
+                    return <button type="button" key={option.value} aria-pressed={projectFilter === option.value} className={projectFilter === option.value ? 'selected' : ''} onClick={() => setProjectFilter(option.value)}>{option.label}<span>{count}</span></button>;
+                  })}
+                </div>
+                <div className="project-search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                  <input type="search" aria-label="Search projects by title, description or technology" value={projectQuery} onChange={event => setProjectQuery(event.target.value)} placeholder="Search projects, tools or topics" />
+                  {projectQuery && <button type="button" className="project-search-clear" onClick={() => setProjectQuery('')} aria-label="Clear project search">×</button>}
+                </div>
               </div>
-              <div className="work-index-foot"><span>{caseFiles.length} SELECTED PROJECTS / FIVE COLLECTIONS</span><span>CHOOSE A COLLECTION TO BROWSE</span></div>
+              <div className="project-results-line"><span>{filteredProjects.length} {filteredProjects.length === 1 ? 'PROJECT' : 'PROJECTS'} {projectFilter === 'all' && !projectQuery.trim() ? 'IN THE PORTFOLIO' : 'MATCH YOUR FILTERS'}</span>{(projectFilter !== 'all' || projectQuery.trim()) && <button type="button" onClick={() => { setProjectFilter('all'); setProjectQuery(''); }}>CLEAR FILTERS</button>}</div>
+              {filteredProjects.length ? <div className="projects-grid">
+                {filteredProjects.map(project => <ProjectCard project={project} index={caseFiles.indexOf(project)} key={project.id} onOpen={() => setProjectOpen(project)} />)}
+              </div> : <div className="project-empty"><strong>No projects match that search.</strong><span>Try another title, technology or category.</span><button type="button" onClick={() => { setProjectFilter('all'); setProjectQuery(''); }}>SHOW ALL PROJECTS</button></div>}
             </section>
             <section className="experience-section" id="experience">
               <div className="experience-inner">
@@ -482,8 +432,7 @@ export default function App() {
               </div>
               <footer className="site-footer"><span>© {new Date().getFullYear()} KRISH GUPTA</span><span>THANKS FOR TAKING A LOOK.</span><a href="#home">BACK TO TOP ↑</a></footer>
             </section>
-          </>
-        )}
+        </>
       </main>
 
       {(projectOpen || credentialOpen) && <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) { setProjectOpen(null); setCredentialOpen(null); } }}>
@@ -511,10 +460,10 @@ export default function App() {
   );
 }
 
-function ProjectCard({ project, index, onOpen, featured = false }: { project: CaseFile; index: number; onOpen: () => void; featured?: boolean }) {
+function ProjectCard({ project, index, onOpen }: { project: CaseFile; index: number; onOpen: () => void }) {
   const image = project.imageKey ? projectImages[project.imageKey] : undefined;
-  return <button className={`project-card ${featured ? 'is-featured' : ''}`} onClick={onOpen} data-reveal data-lead={featured && index === 0 ? 'true' : undefined} aria-label={`Open project details for ${project.title}`}>
-    <span className="project-card-image">{image ? <img src={image} alt={`${project.title} preview`} loading="lazy" /> : <span className="project-image-fallback">KG<span>/{project.index}</span></span>}<span className="project-card-index">PROJECT / {project.index}</span><span className="project-card-open"><Arrow /></span>{featured && index === 0 && <span className="project-featured-flag">FEATURED PROJECT</span>}</span>
+  return <button className="project-card" onClick={onOpen} data-reveal aria-label={`Open project details for ${project.title}`}>
+    <span className="project-card-image">{image ? <img src={image} alt={`${project.title} preview`} loading="lazy" /> : <span className="project-image-fallback">KG<span>/{project.index}</span></span>}<span className="project-card-index">PROJECT / {project.index}</span><span className="project-card-open"><Arrow /></span></span>
     <span className="project-card-content">
       <span className="project-card-tag-row"><span className="project-card-tag">{project.tag}</span><span className="project-card-number">{String(index + 1).padStart(2, '0')}</span></span>
       <span className="project-card-title">{project.title}</span>

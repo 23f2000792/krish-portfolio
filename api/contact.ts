@@ -59,7 +59,6 @@ function emailShell(title: string, eyebrow: string, body: string, footer: string
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td style="height:1px;background:#dedbd2;font-size:0;line-height:0;">&nbsp;</td></tr></table>
           <p style="margin:18px 0 0;color:#71716d;font-size:12px;line-height:1.75;">${footer}</p>
           <p style="margin:22px 0 0;color:#191b20;font-size:13px;line-height:1.4;font-weight:700;">Krish Gupta</p>
-          <p style="margin:5px 0 0;color:#71716d;font-size:11px;line-height:1.6;">Data Science / Software / Student Operations</p>
         </td></tr>
         <tr><td style="padding:16px 30px;background:#e8e6df;border-top:1px solid #d9d5cc;color:#77776f;font-size:10px;line-height:1.65;">
           Sent from the contact form at <a href="${SITE_URL}" style="color:#4565c8;text-decoration:none;">krishgupta.in</a>. You can reply directly to this email to continue the conversation.
