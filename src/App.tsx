@@ -2,49 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { caseFiles, education, experiences, stats, thoughts } from './data';
 import type { CaseFile } from './data';
+import { streams } from './workStreams';
 import { credentials } from './credentials';
 import type { Credential } from './credentials';
 import { books } from './books';
 import { credentialImages, projectImages } from './media';
 
-type WorkStream = {
-  id: string;
-  number: string;
-  title: string;
-  short: string;
-  intro: string;
-  note: string;
-  projectIds: string[];
-  tone: 'blue' | 'orange' | 'green' | 'violet' | 'ink';
-};
-
-const streams: WorkStream[] = [
-  {
-    id: 'products', number: '01', title: 'Software & products', short: 'Websites and tools people can use',
-    intro: 'Websites, dashboards and platforms built around real needs, clear workflows and the people using them.',
-    note: 'PRODUCT DEVELOPMENT / WEB SYSTEMS', projectIds: ['proj-sportify', 'proj-sports-oms', 'proj-05', 'proj-finwise', 'proj-quiz-master', 'proj-deckify'], tone: 'blue',
-  },
-  {
-    id: 'intelligence', number: '02', title: 'Language & data tools', short: 'Making information easier to use',
-    intro: 'Projects in document search, text analysis and prediction. Each starts with a specific task and a clear way to judge whether it works.',
-    note: 'DOCUMENT TOOLS / PREDICTIVE MODELS', projectIds: ['proj-documind', 'proj-06', 'proj-08', 'proj-01', 'proj-02', 'proj-deckify', 'proj-09'], tone: 'orange',
-  },
-  {
-    id: 'data', number: '03', title: 'Data & research', short: 'Look closely before drawing conclusions',
-    intro: 'Projects that turn raw information into useful analysis, tested ideas and clearer decisions.',
-    note: 'DATA ANALYSIS / RESEARCH', projectIds: ['proj-nifty-trend-analyzer', 'proj-07', 'proj-08', 'proj-finwise', 'proj-09'], tone: 'green',
-  },
-  {
-    id: 'operations', number: '04', title: 'Sports & operations', short: 'Making complex events run smoothly',
-    intro: 'Tools and processes shaped by hands-on experience planning events, coordinating teams and supporting student communities.',
-    note: 'EVENT OPERATIONS / COMMUNITY WORK', projectIds: ['proj-sportify', 'proj-sports-oms', 'proj-05'], tone: 'violet',
-  },
-  {
-    id: 'experiments', number: '05', title: 'Prototypes & side projects', short: 'Small ideas, built and tested',
-    intro: 'Hackathon projects, games and early builds where I have tried a different approach or explored a problem outside my main work.',
-    note: 'PROTOTYPES / SIDE PROJECTS', projectIds: ['proj-01', 'proj-02', 'proj-03', 'proj-04', 'proj-10'], tone: 'ink',
-  },
-];
 
 const navigationItems = [
   { label: 'Home', id: 'home', active: 'home' },
@@ -91,6 +54,31 @@ function Arrow({ diagonal = true }: { diagonal?: boolean }) {
 
 function SectionLabel({ number, children }: { number: string; children: string }) {
   return <div className="section-label"><span>{number}</span><i />{children}</div>;
+}
+
+
+const SITE_ORIGIN = 'https://www.krishgupta.in';
+const HOME_TITLE = 'Krish Gupta | Data Science, Software & Student Leadership';
+const HOME_DESCRIPTION = 'Krish Gupta studies Data Science at IIT Madras and builds practical software, data projects and student-led initiatives. Explore his work and experience.';
+
+function setMetaContent(selector: string, attribute: string, key: string, content: string) {
+  let element = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+  element.content = content;
+}
+
+function setCanonicalUrl(path: string) {
+  let element = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!element) {
+    element = document.createElement('link');
+    element.rel = 'canonical';
+    document.head.appendChild(element);
+  }
+  element.href = new URL(path, SITE_ORIGIN).toString();
 }
 
 export default function App() {
@@ -208,7 +196,53 @@ export default function App() {
   }, [projectOpen, credentialOpen]);
 
   useEffect(() => {
-    document.title = selectedStream ? `${selectedStream.title} | Krish Gupta` : 'Krish Gupta | Data, Software and Student Operations';
+    const path = selectedStream ? `/work/${selectedStream.id}/` : '/';
+    const title = selectedStream ? selectedStream.seoTitle : HOME_TITLE;
+    const description = selectedStream ? selectedStream.seoDescription : HOME_DESCRIPTION;
+    const canonical = new URL(path, SITE_ORIGIN).toString();
+
+    document.title = title;
+    setMetaContent('meta[name="description"]', 'name', 'description', description);
+    setMetaContent('meta[property="og:title"]', 'property', 'og:title', title);
+    setMetaContent('meta[property="og:description"]', 'property', 'og:description', description);
+    setMetaContent('meta[property="og:url"]', 'property', 'og:url', canonical);
+    setMetaContent('meta[property="og:type"]', 'property', 'og:type', 'website');
+    setMetaContent('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMetaContent('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+    setCanonicalUrl(path);
+
+    const schema = selectedStream ? {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: canonical,
+      isPartOf: { '@type': 'WebSite', name: 'Krish Gupta', url: `${SITE_ORIGIN}/` },
+      about: { '@type': 'Person', name: 'Krish Gupta', url: `${SITE_ORIGIN}/` },
+      breadcrumb: {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_ORIGIN}/#projects` },
+          { '@type': 'ListItem', position: 3, name: selectedStream.title, item: canonical },
+        ],
+      },
+    } : {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      name: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      url: canonical,
+      mainEntity: { '@type': 'Person', name: 'Krish Gupta', url: `${SITE_ORIGIN}/` },
+    };
+    let schemaScript = document.head.querySelector<HTMLScriptElement>('#page-structured-data');
+    if (!schemaScript) {
+      schemaScript = document.createElement('script');
+      schemaScript.id = 'page-structured-data';
+      schemaScript.type = 'application/ld+json';
+      document.head.appendChild(schemaScript);
+    }
+    schemaScript.textContent = JSON.stringify(schema);
   }, [selectedStream]);
 
   function navigateToStream(id: string) {
@@ -279,6 +313,7 @@ export default function App() {
 
   return (
     <div className={`studio ${transitioning ? 'is-transitioning' : ''}`}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <a className="brand" href="/" onClick={event => { event.preventDefault(); navigateHome(); }} aria-label="Krish Gupta home">
           <span className="brand-mark">KG</span><span className="brand-name">Krish Gupta</span>
@@ -302,7 +337,7 @@ export default function App() {
         <a className="mobile-resume-link" tabIndex={menuOpen ? 0 : -1} href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Download resume <Arrow /></a>
       </div>
 
-      <main key={selectedStream?.id ?? 'home'} className="page-content">
+      <main id="main-content" key={selectedStream?.id ?? 'home'} className="page-content">
         {selectedStream ? (
           <section className={`stream-page tone-${selectedStream.tone}`}>
             <div className="stream-topline"><button className="back-link" onClick={() => navigateHome('projects')}>← ALL WORK</button><span>{selectedStream.number} / FIVE PRACTICE AREAS</span></div>
@@ -353,7 +388,7 @@ export default function App() {
                   <p>My academic work has given me a strong grounding in data science and artificial intelligence, with plenty of opportunity to put that learning into practice.</p>
                 </div>
                 <div className="education-heading"><span>ACADEMIC BACKGROUND</span><span>INSTITUTIONS AND PROGRAMMES</span></div>
-                <div className="education-list">{education.slice(0, 2).map((item, index) => <div className="education-row" key={item.institution}><span>0{index + 1}</span><div><h3>{item.institution}</h3><p>{item.degree}</p></div><small>{item.period}</small></div>)}</div>
+                <div className="education-list">{education.map((item, index) => <div className="education-row" key={item.institution}><span>0{index + 1}</span><div><h3>{item.institution}</h3><p>{item.degree}</p></div><small>{item.period}</small></div>)}</div>
               </div></section>
             
             <section className="capabilities-section" id="capabilities">
@@ -374,9 +409,13 @@ export default function App() {
               <div className="section-label section-label-light"><span>03</span><i />PROJECT COLLECTIONS</div>
               <div className="work-index-heading" data-reveal><div><p className="eyebrow">BROWSE PROJECTS</p><h2>Different interests.<br /><em>Different kinds of work.</em></h2></div><p>Choose an area to see the projects, what I set out to do and how I approached each one.</p></div>
               <div className="stream-list">
-                {streams.map(stream => <button className={`stream-row tone-${stream.tone}`} key={stream.id} onClick={() => navigateToStream(stream.id)}>
+                {streams.map(stream => <a className={`stream-row tone-${stream.tone}`} key={stream.id} href={`/work/${stream.id}/`} onClick={event => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  navigateToStream(stream.id);
+                }}>
                   <span className="stream-row-number">{stream.number}</span><span className="stream-row-title">{stream.title}</span><span className="stream-row-short">{stream.short}</span><span className="stream-row-arrow"><Arrow /></span><span className="stream-row-line" />
-                </button>)}
+                </a>)}
               </div>
               <div className="work-index-foot"><span>{caseFiles.length} SELECTED PROJECTS / FIVE COLLECTIONS</span><span>CHOOSE A COLLECTION TO BROWSE</span></div>
             </section>

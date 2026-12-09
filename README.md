@@ -1,27 +1,22 @@
 # Krish Gupta | Personal Portfolio
 
-A React and Vite portfolio for selected projects, studies, writing and student leadership.
+A React and Vite portfolio for selected software projects, data work, academic background, student leadership, writing and experience.
 
-## Design direction
+## Project structure
 
-**Personal portfolio** built around selected projects, studies, writing and student leadership.
-
-- Warm neutral backgrounds, dark feature panels, a clear orange accent and restrained blue and sage details.
-- A clear introduction, considered typography and an unfiltered, full-colour portrait.
-- A work index organised into five named disciplines. Each discipline opens as its own page (`/work/<collection>/`).
-- Project cards with detail views, screenshots, descriptions, tools used and links to the source or live site.
-- A focused skills section covering engineering, data and practical areas of work.
-- Education within About, a separate Experience chapter after Projects, certificates, writing and a straightforward contact form.
-- Responsive layouts, reduced-motion support and consistent transitions.
-
-## Resume download
-
-The existing PDF is stored at `public/Krish-Gupta-Resume.pdf` and is served at `/Krish-Gupta-Resume.pdf`. The homepage download link points to this file directly. The button uses the same DM Sans typography as the rest of the interface.
+- `src/App.tsx` contains the interactive portfolio and collection-page experience.
+- `src/workStreams.ts` defines the five project collections used by the site and the SEO pre-render step.
+- `src/data.ts`, `src/credentials.ts` and `src/books.ts` contain the portfolio content.
+- `src/media.ts` maps project and certificate images to their public files.
+- `src/style.css` contains the site styles.
+- `scripts/prerender-work-pages.mjs` creates crawlable homepage and collection-page HTML during production builds.
+- `api/contact.ts` handles the contact form through Resend.
+- `public/` contains the portrait, résumé, research PDF, project previews, certificate images, favicon, social sharing image, web manifest, robots file and sitemap.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -32,68 +27,65 @@ npm run build
 npm run preview
 ```
 
+The production build runs TypeScript checks, builds the Vite application, and pre-renders the homepage and five collection pages. The generated pages are written to:
+
+- `/`
+- `/work/products/`
+- `/work/intelligence/`
+- `/work/data/`
+- `/work/operations/`
+- `/work/experiments/`
+
+Each collection page has its own page title, meta description, canonical URL, Open Graph details, structured data, heading and project summaries in the initial HTML. The React application takes over after it loads.
+
+## Content and media audit
+
+All 17 project image mappings and all 33 certificate image mappings are connected to portfolio records. The résumé, portrait, Open Graph image, research PDF, favicon and web manifest are referenced by the site. The former duplicate skills list and unused writing/education metadata have been removed.
+
+## SEO setup
+
+The site uses `https://www.krishgupta.in/` as its canonical origin.
+
+Implemented in the repository:
+
+- Descriptive homepage title and meta description.
+- Page-specific titles, descriptions, canonical URLs and Open Graph metadata for the five project collections.
+- Open Graph and Twitter large-image metadata with a 1200 × 630 social preview.
+- Person, ProfilePage, WebSite, CollectionPage and BreadcrumbList structured data.
+- Crawlable `<a href>` links to each project collection.
+- Pre-rendered HTML for the homepage and collection pages so important content is present before client-side JavaScript runs.
+- `robots.txt` and an XML sitemap listing the homepage, five collections and research PDF.
+- Descriptive image alt text, a web manifest and a consistent canonical domain.
+- Security headers and sensible caching rules in `vercel.json`.
+
+### Before launch
+
+1. In Vercel, set the project build command to `npm run build` and output directory to `dist` (the repository config already declares the output directory).
+2. Add `www.krishgupta.in` to the Vercel project and set it as the primary domain. Add `krishgupta.in` as an alias and configure it to redirect to the `www` version. Confirm HTTPS is active.
+3. Add the production environment variables from `.env.example` in Vercel. Verify the sending domain in Resend, then test the contact form from the deployed website.
+4. Add a Domain property for `krishgupta.in` in Google Search Console and complete DNS verification. Submit `https://www.krishgupta.in/sitemap.xml`.
+5. Use URL Inspection to test the homepage and each `/work/` collection, then request indexing after the production deployment is live.
+6. Add the site to Bing Webmaster Tools and submit the same sitemap.
+7. Test the social preview by sharing the homepage and at least one collection URL. The social image is `public/og-image.jpg`.
+8. Test the résumé download, research PDF, all project links, mobile navigation and contact form on the production domain.
+
+Search engines decide when and whether to index or show pages. Correct metadata and a sitemap make the site easier to understand and crawl, but do not guarantee rankings or immediate indexing.
+
 ## Contact delivery
 
-The Vercel serverless endpoint is in `api/contact.ts`. Configure the variables in `.env.example` in Vercel:
+The contact endpoint is `api/contact.ts`. Configure these variables in the Vercel Production environment:
 
 - `RESEND_API_KEY`
 - `CONTACT_TO_EMAIL`
 - `CONTACT_FROM_EMAIL`
 
-Without these values, the form intentionally returns a service-unavailable message and the page offers the direct email link.
-
-## Deployment
-
-The project is configured for Vercel. The `vercel.json` rewrite enables direct visits and refreshes on the five work collection routes. `public/` contains only the portrait, résumé, article, project previews, credential images, Open Graph image and site metadata used by the portfolio.
-
-## Content source
-
-The data in `src/data.ts`, `src/credentials.ts` and `src/books.ts` was carried forward from the prior portfolio source. The portrait and certificate/project media were preserved as supplied. The contact form was simplified to name, email and message.
+Without these values, the form returns a clear service-unavailable message and the page offers the direct email link.
 
 ## Git repository
 
-This folder is initialised as a Git repository on the `main` branch. To publish it to a new empty GitHub repository, add that repository as `origin` and push:
+The folder is a Git repository on the `main` branch. To publish it to a new GitHub repository:
 
 ```bash
-git remote add origin https://github.com/<your-account>/<new-repository>.git
+git remote add origin https://github.com/<your-account>/<repository-name>.git
 git push -u origin main
 ```
-
-## Latest presentation updates
-
-- The credentials area now opens with a featured IIT Ropar AI Major record, followed by a searchable archive with real certificate previews, category counts, and issuer/skills details in the record viewer.
-- Featured project cards now give the lead case study more room, show technology tags individually, and use a clearer path into the project details. Project details include metrics, tools, live links, source links, and an admin portal link where one is available.
-- Contact confirmation and notification emails now use the same warm paper, ink, coral and blue palette as the portfolio. The HTML is built with inline styles and presentation tables for broad email-client support.
-
-Run `npm install` and `npm run build` before deploying.
-
-## Hero, project layout and navigation refinement
-
-- Tightened the vertical rhythm between the two lines of the hero name and reduced the gap before the introduction while retaining descender room for the `p` in Gupta.
-- Rebuilt the homepage project grid around one wide lead case study and three balanced supporting cards. Tablet and mobile layouts have dedicated arrangements.
-- The main navigation now includes direct links to Home, Projects, About, Skills, Approach, Experience, Credentials, Writing and Contact. The same destinations are available in the mobile menu.
-- Project collection pages retain their dedicated `/work/<collection>/` paths; the navigation can return to the homepage and jump to any section.
-
-## Homepage section order
-
-The homepage and both desktop and mobile navigation follow this order:
-
-1. Home
-2. About (includes Education)
-3. Skills
-4. Projects (featured work followed by the five project collections)
-5. Experience
-6. Certificates
-7. Writing
-8. Contact
-
-The Experience timeline is a separate section immediately after all project content. The hero links to the LinkedIn profile. The Resume link remains a separate navbar action and uses the site's display sans-serif typography. The project collections remain available at `/work/<collection>/`.
-
-
-## Latest section and background refinement
-
-- Education now sits inside About as a compact academic subsection. There is no separate Education page anchor.
-- Experience has its own section immediately after featured projects and all five project collections.
-- The page now alternates warm paper, dark charcoal and soft neutral section backgrounds for a clearer visual rhythm.
-- Updated the section navigation to Home, About, Skills, Projects, Experience, Certificates, Writing and Contact, in that order.
-- Tightened the hero's top spacing below the sticky navigation and kept the Resume button spelling without an accent.

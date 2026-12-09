@@ -322,18 +322,10 @@ export const stats = [
   { label: 'Technical write-up', value: '1' },
 ];
 
-export const skills = {
-  languages: ['Python', 'SQL', 'JavaScript', 'TypeScript'],
-  ml: ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'PyTorch'],
-  tools: ['React', 'FastAPI', 'Flask', 'PostgreSQL', 'Git'],
-  focus: ['Data analysis', 'Text classification', 'Computer vision', 'Predictive modelling'],
-};
-
 export interface EducationEntry {
   institution: string;
   degree: string;
   period: string;
-  details: string;
 }
 
 export const education: EducationEntry[] = [
@@ -341,23 +333,13 @@ export const education: EducationEntry[] = [
     institution: 'Indian Institute of Technology Madras',
     degree: 'B.S. in Data Science and Applications',
     period: '2023 to present',
-    details:
-      'Completed foundational Data Science courses including ML Foundations, ML Techniques and Business Analytics. Programming experience in Python, Java, PostgreSQL and Linux, working with Flask, Vue, NumPy, Scikit-learn, PyTorch and OpenCV.',
   },
   {
     institution: 'Indian Institute of Technology Ropar',
     degree: 'Major in Artificial Intelligence',
-    period: '2024 to 2025',
-    details:
-      'Covered neural networks, convolutional networks, reinforcement learning, language processing and IoT applications, with practical lab work throughout the programme.',
+    period: 'August 2024 to February 2026',
   },
-  {
-    institution: 'St. Thomas Senior Secondary School, Ludhiana',
-    degree: 'Schooling (Mathematics & Science)',
-    period: '2010 to 2023',
-    details:
-      'Strong foundation in core academics with high marks in CBSE board examinations. Active in leadership roles, school clubs, and extracurriculars including cricket, football and chess.',
-  },
+
 ];
 
 export interface ExperienceEntry {
@@ -455,7 +437,6 @@ export interface Thought {
   date: string;
   title: string;
   excerpt: string;
-  tags: string[];
   readTime: string;
 }
 
@@ -466,7 +447,6 @@ export const thoughts: Thought[] = [
     title: 'From Concept to Accuracy: Building an ML Model to Detect AI-Generated Text',
     excerpt:
       'A practical account of the ML Challenge 2.0 model: the dataset choices, BERT fine-tuning, language-pattern experiments and evaluation that led to a 0.948 F1 score.',
-    tags: ['Machine Learning', 'AI Detection', 'NLP'],
     readTime: '30 min read',
   },
 
