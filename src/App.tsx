@@ -49,9 +49,9 @@ const streams: WorkStream[] = [
 const navigationItems = [
   { label: 'Home', id: 'home', active: 'home' },
   { label: 'About', id: 'about', active: 'about' },
-  { label: 'Education', id: 'education', active: 'education' },
   { label: 'Skills', id: 'capabilities', active: 'skills' },
   { label: 'Projects', id: 'projects', active: 'projects' },
+  { label: 'Experience', id: 'experience', active: 'experience' },
   { label: 'Certificates', id: 'credentials', active: 'credentials' },
   { label: 'Writing', id: 'writing', active: 'writing' },
   { label: 'Contact', id: 'contact', active: 'contact' },
@@ -167,10 +167,10 @@ export default function App() {
     const sectionToNav: Record<string, string> = {
       home: 'home',
       about: 'about',
-      education: 'education',
       capabilities: 'skills',
       projects: 'projects',
       'project-collections': 'projects',
+      experience: 'experience',
       credentials: 'credentials',
       writing: 'writing',
       contact: 'contact',
@@ -292,14 +292,14 @@ export default function App() {
             onClick={event => { event.preventDefault(); navigateHome(item.id); }}
           >{item.label}</a>)}
         </nav>
-        <div className="header-right"><span className="availability"><i /> OPEN TO INTERESTING PROJECTS</span><a className="header-resume" href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Résumé <Arrow /></a><button className={`menu-button ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(value => !value)} aria-label="Toggle navigation" aria-expanded={menuOpen}><span /><span /></button></div>
+        <div className="header-right"><span className="availability"><i /> OPEN TO INTERESTING PROJECTS</span><a className="header-resume" href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Resume <Arrow /></a><button className={`menu-button ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(value => !value)} aria-label="Toggle navigation" aria-expanded={menuOpen}><span /><span /></button></div>
       </header>
 
       <div className={`mobile-menu ${menuOpen ? 'visible' : ''}`} aria-hidden={!menuOpen}>
         {navigationItems.map(item => <a key={item.id} href={`#${item.id}`} tabIndex={menuOpen ? 0 : -1} onClick={event => { event.preventDefault(); navigateHome(item.id); }}>
           {item.label} <Arrow />
         </a>)}
-        <a className="mobile-resume-link" tabIndex={menuOpen ? 0 : -1} href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Download résumé <Arrow /></a>
+        <a className="mobile-resume-link" tabIndex={menuOpen ? 0 : -1} href="/Krish-Gupta-Resume.pdf" download="Krish-Gupta-Resume.pdf">Download resume <Arrow /></a>
       </div>
 
       <main key={selectedStream?.id ?? 'home'} className="page-content">
@@ -347,7 +347,43 @@ export default function App() {
                 <div className="about-copy" data-reveal><p className="about-lead">I’m studying Data Science at IIT Madras. I also completed the Artificial Intelligence Major at IIT Ropar.</p><p>Most of my work sits across software, data and student operations. I enjoy taking an idea from a rough first sketch to a tool or process that people can actually use.</p><p>Working with student teams has taught me to plan carefully, communicate clearly and stay useful when things change. Those lessons matter just as much to me as the technical side of a project.</p><a className="inline-link" href="https://www.linkedin.com/in/krish-gupta-11612327a/" target="_blank" rel="noreferrer">More about my work <Arrow /></a></div>
               </div>
             
-              <div className="about-experience" data-reveal>
+              <div className="about-education" data-reveal>
+                <div className="about-education-heading">
+                  <div><p className="eyebrow">EDUCATION</p><h3>What I’ve studied.</h3></div>
+                  <p>My academic work has given me a strong grounding in data science and artificial intelligence, with plenty of opportunity to put that learning into practice.</p>
+                </div>
+                <div className="education-heading"><span>ACADEMIC BACKGROUND</span><span>INSTITUTIONS AND PROGRAMMES</span></div>
+                <div className="education-list">{education.slice(0, 2).map((item, index) => <div className="education-row" key={item.institution}><span>0{index + 1}</span><div><h3>{item.institution}</h3><p>{item.degree}</p></div><small>{item.period}</small></div>)}</div>
+              </div></section>
+            
+            <section className="capabilities-section" id="capabilities">
+              <div className="section-label section-label-light"><span>02</span><i />SKILLS AND TOOLS</div>
+              <div className="capabilities-top" data-reveal><h2>Tools I use<br /><em>and know well.</em></h2><p>These are the tools I use most often in projects and coursework. I would rather know a useful set well than list every tool I have tried once.</p></div>
+              <div className="capability-columns">
+                {skillColumns.map((column, index) => <div className="capability-column" key={column.label} data-reveal><div className="capability-number">0{index + 1}</div><h3>{column.label}</h3><ul>{column.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
+              </div>
+            </section>
+            <section className="section featured-section" id="projects">
+              <SectionLabel number="03">SELECTED PROJECTS</SectionLabel>
+              <div className="section-heading" data-reveal><div><p className="eyebrow">A FEW PROJECTS</p><h2>Things I’ve built.<br /><em>Problems I wanted to solve.</em></h2></div><p className="heading-aside">A selection of software, data and event projects. Each began with a real task, a question or something that could work better.</p></div>
+              <div className="featured-grid">
+                {featuredProjects.map((project, index) => <ProjectCard project={project} index={index} key={project.id} onOpen={() => setProjectOpen(project)} featured />)}
+              </div>
+            </section>
+            <section className="work-index-section" id="project-collections">
+              <div className="section-label section-label-light"><span>03</span><i />PROJECT COLLECTIONS</div>
+              <div className="work-index-heading" data-reveal><div><p className="eyebrow">BROWSE PROJECTS</p><h2>Different interests.<br /><em>Different kinds of work.</em></h2></div><p>Choose an area to see the projects, what I set out to do and how I approached each one.</p></div>
+              <div className="stream-list">
+                {streams.map(stream => <button className={`stream-row tone-${stream.tone}`} key={stream.id} onClick={() => navigateToStream(stream.id)}>
+                  <span className="stream-row-number">{stream.number}</span><span className="stream-row-title">{stream.title}</span><span className="stream-row-short">{stream.short}</span><span className="stream-row-arrow"><Arrow /></span><span className="stream-row-line" />
+                </button>)}
+              </div>
+              <div className="work-index-foot"><span>{caseFiles.length} SELECTED PROJECTS / FIVE COLLECTIONS</span><span>CHOOSE A COLLECTION TO BROWSE</span></div>
+            </section>
+            <section className="experience-section" id="experience">
+              <div className="experience-inner">
+                <SectionLabel number="04">EXPERIENCE</SectionLabel>
+                <div className="experience-content" data-reveal>
                 <div className="about-experience-heading">
                   <div><p className="eyebrow">WHERE I’VE CONTRIBUTED</p><h3>Experience built alongside the work.</h3></div>
                   <p>Student communities, sports events and editorial work have taught me to plan carefully, communicate clearly and keep things moving when plans change.</p>
@@ -356,42 +392,7 @@ export default function App() {
                 {experiences.map((item, index) => <article className="timeline-item" key={`${item.organization}-${item.role}`} data-reveal><div className="timeline-meta"><span>{String(index + 1).padStart(2, '0')}</span><small>{item.duration}</small></div><div className="timeline-body"><h3>{item.role}</h3><p className="timeline-org">{item.organization}</p><p>{item.description}</p><ul>{item.achievements.slice(0, 3).map(achievement => <li key={achievement}>{achievement}</li>)}</ul></div><span className="timeline-dot" /></article>)}
               </div>
               </div>
-            
-            </section>
-            <section className="section education-section" id="education">
-              <SectionLabel number="02">EDUCATION</SectionLabel>
-              <div className="education-intro" data-reveal>
-                <div><p className="eyebrow">ACADEMIC BACKGROUND</p><h2>Where I’ve studied<br /><em>and what I’ve learned.</em></h2></div>
-                <p>My studies have given me a foundation in data, computing and artificial intelligence, with plenty of room to apply that learning through projects.</p>
               </div>
-              <div className="education-block education-block-standalone" data-reveal>
-                <div className="education-heading"><span>ACADEMIC RECORD</span><span>INSTITUTIONS AND PROGRAMMES</span></div>
-                <div className="education-list">{education.slice(0, 2).map((item, index) => <div className="education-row" key={item.institution}><span>0{index + 1}</span><div><h3>{item.institution}</h3><p>{item.degree}</p></div><small>{item.period}</small></div>)}</div>
-              </div>
-            </section>
-            <section className="capabilities-section" id="capabilities">
-              <div className="section-label section-label-light"><span>03</span><i />SKILLS AND TOOLS</div>
-              <div className="capabilities-top" data-reveal><h2>Tools I use<br /><em>and know well.</em></h2><p>These are the tools I use most often in projects and coursework. I would rather know a useful set well than list every tool I have tried once.</p></div>
-              <div className="capability-columns">
-                {skillColumns.map((column, index) => <div className="capability-column" key={column.label} data-reveal><div className="capability-number">0{index + 1}</div><h3>{column.label}</h3><ul>{column.items.map(item => <li key={item}>{item}</li>)}</ul></div>)}
-              </div>
-            </section>
-            <section className="section featured-section" id="projects">
-              <SectionLabel number="04">SELECTED PROJECTS</SectionLabel>
-              <div className="section-heading" data-reveal><div><p className="eyebrow">A FEW PROJECTS</p><h2>Things I’ve built.<br /><em>Problems I wanted to solve.</em></h2></div><p className="heading-aside">A selection of software, data and event projects. Each began with a real task, a question or something that could work better.</p></div>
-              <div className="featured-grid">
-                {featuredProjects.map((project, index) => <ProjectCard project={project} index={index} key={project.id} onOpen={() => setProjectOpen(project)} featured />)}
-              </div>
-            </section>
-            <section className="work-index-section" id="project-collections">
-              <div className="section-label section-label-light"><span>04</span><i />PROJECT COLLECTIONS</div>
-              <div className="work-index-heading" data-reveal><div><p className="eyebrow">BROWSE PROJECTS</p><h2>Different interests.<br /><em>Different kinds of work.</em></h2></div><p>Choose an area to see the projects, what I set out to do and how I approached each one.</p></div>
-              <div className="stream-list">
-                {streams.map(stream => <button className={`stream-row tone-${stream.tone}`} key={stream.id} onClick={() => navigateToStream(stream.id)}>
-                  <span className="stream-row-number">{stream.number}</span><span className="stream-row-title">{stream.title}</span><span className="stream-row-short">{stream.short}</span><span className="stream-row-arrow"><Arrow /></span><span className="stream-row-line" />
-                </button>)}
-              </div>
-              <div className="work-index-foot"><span>{caseFiles.length} SELECTED PROJECTS / FIVE COLLECTIONS</span><span>CHOOSE A COLLECTION TO BROWSE</span></div>
             </section>
             <section className="credentials-section" id="credentials">
               <div className="section-label section-label-light"><span>05</span><i />LEARNING AND RECOGNITION</div>

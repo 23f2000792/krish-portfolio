@@ -11,7 +11,7 @@ A React and Vite portfolio for selected projects, studies, writing and student l
 - A work index organised into five named disciplines. Each discipline opens as its own page (`/work/<collection>/`).
 - Project cards with detail views, screenshots, descriptions, tools used and links to the source or live site.
 - A focused skills section covering engineering, data and practical areas of work.
-- Experience, education, certificates, writing and a straightforward contact form.
+- Education within About, a separate Experience chapter after Projects, certificates, writing and a straightforward contact form.
 - Responsive layouts, reduced-motion support and consistent transitions.
 
 ## Resume download
@@ -79,12 +79,21 @@ Run `npm install` and `npm run build` before deploying.
 The homepage and both desktop and mobile navigation follow this order:
 
 1. Home
-2. About (includes the experience timeline)
-3. Education
-4. Skills
-5. Projects (featured work followed by the five project collections)
+2. About (includes Education)
+3. Skills
+4. Projects (featured work followed by the five project collections)
+5. Experience
 6. Certificates
 7. Writing
 8. Contact
 
-The hero links to the LinkedIn profile. The résumé remains available as a separate navbar action and uses the site's display sans-serif typography. The project collections remain available at `/work/<collection>/`.
+The Experience timeline is a separate section immediately after all project content. The hero links to the LinkedIn profile. The Resume link remains a separate navbar action and uses the site's display sans-serif typography. The project collections remain available at `/work/<collection>/`.
+
+
+## Latest section and background refinement
+
+- Education now sits inside About as a compact academic subsection. There is no separate Education page anchor.
+- Experience has its own section immediately after featured projects and all five project collections.
+- The page now alternates warm paper, dark charcoal and soft neutral section backgrounds for a clearer visual rhythm.
+- Updated the section navigation to Home, About, Skills, Projects, Experience, Certificates, Writing and Contact, in that order.
+- Tightened the hero's top spacing below the sticky navigation and kept the Resume button spelling without an accent.
