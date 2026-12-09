@@ -45,3 +45,12 @@ The project is configured for Vercel. The `vercel.json` rewrite enables direct v
 ## Content source
 
 The data in `src/data.ts`, `src/credentials.ts` and `src/books.ts` was carried forward from the prior portfolio source. The portrait and certificate/project media were preserved as supplied. The contact form was simplified to name, email and message.
+
+## Git repository
+
+This folder is initialised as a Git repository on the `main` branch. To publish it to a new empty GitHub repository, add that repository as `origin` and push:
+
+```bash
+git remote add origin https://github.com/<your-account>/<new-repository>.git
+git push -u origin main
+```
